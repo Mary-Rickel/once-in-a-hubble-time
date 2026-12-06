@@ -126,7 +126,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
     <ul class="legend">
       <li class="r10">Naked eye: 10</li><li class="r30">Binoculars: 30</li><li class="r60">Telescope: 60</li><li class="r85">Deep field: 85</li><li class="r100">Once in a Hubble Time: 100</li>
     </ul>
-    <p>Prototype: rarity points are set by hand for now. Your score sets a lookback time, scaled so a perfect round reaches the Big Bang; redshift and size follow from flat ΛCDM (H₀ = 70, Ω<sub>m</sub> = 0.3).</p>
+    <p>Prototype: rarity points are set by hand for now. Your score sets a lookback time, scaled so a perfect round reaches the Big Bang; redshift and size follow from flat ΛCDM (Planck 2018: H₀ = 67.36, Ω<sub>m</sub> = 0.3153).</p>
   </div>
 </footer>
 
@@ -136,10 +136,10 @@ const RN={10:'Naked eye',30:'Binoculars',60:'Telescope',85:'Deep field',100:'Onc
 const ROUND=4, SECS=30;
 const FORM_Q='https://forms.gle/63VzxpRp39U6VWGo8';      // submit a new question
 const FORM_MISS='https://forms.gle/xCA4knT6vnajGNQe9';   // report a correct answer that was missed
-// Flat LambdaCDM, radiation neglected
-const H0=70, OM=0.3, OL=0.7;
+// Flat LambdaCDM, radiation neglected. Planck 2018 VI, Table 2, TT,TE,EE+lowE+lensing
+const H0=67.36, OM=0.3153, OL=0.6847;
 const TH=977.8/H0;                                                // Hubble time 1/H0 in Gyr (977.8 Gyr km/s/Mpc)
-const T0=TH*2/(3*Math.sqrt(OL))*Math.asinh(Math.sqrt(OL/OM));    // age of the universe, ~13.47 Gyr
+const T0=TH*2/(3*Math.sqrt(OL))*Math.asinh(Math.sqrt(OL/OM));    // age of the universe, ~13.80 Gyr
 function zOf(tL){                                                // redshift at lookback time tL (Gyr)
   const t=T0-tL; if(t<=0)return Infinity;
   return Math.pow(Math.sqrt(OL/OM)/Math.sinh(1.5*Math.sqrt(OL)*t/TH),2/3)-1}
@@ -224,12 +224,12 @@ function reveal(guess,timedOut){
   const n=document.getElementById('next'); n.focus({preventScroll:true});
   n.addEventListener('click',()=>{k++;k<round.length?ask():end()})}
 function end(){
-  const tot=results.reduce((s,r)=>s+r.pts,0), max=round.length*100, gyr=tot/max*T0, z=zOf(gyr), a=1/(1+z);
+  const tot=results.reduce((s,r)=>s+r.pts,0), max=round.length*100, gyr=tot/max*T0, z=Math.max(0,zOf(gyr)), a=1/(1+z), pct=a*100;
   fly(frac(),true);
   G.innerHTML=`<div class="end"><h2>${tot} of ${max} points</h2>
   <div class="stats"><div><span>Lookback time</span><b>${gyr.toFixed(2)} Gyr</b></div>
   <div><span>Redshift</span><b>z = ${isFinite(z)?z.toFixed(z<10?2:0):'\u221e'}</b></div>
-  <div><span>Size of the universe</span><b>${isFinite(z)?(a*100).toPrecision(a<.01?1:2)+'% of today':'a point'}</b></div></div>
+  <div><span>Size of the universe</span><b>${isFinite(z)?(pct>=10?pct.toFixed(0):pct>=1?pct.toFixed(1):pct.toPrecision(1))+'% of today':'a point'}</b></div></div>
   ${tot===max?'<p class="sub">That happens once in a Hubble time.</p>':''}
   <div class="gauge"><i style="left:calc(${Math.min(100,tot/max*100)}% - 2px)"></i></div>
   <div class="scale"><span>Today</span><span>Big Bang, ${T0.toFixed(1)} Gyr ago</span></div>
@@ -239,7 +239,7 @@ function end(){
   <p>Your lookback time is t<sub>L</sub> = t\u2080 \u2212 t(z), so solving for z gives</p>
   <p class="m">z = [ \u221a(\u03a9<sub>\u039b</sub>/\u03a9<sub>m</sub>) / sinh( 1.5 H\u2080\u221a\u03a9<sub>\u039b</sub> (t\u2080 \u2212 t<sub>L</sub>) ) ]<sup>2/3</sup> \u2212 1</p>
   <p>and the universe was a = 1/(1+z) of its present size.</p>
-  <p>H\u2080 = ${H0} km/s/Mpc, \u03a9<sub>m</sub> = ${OM}, \u03a9<sub>\u039b</sub> = ${OL}, radiation neglected, so t\u2080 = ${T0.toFixed(2)} Gyr (a little less than the Hubble time 1/H\u2080 = ${TH.toFixed(2)} Gyr).</p></details>
+  <p>H\u2080 = ${H0} km/s/Mpc, \u03a9<sub>m</sub> = ${OM}, \u03a9<sub>\u039b</sub> = ${OL}, radiation neglected (Planck 2018 values), so t\u2080 = ${T0.toFixed(2)} Gyr (a little less than the Hubble time 1/H\u2080 = ${TH.toFixed(2)} Gyr).</p></details>
   <ul class="list">${results.map(r=>`<li><b>${esc(r.p.q)}</b><span class="pts ${r.hit?'r'+r.pts:''}">${r.pts}</span><p>${r.hit?esc(r.hit[0]):r.guess?'“'+esc(r.guess)+'”: no match':'No answer'}</p></li>`).join('')}</ul>
   <div class="forms">
     <p>Want to submit a question? <a href="${FORM_Q}" target="_blank" rel="noopener">Put it here</a>.</p>
