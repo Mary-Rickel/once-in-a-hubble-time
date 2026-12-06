@@ -70,6 +70,55 @@ amateur,a-sun,Name a feature of the Sun,Faculae,85,facula,Bright patches near su
 amateur,a-sun,Name a feature of the Sun,Supergranulation,100,supergranules|supergranule,"Flow cells about 30,000 km across beneath the granulation."
 amateur,a-sun,Name a feature of the Sun,Coronal rain,100,,Plasma condensing in the corona and falling back along magnetic loops.
 amateur,a-sun,Name a feature of the Sun,Moreton wave,100,moreton waves,A flare-driven shock front racing across the chromosphere.
+amateur,a-planet,Name a planet in our Solar System,Earth,10,the earth,Home; the only planet known to host life.
+amateur,a-planet,Name a planet in our Solar System,Mars,10,the red planet,The red planet; home to Olympus Mons and several rovers.
+amateur,a-planet,Name a planet in our Solar System,Jupiter,10,,The largest planet; more than twice the mass of all the others combined.
+amateur,a-planet,Name a planet in our Solar System,Saturn,10,,Famous for its bright rings of ice.
+amateur,a-planet,Name a planet in our Solar System,Venus,30,,The hottest planet thanks to a runaway greenhouse effect.
+amateur,a-planet,Name a planet in our Solar System,Mercury,30,,The smallest planet and closest to the Sun.
+amateur,a-planet,Name a planet in our Solar System,Neptune,60,,The windiest planet; found in 1846 by predicting its pull on Uranus.
+amateur,a-planet,Name a planet in our Solar System,Uranus,60,,An ice giant tipped on its side.
+amateur,a-const,Name a constellation,Orion,10,the hunter,The hunter; contains Betelgeuse and Rigel.
+amateur,a-const,Name a constellation,Ursa Major,10,big dipper|great bear,The Great Bear; the Big Dipper is part of it.
+amateur,a-const,Name a constellation,Ursa Minor,30,little dipper|little bear,The Little Bear; its tail ends at Polaris.
+amateur,a-const,Name a constellation,Cassiopeia,30,,A bright W shape in the northern sky.
+amateur,a-const,Name a constellation,Leo,30,the lion,A zodiac constellation; home to the bright star Regulus.
+amateur,a-const,Name a constellation,Scorpius,30,scorpio|the scorpion,A zodiac constellation with red Antares at its heart.
+amateur,a-const,Name a constellation,Taurus,30,the bull,The bull; contains the Pleiades and the Hyades.
+amateur,a-const,Name a constellation,Gemini,30,the twins,The twins Castor and Pollux.
+amateur,a-const,Name a constellation,Andromeda,60,,Home to the Andromeda Galaxy.
+amateur,a-const,Name a constellation,Cygnus,60,the swan|northern cross,The swan flying along the Milky Way.
+amateur,a-const,Name a constellation,Lyra,60,the lyre,Small but contains Vega.
+amateur,a-const,Name a constellation,Crux,85,southern cross,The smallest constellation; on several national flags.
+amateur,a-const,Name a constellation,Camelopardalis,100,the giraffe,A large faint giraffe near the north celestial pole.
+amateur,a-const,Name a constellation,Monoceros,100,the unicorn,A faint unicorn next to Orion.
+amateur,a-mission,Name a space mission or space telescope,Hubble Space Telescope,10,hubble|hst,In orbit since 1990.
+amateur,a-mission,Name a space mission or space telescope,James Webb Space Telescope,10,jwst|webb|james webb,The largest space telescope; launched in 2021.
+amateur,a-mission,Name a space mission or space telescope,Apollo,10,apollo 11|apollo program|moon landing,Landed the first humans on the Moon in 1969.
+amateur,a-mission,Name a space mission or space telescope,International Space Station,30,iss|space station,Continuously crewed since 2000.
+amateur,a-mission,Name a space mission or space telescope,Voyager,30,voyager 1|voyager 2,Launched in 1977 and now in interstellar space.
+amateur,a-mission,Name a space mission or space telescope,Sputnik,30,sputnik 1,The first artificial satellite; launched in 1957.
+amateur,a-mission,Name a space mission or space telescope,Perseverance,30,perseverance rover|mars 2020,A Mars rover collecting samples in Jezero Crater.
+amateur,a-mission,Name a space mission or space telescope,Curiosity,30,curiosity rover,A Mars rover exploring Gale Crater since 2012.
+amateur,a-mission,Name a space mission or space telescope,New Horizons,60,,Flew past Pluto in 2015.
+amateur,a-mission,Name a space mission or space telescope,Cassini,60,cassini huygens,Orbited Saturn for 13 years.
+amateur,a-mission,Name a space mission or space telescope,Kepler,60,kepler space telescope,Found thousands of exoplanets.
+amateur,a-mission,Name a space mission or space telescope,Parker Solar Probe,60,parker,Flies closer to the Sun than any spacecraft before.
+amateur,a-mission,Name a space mission or space telescope,Chandra,85,chandra x ray observatory,NASA's flagship X-ray telescope.
+amateur,a-mission,Name a space mission or space telescope,Gaia,85,,Mapping positions and motions of over a billion stars.
+amateur,a-sky,Name something you can see in the night sky without a telescope,The Moon,10,moon,Earth's only natural satellite.
+amateur,a-sky,Name something you can see in the night sky without a telescope,Stars,10,star,About a few thousand are visible from a dark site.
+amateur,a-sky,Name something you can see in the night sky without a telescope,Meteors,10,meteor|shooting stars|shooting star|meteor shower,Grains of comet dust burning up in the atmosphere.
+amateur,a-sky,Name something you can see in the night sky without a telescope,Planets,30,planet|venus|jupiter|mars|saturn|mercury,Five planets are visible to the naked eye.
+amateur,a-sky,Name something you can see in the night sky without a telescope,Satellites,30,satellite|iss|space station|starlink,Sunlit spacecraft moving steadily across the sky.
+amateur,a-sky,Name something you can see in the night sky without a telescope,The Milky Way,30,milky way|our galaxy,The disk of our own galaxy seen edge-on.
+amateur,a-sky,Name something you can see in the night sky without a telescope,Aurora,60,auroras|northern lights|southern lights|aurora borealis|aurora australis,Solar wind particles making the upper atmosphere glow.
+amateur,a-sky,Name something you can see in the night sky without a telescope,Comets,60,comet,Occasionally bright enough to see by eye.
+amateur,a-sky,Name something you can see in the night sky without a telescope,The Pleiades,60,pleiades|seven sisters|m45|subaru,A young open star cluster in Taurus.
+amateur,a-sky,Name something you can see in the night sky without a telescope,Andromeda Galaxy,85,andromeda|m31,The most distant thing most people can see by eye; about 2.5 million light-years away.
+amateur,a-sky,Name something you can see in the night sky without a telescope,Orion Nebula,85,m42,A star-forming region in Orion's sword.
+amateur,a-sky,Name something you can see in the night sky without a telescope,Magellanic Clouds,85,magellanic cloud|lmc|smc|large magellanic cloud|small magellanic cloud,Two satellite galaxies of the Milky Way visible from the south.
+amateur,a-sky,Name something you can see in the night sky without a telescope,Zodiacal light,100,,Sunlight scattered by dust in the plane of the Solar System.
 student,s-rad,Name a radiative process,Blackbody,10,black body|thermal|thermal radiation|blackbody radiation|planck,"Thermal emission from matter in equilibrium, described by the Planck function."
 student,s-rad,Name a radiative process,Synchrotron,10,synchrotron radiation,Relativistic electrons spiraling in magnetic fields; powers radio jets and SNRs.
 student,s-rad,Name a radiative process,Bremsstrahlung,10,free free|braking radiation|thermal bremsstrahlung|free free emission,"Electrons decelerating in ions’ fields; radio continuum of HII regions, X-rays of clusters."
@@ -145,6 +194,98 @@ student,s-mass,Name a way a star loses mass,Tidal disruption,85,tde|tidal disrup
 student,s-mass,Name a way a star loses mass,Neutrino losses,100,neutrinos|neutrino,Neutrinos carry off ~99% of the energy of core collapse.
 student,s-mass,Name a way a star loses mass,Radiating mass–energy,100,radiation|luminosity|fusion|e mc2|photons,The Sun converts about 4 million tonnes of mass to light every second.
 student,s-mass,Name a way a star loses mass,Pulsational pair instability,100,ppisn|pulsational pair instability supernova|pair instability,Pair-production pulses eject shells from very massive stars before core collapse.
+student,s-rproc,Name an element made mostly by the r-process,Europium,10,eu,97% r-process; the classic r-process tracer in metal-poor stars (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Gold,10,au,94% r-process; kilonova GW170817 showed neutron star mergers make it.
+student,s-rproc,Name an element made mostly by the r-process,Uranium,10,u,100% r-process; used for cosmochronometry with Th (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Platinum,30,pt,95% r-process; part of the third r-process peak (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Thorium,30,th,100% r-process; Th/Eu ratios date old stars (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Silver,30,ag,79% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Iridium,60,ir,99% r-process; the most r-dominated stable element in the table (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Osmium,60,os,92% r-process; third r-process peak (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Gadolinium,60,gd,82% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Dysprosium,60,dy,88% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Samarium,60,sm,67% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Terbium,85,tb,93% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Holmium,85,ho,94% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Erbium,85,er,83% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Ytterbium,85,yb,68% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Lutetium,85,lu,80% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Rhenium,85,re,91% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Rhodium,85,rh,84% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Ruthenium,85,ru,61% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Palladium,85,pd,56% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Thulium,100,tm,83% r-process; the rarest stable lanthanide (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Bismuth,100,bi,65% r-process; the heaviest element the s-process can reach (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Tantalum,100,ta,59% r-process (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Germanium,100,ge,52% r-process; barely r-dominated and model-dependent (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Hafnium,100,hf,51% r-process; barely r-dominated and model-dependent (Simmerer et al. 2004).
+student,s-rproc,Name an element made mostly by the r-process,Praseodymium,100,pr,51% r-process; barely r-dominated and model-dependent (Simmerer et al. 2004).
+student,s-comp,Name a component of a galaxy,Stars,10,star,The most visible component.
+student,s-comp,Name a component of a galaxy,Gas,10,interstellar gas,Mostly hydrogen and helium; the fuel for new stars.
+student,s-comp,Name a component of a galaxy,Dust,10,interstellar dust,Small grains that redden and block starlight.
+student,s-comp,Name a component of a galaxy,Disk,10,disc|galactic disk,The flat rotating component where most stars and gas live.
+student,s-comp,Name a component of a galaxy,Bulge,10,central bulge,The dense central concentration of mostly old stars.
+student,s-comp,Name a component of a galaxy,Spiral arms,10,arms|spiral arm,Where gas piles up and young stars form.
+student,s-comp,Name a component of a galaxy,Supermassive black hole,10,black hole|smbh,Sits at the center; Sgr A* in the Milky Way.
+student,s-comp,Name a component of a galaxy,Dark matter halo,30,dark matter|dark halo,Dominates the mass and explains flat rotation curves.
+student,s-comp,Name a component of a galaxy,Bar,30,stellar bar,An elongated central structure found in many disk galaxies.
+student,s-comp,Name a component of a galaxy,Globular clusters,30,globular cluster,Ancient dense star clusters orbiting in the halo.
+student,s-comp,Name a component of a galaxy,Stellar halo,60,halo,A sparse spheroid of old metal-poor stars around the disk.
+student,s-comp,Name a component of a galaxy,Satellite galaxies,60,satellites|satellite galaxy,Smaller galaxies in orbit such as the Magellanic Clouds.
+student,s-comp,Name a component of a galaxy,Thick disk,85,thick disc,An older and puffier layer of the disk.
+student,s-comp,Name a component of a galaxy,Circumgalactic medium,100,cgm,Diffuse gas surrounding the galaxy out to its virial radius.
+student,s-star,Name a type of star,Red dwarf,10,red dwarfs|m dwarf|m dwarfs,The most common stars; small and cool with lifetimes of trillions of years.
+student,s-star,Name a type of star,Main-sequence star,10,main sequence|main sequence star|dwarf star,A star fusing hydrogen in its core like the Sun.
+student,s-star,Name a type of star,Red giant,10,red giants,A star that has left the main sequence and swelled up.
+student,s-star,Name a type of star,White dwarf,10,white dwarfs,The hot Earth-sized remnant core of a Sun-like star.
+student,s-star,Name a type of star,Supergiant,10,supergiants|red supergiant|blue supergiant,The largest and most luminous evolved massive stars such as Betelgeuse.
+student,s-star,Name a type of star,Neutron star,10,neutron stars,The collapsed core left by a supernova; a remnant rather than a fusing star.
+student,s-star,Name a type of star,Yellow dwarf,30,g dwarf|g type star|sun like star,A G-type main-sequence star like the Sun.
+student,s-star,Name a type of star,Brown dwarf,30,brown dwarfs,Too low in mass to fuse ordinary hydrogen; often called a failed star.
+student,s-star,Name a type of star,Protostar,30,protostars,A star still gathering mass from its collapsing cloud.
+student,s-star,Name a type of star,Cepheid variable,30,cepheid|cepheids|cepheid variables,A pulsating giant whose period reveals its luminosity.
+student,s-star,Name a type of star,Wolf-Rayet star,60,wolf rayet|wr star|wolf rayet stars,A hot massive star that has lost its hydrogen envelope to strong winds.
+student,s-star,Name a type of star,T Tauri star,60,t tauri|t tauri stars,A young pre-main-sequence star still surrounded by its disk.
+student,s-star,Name a type of star,Hypergiant,60,hypergiants,Even more luminous than supergiants and losing mass rapidly.
+student,s-star,Name a type of star,Blue straggler,85,blue stragglers,A cluster star bluer and brighter than the turnoff; likely from mergers or mass transfer.
+student,s-star,Name a type of star,Carbon star,85,carbon stars|c star,A cool giant whose atmosphere has more carbon than oxygen.
+student,s-star,Name a type of star,RR Lyrae star,85,rr lyrae|rr lyrae variable|rr lyrae stars,An old pulsating horizontal-branch star used as a standard candle.
+student,s-star,Name a type of star,Be star,100,be|be stars|b emission star,A rapidly rotating B star with a gaseous disk that produces emission lines.
+student,s-star,Name a type of star,Population III star,100,pop iii|pop 3|population iii|population 3|first stars,The first metal-free stars; none observed directly yet.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,Proton-proton chain,10,pp chain|proton proton chain|pp|proton proton|pp chains|hydrogen burning,Fuses hydrogen into helium; powers the Sun and lower-mass stars.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,CNO cycle,10,cno|cno cycle|carbon cycle|bethe weizsacker cycle|cno bi cycle,Hydrogen burning catalyzed by C N and O; dominates in stars above about 1.3 solar masses.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,Triple-alpha process,10,triple alpha|3 alpha|helium burning|triple alpha reaction,Three helium-4 nuclei fuse into carbon-12 via the Hoyle state.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,Big Bang nucleosynthesis,30,bbn|primordial nucleosynthesis,Made the primordial H He and a little Li in the first minutes.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,s-process,30,s process|slow neutron capture,Slow neutron captures in AGB stars build about half the elements beyond iron.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,r-process,30,r process|rapid neutron capture,Rapid neutron captures in mergers and possibly rare supernovae make Eu Au and U.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,Carbon burning,30,carbon fusion|12c 12c|c12 c12,Carbon fusion in massive stars producing Ne Na and Mg.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,Neon burning,60,neon fusion|neon photodisintegration,Photodisintegration of neon that releases alpha particles in late massive-star evolution.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,Oxygen burning,60,oxygen fusion|16o 16o|o16 o16,Oxygen fusion producing Si and S.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,Silicon burning,60,silicon fusion|si burning,The final stage before core collapse; builds the iron peak.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,12C(α γ)16O,60,12c alpha gamma 16o|12c alpha gamma|c12 alpha gamma|12cag16o|12c ag 16o|carbon alpha capture,Sets the carbon-to-oxygen ratio after helium burning; its rate is still uncertain.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,rp-process,85,rp process|rapid proton capture,Rapid proton captures powering type I X-ray bursts on accreting neutron stars.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,p-process,85,p process|gamma process|photodisintegration,Makes the rare proton-rich isotopes by photodisintegrating heavier nuclei in supernovae.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,Cosmic-ray spallation,85,spallation|cosmic ray spallation,Cosmic rays breaking up C N and O nuclei; the main source of Li Be and B.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,13C(α n)16O,85,13c alpha n 16o|13c alpha n|c13 alpha n|13can16o,The main neutron source for the s-process in low-mass AGB stars.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,22Ne(α n)25Mg,85,22ne alpha n 25mg|22ne alpha n|ne22 alpha n|22nean25mg,The neutron source for the weak s-process in massive stars.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,i-process,100,i process|intermediate neutron capture,Neutron captures at densities between the s- and r-processes.
+student,s-nuc,Name an astrophysically relevant nuclear reaction,νp-process,100,nu p process|vp process|neutrino p process|nup process,Neutrino-driven proton-rich nucleosynthesis in supernova winds.
+student,s-line,Name a spectral line used in astronomy,H-alpha,10,halpha|h alpha|ha|balmer alpha|6563|h alpha 6563,Balmer 3-2 at 6563 Å; the classic tracer of ionized gas and star formation.
+student,s-line,Name a spectral line used in astronomy,H-beta,10,hbeta|h beta|hb|balmer beta|4861,Balmer 4-2 at 4861 Å; used with H-alpha to measure dust extinction.
+student,s-line,Name a spectral line used in astronomy,21 cm line,10,21 cm|21cm|hi|hi 21 cm|hydrogen line|1420 mhz|21 centimeter line,Hyperfine spin-flip of neutral hydrogen at 1420 MHz.
+student,s-line,Name a spectral line used in astronomy,Lyman-alpha,10,lyman alpha|lyalpha|ly alpha|lya|1216,Hydrogen 2-1 at 1216 Å; key for high-redshift galaxies and the Lyman-alpha forest.
+student,s-line,Name a spectral line used in astronomy,[O III] 5007,30,oiii|o iii|oiii 5007|5007|4959|oiii 4959,Forbidden doubly ionized oxygen; often the brightest optical line in nebulae.
+student,s-line,Name a spectral line used in astronomy,[N II] 6584,30,nii|n ii|nii 6584|6584|6548,Forbidden ionized nitrogen flanking H-alpha; used in BPT diagrams.
+student,s-line,Name a spectral line used in astronomy,[S II] 6716 6731,30,sii|s ii|6716|6731|sii 6716|sii 6731,Forbidden ionized sulfur doublet whose ratio measures electron density.
+student,s-line,Name a spectral line used in astronomy,Ca II H and K,30,ca ii|caii|ca ii h and k|h and k|calcium h and k|ca h and k|3934|3968,Strong calcium absorption at 3934 and 3968 Å; traces stellar activity.
+student,s-line,Name a spectral line used in astronomy,Na I D,30,sodium d|na d|nad|na i d|sodium doublet|5890|5896,Sodium doublet at 5890 and 5896 Å; traces cool gas and outflows.
+student,s-line,Name a spectral line used in astronomy,CO lines,60,co|carbon monoxide|co 1 0|co10|co rotational lines,Rotational transitions of CO at millimeter wavelengths; the standard tracer of molecular gas.
+student,s-line,Name a spectral line used in astronomy,[O II] 3727,60,oii|o ii|3727|3726|3729|oii 3727,Forbidden ionized oxygen doublet; a star-formation tracer at higher redshift.
+student,s-line,Name a spectral line used in astronomy,Mg II 2796 2803,60,mg ii|mgii|mg ii doublet|2796|2803,Ultraviolet magnesium doublet; traces circumgalactic gas in quasar absorption spectra.
+student,s-line,Name a spectral line used in astronomy,He II 4686,60,he ii|heii|4686,Ionized helium recombination line that needs very hard ionizing photons.
+student,s-line,Name a spectral line used in astronomy,[C II] 158 micron,85,cii|c ii|158 micron|158 um|158um|cii 158,Far-infrared fine-structure line; the main coolant of neutral gas.
+student,s-line,Name a spectral line used in astronomy,Fe K-alpha,85,fe k alpha|iron k alpha|fe kalpha|fe ka|iron line|6.4 kev,Iron fluorescence at 6.4 keV from gas near accreting black holes.
+student,s-line,Name a spectral line used in astronomy,OH 18 cm lines,100,oh|oh lines|hydroxyl|oh 18 cm|18 cm|1665|1667|oh maser,Hydroxyl transitions near 1665 and 1667 MHz; often seen as masers.
 tenured,t-fb,Name a feedback process in galaxy evolution,Supernova feedback,10,supernovae|supernova|sn feedback|stellar feedback,Energy and momentum from supernovae heat and drive out gas.
 tenured,t-fb,Name a feedback process in galaxy evolution,AGN feedback,10,agn|black hole feedback|quasar feedback,Accreting black holes heat or eject gas and suppress cooling.
 tenured,t-fb,Name a feedback process in galaxy evolution,Stellar winds,30,winds|stellar wind,Pre-supernova feedback from massive-star winds.
@@ -215,3 +356,33 @@ tenured,t-ism,Name a heating or cooling process in the ISM,Gas–grain collision
 tenured,t-ism,Name a heating or cooling process in the ISM,Ambipolar diffusion heating,85,ambipolar diffusion|ion neutral friction|ion neutral drift,Friction between ions and neutrals in magnetized gas.
 tenured,t-ism,Name a heating or cooling process in the ISM,Adiabatic expansion,85,adiabatic|expansion cooling|adiabatic cooling,Expanding superbubbles and outflows cool as they do work.
 tenured,t-ism,Name a heating or cooling process in the ISM,Inverse Compton cooling,100,inverse compton|compton cooling|cmb compton|compton,Hot electrons scatter CMB photons; important at high redshift.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,H-alpha,10,halpha|h alpha|ha|6563,The main tracer of ionized gas and current star formation.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,[O III] 5007,10,oiii|o iii|oiii 5007|5007|4959,Bright forbidden line from ionized gas; strong in AGN and low-metallicity starbursts.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,4000 Å break,30,4000 break|4000 a break|d4000|d4000 break|4000 angstrom break,Absorption pile-up below 4000 Å from metals in old stars; an age indicator.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,[N II] 6584,30,nii|n ii|nii 6584|6584|6548,Forbidden nitrogen beside H-alpha; separates star formation from AGN in BPT diagrams.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,[O II] 3727,30,oii|o ii|3727|3726|3729,Forbidden oxygen doublet used for star formation rates at higher redshift.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,Ca II H and K,30,ca ii|caii|h and k|ca h and k|calcium h and k|3934|3968,Strong absorption from the old stellar population; used for redshifts.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,Na I D,30,sodium d|na d|nad|na i d|5890|5896,Interstellar and stellar sodium absorption; traces cool outflows.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,Broad emission lines,60,broad lines|blr|broad line region|broad balmer lines,Lines thousands of km/s wide from gas orbiting an AGN.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,[S II] 6716 6731,60,sii|s ii|6716|6731,Doublet whose ratio gives electron density; strong in diffuse ionized gas and shocks.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,Mg b triplet,60,mgb|mg b|magnesium b|mg b triplet|5175,Absorption from old stars used for velocity dispersions and alpha abundances.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,Lyman-alpha,60,lyman alpha|lyalpha|ly alpha|lya|1216,Emission or absorption that dominates high-redshift galaxy spectra.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,Balmer break,60,balmer jump|3646,The step at the Balmer limit; strongest when A stars dominate the light.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,Strong Balmer absorption,85,balmer absorption|h delta absorption|hdelta absorption|e+a|post starburst|k+a,Deep Balmer absorption without emission marks a post-starburst (E+A) galaxy.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,PAH features,85,pah|pahs|polycyclic aromatic hydrocarbons|aromatic features|7.7 micron,Mid-infrared emission bands from small dust grains in star-forming galaxies.
+tenured,t-galspec,Name a spectroscopic feature typical of galaxy spectra,[Ne V] 3426,100,nev|ne v|3426,Needs very energetic photons; a clean signature of an AGN.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,Balmer lines,10,balmer|balmer series|hydrogen lines|halpha|h alpha|hbeta|h beta,Strongest in A stars near 10000 K.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,Ca II H and K,10,ca ii|caii|h and k|ca h and k|calcium h and k|3934|3968,Dominant in cool stars; their emission cores trace chromospheric activity.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,Na I D,30,sodium d|na d|nad|na i d|5890|5896,Strong in cool dwarfs; gravity-sensitive.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,Mg b triplet,30,mgb|mg b|magnesium b|mg b triplet|5175,Gravity- and metallicity-sensitive absorption in FGK stars.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,Fe I lines,30,fe i|fei|iron lines|neutral iron|metal lines,Hundreds of iron lines used to measure metallicity.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,TiO bands,30,tio|titanium oxide|tio bands,Molecular bands that define the M spectral class.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,Balmer jump,60,balmer break|balmer discontinuity|3646,The step at the Balmer limit; sensitive to temperature and surface gravity.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,G band,60,g band|ch band|ch|4300,CH molecular absorption near 4300 Å in G and K stars.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,He I lines,60,he i|hei|neutral helium|helium lines|4471|5876,Neutral helium absorption that defines B stars.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,Ca II triplet,60,ca ii triplet|calcium triplet|cat|8498|8542|8662,Near-infrared lines used for radial velocities and metallicities of giants.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,He II lines,85,he ii|heii|ionized helium|4686|4542,Ionized helium absorption that defines O stars.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,P Cygni profiles,85,p cygni|p cyg|pcygni|p cygni profile,Emission with blueshifted absorption from a stellar wind.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,Li I 6708,85,lithium|li i|li 6708|6708|lithium 6708,Lithium absorption that signals youth or the Spite plateau.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,VO bands,100,vo|vanadium oxide|vo bands,Molecular bands that appear in the latest M stars.
+tenured,t-starspec,Name a spectroscopic feature typical of stellar spectra,Swan bands,100,swan|c2|c2 swan bands|swan bands,C2 molecular bands that mark carbon stars.
