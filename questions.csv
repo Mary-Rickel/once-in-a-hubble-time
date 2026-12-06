@@ -55,21 +55,21 @@ amateur,a-gal,Name a type of galaxy,Low surface brightness,85,lsb|lsb galaxy|low
 amateur,a-gal,Name a type of galaxy,Ultra-diffuse,100,udg|ultra diffuse galaxy|ultradiffuse,Milky Way-sized but with ~1% of its stars.
 amateur,a-gal,Name a type of galaxy,Green pea,100,green peas|green pea galaxy,Compact starbursts found by Galaxy Zoo volunteers; strong [O III] makes them green.
 amateur,a-gal,Name a type of galaxy,Jellyfish,100,jellyfish galaxy,Gas tails stripped by ram pressure as it falls into a cluster.
-amateur,a-sun,Name a feature of the Sun,Sunspot,10,sunspots,"Cooler, darker areas where magnetic fields suppress convection."
-amateur,a-sun,Name a feature of the Sun,Solar flare,10,flare|flares|solar flares,A sudden burst of energy from tangled magnetic fields.
-amateur,a-sun,Name a feature of the Sun,Corona,30,solar corona,"The million-degree outer atmosphere, seen during total eclipses."
-amateur,a-sun,Name a feature of the Sun,Prominence,30,prominences|solar prominence,"A loop of cool, dense plasma held above the surface by magnetic fields."
-amateur,a-sun,Name a feature of the Sun,Coronal mass ejection,30,cme|cmes|coronal mass ejections,A billion-ton cloud of plasma launched into space.
-amateur,a-sun,Name a feature of the Sun,Photosphere,30,,"The visible surface, about 5,800 K."
-amateur,a-sun,Name a feature of the Sun,Chromosphere,60,,The thin layer above the photosphere that glows red in Hα.
-amateur,a-sun,Name a feature of the Sun,Granulation,60,granules|granule,"Convection cells about 1,000 km across that make the surface look grainy."
-amateur,a-sun,Name a feature of the Sun,Coronal hole,60,coronal holes,Dark regions of open field lines where the fast solar wind escapes.
-amateur,a-sun,Name a feature of the Sun,Filament,60,filaments,A prominence seen in silhouette against the disk.
-amateur,a-sun,Name a feature of the Sun,Spicule,85,spicules,Jets of chromospheric gas shooting up thousands of km.
-amateur,a-sun,Name a feature of the Sun,Faculae,85,facula,Bright patches near sunspots that make the Sun slightly brighter at solar maximum.
-amateur,a-sun,Name a feature of the Sun,Supergranulation,100,supergranules|supergranule,"Flow cells about 30,000 km across beneath the granulation."
-amateur,a-sun,Name a feature of the Sun,Coronal rain,100,,Plasma condensing in the corona and falling back along magnetic loops.
-amateur,a-sun,Name a feature of the Sun,Moreton wave,100,moreton waves,A flare-driven shock front racing across the chromosphere.
+student,a-sun,Name a feature of the Sun,Sunspot,10,sunspots,"Cooler, darker areas where magnetic fields suppress convection."
+student,a-sun,Name a feature of the Sun,Solar flare,10,flare|flares|solar flares,A sudden burst of energy from tangled magnetic fields.
+student,a-sun,Name a feature of the Sun,Corona,30,solar corona,"The million-degree outer atmosphere, seen during total eclipses."
+student,a-sun,Name a feature of the Sun,Prominence,30,prominences|solar prominence,"A loop of cool, dense plasma held above the surface by magnetic fields."
+student,a-sun,Name a feature of the Sun,Coronal mass ejection,30,cme|cmes|coronal mass ejections,A billion-ton cloud of plasma launched into space.
+student,a-sun,Name a feature of the Sun,Photosphere,30,,"The visible surface, about 5,800 K."
+student,a-sun,Name a feature of the Sun,Chromosphere,60,,The thin layer above the photosphere that glows red in Hα.
+student,a-sun,Name a feature of the Sun,Granulation,60,granules|granule,"Convection cells about 1,000 km across that make the surface look grainy."
+student,a-sun,Name a feature of the Sun,Coronal hole,60,coronal holes,Dark regions of open field lines where the fast solar wind escapes.
+student,a-sun,Name a feature of the Sun,Filament,60,filaments,A prominence seen in silhouette against the disk.
+student,a-sun,Name a feature of the Sun,Spicule,85,spicules,Jets of chromospheric gas shooting up thousands of km.
+student,a-sun,Name a feature of the Sun,Faculae,85,facula,Bright patches near sunspots that make the Sun slightly brighter at solar maximum.
+student,a-sun,Name a feature of the Sun,Supergranulation,100,supergranules|supergranule,"Flow cells about 30,000 km across beneath the granulation."
+student,a-sun,Name a feature of the Sun,Coronal rain,100,,Plasma condensing in the corona and falling back along magnetic loops.
+student,a-sun,Name a feature of the Sun,Moreton wave,100,moreton waves,A flare-driven shock front racing across the chromosphere.
 amateur,a-planet,Name a planet in our Solar System,Earth,10,the earth,Home; the only planet known to host life.
 amateur,a-planet,Name a planet in our Solar System,Mars,10,the red planet,The red planet; home to Olympus Mons and several rovers.
 amateur,a-planet,Name a planet in our Solar System,Jupiter,10,,The largest planet; more than twice the mass of all the others combined.
