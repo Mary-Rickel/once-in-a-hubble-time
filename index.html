@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Once in a Hubble Time</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: playful but exact, written for astronomers.
@@ -37,7 +38,7 @@ h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:80
   <svg id="sky" aria-hidden="true"></svg>
   <div class="wrap">
     <h1>Once in a Hubble Time</h1>
-    <p class="sub">Name something real, and the more obscure your correct answer, the deeper you see. After every prompt you get the full answer list, and prompts you struggle with come back next round.</p>
+    <p class="sub">Name something real, and the more obscure your correct answer, the deeper you see. After every prompt you get the full answer list,.</p>
     <div class="tiers" role="group" aria-label="Difficulty">
       <button data-tier="amateur" aria-pressed="true">Amateur</button>
       <button data-tier="student" aria-pressed="false">Student</button>
@@ -83,6 +84,9 @@ h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:80
 .gauge{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--o3),var(--ha));position:relative;margin:18px 0 6px}
 .gauge i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.forms{border-top:1px solid var(--line);margin-top:18px;padding-top:6px;font-size:15px}
+.forms p{margin:10px 0}
+.game a{color:var(--o3);text-underline-offset:3px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 </style>
 <style>
@@ -122,7 +126,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
     <ul class="legend">
       <li class="r10">Naked eye: 10</li><li class="r30">Binoculars: 30</li><li class="r60">Telescope: 60</li><li class="r85">Deep field: 85</li><li class="r100">Once in a Hubble Time: 100</li>
     </ul>
-    <p>Prototype: rarity points are set by hand for now. Your score sets a lookback time, scaled so a perfect round reaches the Big Bang; redshift and size follow from flat ΛCDM (H₀ = 70, Ω<sub>m</sub> = 0.3). Your progress stays in this browser only.</p>
+    <p>Prototype: rarity points are set by hand for now. Your score sets a lookback time, scaled so a perfect round reaches the Big Bang; redshift and size follow from flat ΛCDM (H₀ = 70, Ω<sub>m</sub> = 0.3).</p>
   </div>
 </footer>
 
@@ -130,6 +134,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 {
 const RN={10:'Naked eye',30:'Binoculars',60:'Telescope',85:'Deep field',100:'Once in a Hubble Time'};
 const ROUND=4, SECS=30;
+const FORM_Q='https://forms.gle/63VzxpRp39U6VWGo8';      // submit a new question
+const FORM_MISS='https://forms.gle/xCA4knT6vnajGNQe9';   // report a correct answer that was missed
 // Flat LambdaCDM, radiation neglected
 const H0=70, OM=0.3, OL=0.7;
 const TH=977.8/H0;                                                // Hubble time 1/H0 in Gyr (977.8 Gyr km/s/Mpc)
@@ -137,245 +143,19 @@ const T0=TH*2/(3*Math.sqrt(OL))*Math.asinh(Math.sqrt(OL/OM));    // age of the u
 function zOf(tL){                                                // redshift at lookback time tL (Gyr)
   const t=T0-tL; if(t<=0)return Infinity;
   return Math.pow(Math.sqrt(OL/OM)/Math.sinh(1.5*Math.sqrt(OL)*t/TH),2/3)-1}
-// [answer, points, "aliases|...", "one-line note"]
-const D={
-amateur:[
-{id:'a-exo',q:'Name a way to detect an exoplanet',a:[
-['Transit',10,'transit method|transits|transit photometry|transiting','The planet dims its star slightly as it crosses in front; Kepler and TESS found thousands this way.'],
-['Radial velocity',30,'radial velocity method|rv|doppler|doppler spectroscopy|doppler shift|wobble|doppler wobble|stellar wobble','The star’s spectrum shifts back and forth as the planet tugs it; how 51 Peg b was found in 1995.'],
-['Direct imaging',30,'imaging|coronagraph|coronagraphy|direct image','Block the starlight and photograph the planet itself; best for young, hot giants on wide orbits.'],
-['Gravitational microlensing',60,'microlensing|lensing|gravitational lensing','A foreground star and its planet briefly magnify a background star; sensitive to cold planets.'],
-['Astrometry',85,'astrometric|astrometric wobble','The star’s tiny side-to-side motion on the sky; Gaia is expected to find many giant planets this way.'],
-['Pulsar timing',100,'pulsar|pulsar timing variations','Planets shift a pulsar’s pulse arrival times; the first confirmed exoplanets (PSR B1257+12, 1992) were found this way.'],
-['Transit timing variations',100,'ttv|ttvs|transit timing','An unseen planet tugs a transiting one so its transits arrive early or late.']]},
-{id:'a-rem',q:'Name a type of stellar remnant',a:[
-['White dwarf',10,'white dwarfs','The Earth-sized core left by a Sun-like star, held up by electron degeneracy pressure.'],
-['Neutron star',10,'neutron stars','The city-sized neutron core left by a core-collapse supernova.'],
-['Black hole',10,'black holes|stellar black hole|stellar mass black hole','When the collapsing core is too massive to be a neutron star, nothing stops the collapse.'],
-['Pulsar',30,'pulsars|radio pulsar|millisecond pulsar','A rotating neutron star whose beamed emission sweeps past us like a lighthouse.'],
-['Supernova remnant',30,'snr|supernova remnants','The expanding debris shell, like the Crab Nebula or Cas A, rather than the compact core.'],
-['Magnetar',60,'magnetars','A neutron star with a ~10¹⁴–10¹⁵ G field; source of giant flares.'],
-['Planetary nebula',60,'planetary nebulae|pn','The envelope a dying Sun-like star throws off, lit by the hot white dwarf at its center.'],
-['Black dwarf',100,'black dwarfs','A white dwarf cooled until it stops glowing. Hypothetical: the universe is too young for any to exist yet.']]},
-{id:'a-moon',q:'Name a moon in the Solar System',a:[
-['The Moon',10,'moon|luna|earths moon|selene','Earth’s moon, probably formed from a giant impact.'],
-['Titan',10,'','Saturn’s largest moon, with a thick nitrogen atmosphere and methane lakes.'],
-['Europa',10,'','Jupiter moon with a subsurface ocean; target of NASA’s Europa Clipper.'],
-['Io',30,'','The most volcanically active body in the Solar System, heated by Jupiter’s tides.'],
-['Ganymede',30,'','The largest moon in the Solar System, bigger than Mercury.'],
-['Callisto',30,'','Jupiter’s heavily cratered outermost Galilean moon.'],
-['Enceladus',30,'','Saturn moon venting water plumes from its south pole.'],
-['Phobos',30,'','Mars’s larger moon, slowly spiraling inward.'],
-['Deimos',60,'','Mars’s smaller, outer moon.'],
-['Triton',60,'','Neptune’s largest moon; it orbits backward, likely a captured Kuiper belt object.'],
-['Charon',60,'','Pluto’s moon, so massive the pair orbit a point between them.'],
-['Mimas',60,'','Small Saturn moon marked by the huge Herschel crater.'],
-['Miranda',60,'','Uranus moon with jumbled terrain and the ~20 km cliff Verona Rupes.'],
-['Iapetus',85,'','Saturn moon with one dark and one bright hemisphere.'],
-['Rhea',85,'','Saturn’s second-largest moon.'],
-['Dione',85,'','Saturn moon with bright ice cliffs.'],
-['Tethys',85,'','Icy Saturn moon with the giant Odysseus crater.'],
-['Hyperion',85,'','Sponge-like Saturn moon that tumbles chaotically.'],
-['Titania',85,'','Uranus’s largest moon.'],
-['Oberon',85,'','Uranus’s outermost major moon.'],
-['Ariel',85,'','Uranus moon with the brightest surface of its major moons.'],
-['Umbriel',85,'','Uranus’s darkest major moon.'],
-['Amalthea',100,'','Small, red inner moon of Jupiter.'],
-['Proteus',100,'','Neptune’s second-largest moon, found by Voyager 2.'],
-['Nereid',100,'','Neptune moon on one of the most eccentric orbits of any moon.'],
-['Pan',100,'','Tiny ravioli-shaped moon clearing Saturn’s Encke Gap.'],
-['Dactyl',100,'','Moon of asteroid 243 Ida, the first asteroid moon confirmed (Galileo images).'],
-['Dimorphos',100,'','Asteroid moon that NASA’s DART spacecraft hit in 2022, shortening its orbit.']]},
-{id:'a-gal',q:'Name a type of galaxy',a:[
-['Spiral',10,'spiral galaxy|spirals','A rotating disk with spiral arms of young stars, gas and dust.'],
-['Elliptical',10,'elliptical galaxy|ellipticals','A smooth, featureless ball of mostly old stars.'],
-['Irregular',30,'irregular galaxy|irregulars','No regular shape, like the Magellanic Clouds.'],
-['Barred spiral',30,'barred|barred spiral galaxy','A spiral with a central bar of stars; the Milky Way is one.'],
-['Dwarf',30,'dwarf galaxy|dwarf spheroidal|dwarf elliptical|dwarf irregular','Small galaxies of up to a few billion stars, the most common type.'],
-['Lenticular',60,'s0|lenticular galaxy','A disk with no spiral arms, between spirals and ellipticals.'],
-['Starburst',60,'starburst galaxy','Forming stars far faster than it can sustain, like M82.'],
-['Seyfert',85,'seyfert galaxy','A spiral with a bright active nucleus.'],
-['Ring',85,'ring galaxy','A ring of star formation, often from a head-on collision, like the Cartwheel.'],
-['Low surface brightness',85,'lsb|lsb galaxy|low surface brightness galaxy','So diffuse it barely stands out from the sky background.'],
-['Ultra-diffuse',100,'udg|ultra diffuse galaxy|ultradiffuse','Milky Way-sized but with ~1% of its stars.'],
-['Green pea',100,'green peas|green pea galaxy','Compact starbursts found by Galaxy Zoo volunteers; strong [O III] makes them green.'],
-['Jellyfish',100,'jellyfish galaxy','Gas tails stripped by ram pressure as it falls into a cluster.']]},
-{id:'a-sun',q:'Name a feature of the Sun',a:[
-['Sunspot',10,'sunspots','Cooler, darker areas where magnetic fields suppress convection.'],
-['Solar flare',10,'flare|flares|solar flares','A sudden burst of energy from tangled magnetic fields.'],
-['Corona',30,'solar corona','The million-degree outer atmosphere, seen during total eclipses.'],
-['Prominence',30,'prominences|solar prominence','A loop of cool, dense plasma held above the surface by magnetic fields.'],
-['Coronal mass ejection',30,'cme|cmes|coronal mass ejections','A billion-ton cloud of plasma launched into space.'],
-['Photosphere',30,'','The visible surface, about 5,800 K.'],
-['Chromosphere',60,'','The thin layer above the photosphere that glows red in Hα.'],
-['Granulation',60,'granules|granule','Convection cells about 1,000 km across that make the surface look grainy.'],
-['Coronal hole',60,'coronal holes','Dark regions of open field lines where the fast solar wind escapes.'],
-['Filament',60,'filaments','A prominence seen in silhouette against the disk.'],
-['Spicule',85,'spicules','Jets of chromospheric gas shooting up thousands of km.'],
-['Faculae',85,'facula','Bright patches near sunspots that make the Sun slightly brighter at solar maximum.'],
-['Supergranulation',100,'supergranules|supergranule','Flow cells about 30,000 km across beneath the granulation.'],
-['Coronal rain',100,'','Plasma condensing in the corona and falling back along magnetic loops.'],
-['Moreton wave',100,'moreton waves','A flare-driven shock front racing across the chromosphere.']]}
-],
-student:[
-{id:'s-rad',q:'Name a radiative process',a:[
-['Blackbody',10,'black body|thermal|thermal radiation|blackbody radiation|planck','Thermal emission from matter in equilibrium, described by the Planck function.'],
-['Synchrotron',10,'synchrotron radiation','Relativistic electrons spiraling in magnetic fields; powers radio jets and SNRs.'],
-['Bremsstrahlung',10,'free free|braking radiation|thermal bremsstrahlung|free free emission','Electrons decelerating in ions’ fields; radio continuum of HII regions, X-rays of clusters.'],
-['Recombination',30,'free bound|radiative recombination|recombination radiation','An electron captured by an ion emits a photon, giving Balmer lines and continuum.'],
-['Bound–bound line emission',30,'bound bound|line emission|atomic transitions|spectral lines|emission lines','Electrons dropping between energy levels emit spectral lines.'],
-['Inverse Compton',30,'inverse compton scattering|ic','Fast electrons boost low-energy photons to X- and gamma rays; the Sunyaev–Zel’dovich effect.'],
-['Thomson scattering',30,'thomson|electron scattering','Low-energy photons scattering off free electrons, with no energy change.'],
-['Compton scattering',60,'compton','A high-energy photon loses energy to an electron.'],
-['21-cm spin-flip',60,'21 cm|21cm|hyperfine|spin flip|hi line|21 cm line','Hydrogen hyperfine transition; maps neutral gas across galaxies.'],
-['Cyclotron',60,'cyclotron radiation|gyroradiation','The non-relativistic cousin of synchrotron, emitted at the gyrofrequency.'],
-['Rayleigh scattering',60,'rayleigh','Scattering by particles much smaller than the wavelength, ∝ λ⁻⁴.'],
-['Maser emission',85,'maser|masers|stimulated emission','Stimulated emission from population inversion, e.g. OH and H₂O masers.'],
-['Pair annihilation',85,'annihilation|positron annihilation|511 kev','Electron–positron pairs annihilate into 511 keV photons, seen from the Galactic center.'],
-['Curvature radiation',85,'curvature','Charges streaming along curved magnetic field lines, as in pulsar magnetospheres.'],
-['Cherenkov radiation',85,'cherenkov|cerenkov|cerenkov radiation','Charges faster than light in a medium; ground telescopes use it to detect gamma-ray air showers.'],
-['Two-photon emission',100,'two photon|2 photon|two photon continuum','Decay from hydrogen’s 2s level by two photons, a nebular continuum.']]},
-{id:'s-dist',q:'Name a rung of the cosmic distance ladder',a:[
-['Parallax',10,'trigonometric parallax|stellar parallax','Geometric distance from Earth’s orbit; Gaia measures it for over a billion stars.'],
-['Cepheid variables',10,'cepheid|cepheids|leavitt law|period luminosity|period luminosity relation','Henrietta Leavitt’s period–luminosity law.'],
-['Type Ia supernovae',10,'type ia|sn ia|snia|type 1a|supernova|supernovae|type ia supernova','Standardizable candles that revealed cosmic acceleration.'],
-['Hubble’s law',30,'hubble law|hubbles law|redshift|hubble lemaitre law|hubble flow','Distance from recession velocity, d = v/H₀.'],
-['Tip of the red giant branch',30,'trgb|tip of the red giant branch','The helium flash caps red giant luminosity at a nearly fixed I-band magnitude.'],
-['Tully–Fisher relation',30,'tully fisher|tf','Spiral rotation speed predicts luminosity; often measured from HI line widths.'],
-['RR Lyrae stars',30,'rr lyrae|rr lyrae variables','Old pulsating stars of nearly constant luminosity.'],
-['Radar ranging',60,'radar','Timing radar echoes from planets set the AU.'],
-['Main-sequence fitting',60,'main sequence fitting|ms fitting|spectroscopic parallax','Matching a cluster’s main sequence to a calibrated one.'],
-['Fundamental plane',60,'faber jackson|dn sigma|d sigma|fundamental plane','Relates size, surface brightness and velocity dispersion of ellipticals.'],
-['Surface brightness fluctuations',60,'sbf','Pixel-to-pixel graininess from resolved stars shrinks with distance.'],
-['Eclipsing binaries',85,'eclipsing binary|detached eclipsing binaries','Radii from light curves plus velocities give direct distances, e.g. to the LMC.'],
-['Water megamasers',85,'megamaser|megamasers|maser|masers|ngc 4258|water megamaser','Geometric distance from masers orbiting a black hole, like NGC 4258.'],
-['Standard sirens',85,'standard siren|gravitational waves|gravitational wave|gw170817','Gravitational-wave amplitude gives distance directly.'],
-['Lensing time delays',85,'time delay|time delays|time delay cosmography|strong lensing','Delays between lensed quasar images measure H₀.'],
-['Mira variables',85,'mira|miras','Long-period variables with an infrared period–luminosity law.'],
-['JAGB stars',100,'jagb|j region asymptotic giant branch|j region agb','Carbon-rich AGB stars with near-constant J-band magnitude.'],
-['Planetary nebula luminosity function',100,'pnlf','The bright cutoff of the [O III] 5007 luminosity function is a standard candle.'],
-['Moving cluster method',100,'moving cluster|convergent point','Proper motions converging on a point gave the Hyades distance.'],
-['Globular cluster luminosity function',100,'gclf','The peak of the globular cluster brightness distribution.']]},
-{id:'s-opac',q:'Name a source of opacity in stars',a:[
-['Electron scattering',10,'thomson|thomson scattering|electron|es','Dominates in the hot, fully ionized interiors of massive stars.'],
-['Bound–free absorption',10,'bound free|photoionization|photoelectric absorption|kramers|kramers opacity','Photons ionizing atoms; follows Kramers’ law, κ ∝ ρT⁻³·⁵.'],
-['Free–free absorption',10,'free free|inverse bremsstrahlung','Free electrons absorb photons near ions; also Kramers-like.'],
-['H⁻ ion',30,'h minus|hminus|negative hydrogen|negative hydrogen ion','Dominant continuum opacity in the Sun’s photosphere.'],
-['Bound–bound absorption',30,'bound bound|line absorption|lines|line opacity|line blanketing','Absorption in spectral lines; line blanketing reshapes stellar spectra.'],
-['Molecules',60,'molecular|tio|water|molecular bands|molecular opacity','TiO, H₂O and CO bands dominate in M dwarfs and cool giants.'],
-['Dust grains',60,'dust|grains','Condensed grains in AGB atmospheres and brown dwarfs.'],
-['Rayleigh scattering',85,'rayleigh','Scattering by H and H₂ in cool stellar atmospheres.'],
-['Electron conduction',85,'conduction|conductive opacity|conductive','Degenerate electrons carry heat efficiently in white dwarfs, giving low effective opacity.'],
-['Iron opacity bump',100,'iron bump|z bump|fe bump|kappa mechanism|iron opacity','Fe-group opacity near 200,000 K drives β Cephei pulsations via the κ mechanism.']]},
-{id:'s-cos',q:'Name a cosmological parameter',a:[
-['Hubble constant',10,'h0|hubble parameter|hubble','Today’s expansion rate; the CMB–Cepheid “Hubble tension”.'],
-['Matter density',10,'omega m|omegam|omega matter|matter density parameter','Ω_m ≈ 0.3, about one sixth of it baryons.'],
-['Dark energy density',10,'omega lambda|cosmological constant|lambda|dark energy|omega de','Ω_Λ ≈ 0.7, driving accelerated expansion.'],
-['Baryon density',30,'omega b|omega baryon|baryon fraction|baryon density parameter','Ω_b h², pinned by BBN and the CMB acoustic peaks.'],
-['Curvature',30,'omega k|omegak|spatial curvature|curvature density','Ω_k, consistent with a flat universe.'],
-['Age of the universe',30,'age|t0','A derived parameter, about 13.8 Gyr in ΛCDM.'],
-['Dark energy equation of state',60,'w|equation of state|w0|wa','w = P/ρc², exactly −1 for a cosmological constant.'],
-['σ8',60,'sigma 8|sigma8|s8','Amplitude of matter fluctuations on 8 h⁻¹ Mpc scales; the S₈ tension.'],
-['Scalar spectral index',60,'ns|n s|spectral index|scalar spectral index|tilt','n_s ≈ 0.965, the slight red tilt predicted by inflation.'],
-['Deceleration parameter',60,'q0|deceleration','q₀ < 0 means accelerating expansion.'],
-['Reionization optical depth',85,'tau|optical depth|reionization|tau reionization','τ ≈ 0.05, Thomson scattering of CMB photons after reionization.'],
-['Primordial amplitude',85,'as|a s|scalar amplitude|amplitude of fluctuations','A_s, the amplitude of the primordial power spectrum.'],
-['Sum of neutrino masses',85,'neutrino mass|neutrino masses|mnu|sum mnu','Σm_ν, bounded by the CMB and large-scale structure.'],
-['N_eff',100,'neff|n eff|effective number of neutrino species|effective number of relativistic species','Effective number of relativistic species, 3.044 in the Standard Model.'],
-['Tensor-to-scalar ratio',100,'r|tensor to scalar|tensor to scalar ratio','r, the amplitude of primordial gravitational waves from inflation.']]},
-{id:'s-mass',q:'Name a way a star loses mass',a:[
-['Stellar wind',10,'wind|winds|solar wind|stellar winds','A steady outflow from the star’s surface.'],
-['Supernova',10,'supernovae|supernova explosion|core collapse','The star’s envelope is blown off in the explosion.'],
-['Planetary nebula ejection',10,'planetary nebula|planetary nebulae|pn','A Sun-like star sheds its envelope at the end of the AGB.'],
-['Roche-lobe overflow',30,'roche lobe overflow|rlof|mass transfer|binary mass transfer|roche lobe','Gas spills onto a companion in a close binary.'],
-['Nova',30,'novae|classical nova','Thermonuclear runaway on a white dwarf ejects accreted shell material.'],
-['Coronal mass ejections',30,'cme|cmes|coronal mass ejection','Magnetic eruptions carry plasma away from the corona.'],
-['Line-driven wind',60,'radiation driven wind|line driven|cak wind|radiatively driven wind|o star wind','Radiation pressure on UV lines powers the winds of hot massive stars (CAK theory).'],
-['Dust-driven wind',60,'dust driven|agb wind|superwind','Radiation pushes on dust in cool AGB atmospheres.'],
-['Common-envelope ejection',60,'common envelope','A binary inspiral inside a shared envelope unbinds it.'],
-['LBV eruptions',60,'lbv|luminous blue variable|eta carinae|great eruption','Giant eruptions like Eta Carinae’s in the 1840s.'],
-['Tidal disruption',85,'tde|tidal disruption event|tidal stripping','A star torn apart near a supermassive black hole.'],
-['Neutrino losses',100,'neutrinos|neutrino','Neutrinos carry off ~99% of the energy of core collapse.'],
-['Radiating mass–energy',100,'radiation|luminosity|fusion|e mc2|photons','The Sun converts about 4 million tonnes of mass to light every second.'],
-['Pulsational pair instability',100,'ppisn|pulsational pair instability supernova|pair instability','Pair-production pulses eject shells from very massive stars before core collapse.']]}
-],
-tenured:[
-{id:'t-fb',q:'Name a feedback process in galaxy evolution',a:[
-['Supernova feedback',10,'supernovae|supernova|sn feedback|stellar feedback','Energy and momentum from supernovae heat and drive out gas.'],
-['AGN feedback',10,'agn|black hole feedback|quasar feedback','Accreting black holes heat or eject gas and suppress cooling.'],
-['Stellar winds',30,'winds|stellar wind','Pre-supernova feedback from massive-star winds.'],
-['Radiation pressure',30,'radiation pressure on dust|radiative feedback','Photon momentum on dust disrupts star-forming clouds.'],
-['Photoionization',30,'photoionisation|photoionization heating|hii region expansion|ionizing radiation','Ionizing photons heat gas and expand HII regions.'],
-['Radio-mode feedback',30,'radio mode|jets|maintenance mode|jet feedback|kinetic mode','AGN jets inflate cavities and offset cooling in cluster cores.'],
-['Quasar-mode winds',60,'quasar mode|quasar winds|radiative mode|agn winds|ufos|ultra fast outflows','Radiatively driven AGN winds, including ultra-fast outflows.'],
-['Cosmic-ray feedback',60,'cosmic rays|cosmic ray|cosmic ray driven winds','Cosmic-ray pressure gradients drive cool, slow winds.'],
-['Galactic fountain',60,'fountain|fountains|galactic fountains','Disk gas launched by star formation cools and rains back, mixing metals and angular momentum.'],
-['Morphological quenching',85,'morphological|bulge stabilization','A massive bulge stabilizes the gas disk against star formation.'],
-['Protostellar outflows',85,'protostellar jets|outflows|bipolar outflows|herbig haro','Jets from forming stars stir turbulence in their natal clouds.'],
-['Photoelectric heating',85,'photoelectric','FUV photons eject electrons from grains, heating the neutral ISM.'],
-['X-ray binary heating',100,'xrbs|x ray binaries|hmxbs|high mass x ray binaries','Pre-heating of the IGM at cosmic dawn by early X-ray binaries.'],
-['Lyman-α radiation pressure',100,'lya|lyman alpha|ly alpha|lyman alpha pressure|resonant scattering','Resonant scattering of Lyα photons pushes on gas in early galaxies.']]},
-{id:'t-cusp',q:'Name a proposed solution to the cusp–core problem',a:[
-['Baryonic feedback',10,'feedback|supernova feedback|supernova outflows|stellar feedback|bursty star formation|outflows','Repeated outflows make the potential fluctuate and pump energy into dark matter orbits.'],
-['Self-interacting dark matter',10,'sidm|self interacting','Dark matter scattering thermalizes and flattens the inner halo.'],
-['Warm dark matter',30,'wdm|sterile neutrinos|sterile neutrino','Free-streaming suppresses small-scale structure.'],
-['Fuzzy dark matter',30,'fdm|ultralight axions|ula|wave dark matter|ultralight dark matter|axions|axion','Kpc-scale de Broglie wavelengths form solitonic cores.'],
-['Observational systematics',60,'systematics|beam smearing|non circular motions|noncircular motions|pressure support|inclination errors','Beam smearing, non-circular motions and pressure support can hide cusps.'],
-['MOND',60,'modified newtonian dynamics|modified gravity','Removes the halo entirely; rotation curves follow the baryons.'],
-['AGN feedback',60,'agn','Black-hole-driven outflows flatten cores in massive galaxies.'],
-['Dynamical friction from gas clumps',85,'dynamical friction|gas clumps|clump heating','Sinking clumps transfer orbital energy to the halo.'],
-['Bar–halo interaction',85,'bars|bar|bar halo','Angular momentum exchange with a bar can soften the cusp.'],
-['Decaying dark matter',100,'decaying|late decaying dark matter','Late decays give daughter particles kicks that puff up the halo center.']]},
-{id:'t-dig',q:'Name a proposed ionization source for extraplanar diffuse ionized gas',a:[
-['Leaky HII regions',10,'ob stars|leaking photons|leaky hii regions|massive stars|lyman continuum leakage|photon leakage|o stars','Lyman-continuum photons from OB stars escaping the disk; the leading energy source.'],
-['HOLMES',30,'hot low mass evolved stars|post agb|post agb stars|white dwarfs|hot evolved stars|pagb','Hot low-mass evolved stars give a hard field that raises line ratios with height.'],
-['Shocks',30,'shock|shock ionization|supernova shocks','Supernova-driven shocks contribute collisional ionization.'],
-['Turbulent mixing layers',60,'tml|mixing layers|turbulent mixing','Interfaces between hot and cool gas produce intermediate-temperature ions.'],
-['Cosmic rays',60,'cosmic ray|cosmic ray heating','Cosmic-ray heating proposed to explain rising [N II]/Hα off the plane.'],
-['AGN',60,'active galactic nucleus|agn ionization|fossil agn','Current or fossil nuclear activity ionizing gas along the minor axis.'],
-['Magnetic reconnection',85,'reconnection','Reconnection heating as a supplemental source.'],
-['Photoelectric heating',85,'photoelectric|photoelectric heating|dust heating','Supplemental heating, not ionization, to explain line ratios rising with height.'],
-['Extragalactic UV background',85,'uvb|uv background|metagalactic|cosmic uv background|extragalactic background','Too weak to matter except at large heights and the outer edges of disks.'],
-['X-rays',85,'xray|x ray|soft x rays|hot halo','Soft X-rays from the hot halo add a little ionization.'],
-['Runaway OB stars',100,'runaway stars|runaways|field ob stars|halo ob stars','OB stars ejected above the disk ionize gas in place.'],
-['Decaying neutrinos',100,'sciama|decaying neutrinos|neutrino decay|decaying dark matter','Dennis Sciama’s 1990 proposal that decaying dark-matter neutrinos ionize the ISM.']]},
-{id:'t-gr',q:'Name an observational test of general relativity',a:[
-['Perihelion precession of Mercury',10,'mercury|perihelion precession|mercury perihelion|precession of mercury','The anomalous 43″ per century that Newtonian gravity couldn’t explain.'],
-['Light deflection',10,'gravitational lensing|lensing|light bending|eddington|1919 eclipse|deflection of light','Starlight bent near the Sun, confirmed at the 1919 eclipse.'],
-['Gravitational waves',10,'ligo|gw|gw150914|gravitational wave detection','LIGO’s 2015 detection of a binary black hole merger.'],
-['Gravitational redshift',30,'pound rebka|redshift|gravitational time dilation|time dilation','Pound–Rebka in 1959, and white dwarf spectra.'],
-['Shapiro delay',30,'shapiro|time delay|radar echo delay','Radar echoes slowed passing near the Sun.'],
-['Binary pulsar orbital decay',30,'hulse taylor|binary pulsar|psr b1913+16|orbital decay','The Hulse–Taylor orbit decays exactly as GW emission predicts.'],
-['Black hole shadow',30,'eht|event horizon telescope|m87|black hole image|shadow','Shadow size of M87* and Sgr A* matches the Kerr metric.'],
-['GPS clock corrections',30,'gps','Satellite clocks would drift ~38 μs/day without relativistic corrections.'],
-['Frame dragging',60,'lense thirring|gravity probe b|lageos|frame dragging','Measured by Gravity Probe B and LAGEOS.'],
-['Geodetic precession',60,'de sitter precession|geodetic effect|geodetic','Gyroscope precession in curved spacetime, measured by Gravity Probe B.'],
-['S2 orbit around Sgr A*',60,'s2|s2 star|sgr a|s stars|schwarzschild precession of s2','Gravitational redshift and Schwarzschild precession of a star at the Galactic center.'],
-['Double pulsar',85,'psr j0737 3039|j0737|double pulsar','The most precise strong-field tests in a binary.'],
-['Cassini radio tracking',85,'cassini|ppn gamma|gamma','Bounds the PPN parameter γ to within ~10⁻⁵ of GR.'],
-['Lunar laser ranging',85,'llr|nordtvedt|nordtvedt effect|strong equivalence principle','Tests the strong equivalence principle (Nordtvedt effect).'],
-['Hafele–Keating experiment',85,'hafele keating|atomic clocks on planes','Atomic clocks flown around the world in 1971.'],
-['Speed of gravity (GW170817)',100,'gw170817|speed of gravity|speed of gravitational waves','GWs and gamma rays arrived within ~2 s after 130 million years.'],
-['Ringdown tests',100,'ringdown|quasinormal modes|no hair|black hole spectroscopy','Quasinormal modes of merger remnants test the no-hair theorem.']]},
-{id:'t-ism',q:'Name a heating or cooling process in the ISM',a:[
-['Photoelectric heating',10,'photoelectric|pah heating|grain photoelectric heating|dust photoelectric','FUV photons eject electrons from grains and PAHs; the main heating of neutral gas.'],
-['[C II] 158 μm cooling',10,'cii|c ii|158 micron|158 um|carbon fine structure|ionized carbon','The dominant coolant of the neutral ISM.'],
-['Cosmic-ray heating',30,'cosmic rays|cosmic ray|cr heating','Dominant heating inside dense, shielded molecular clouds.'],
-['Photoionization heating',30,'photoionization|photoionisation','The excess energy of photoelectrons heats ionized gas.'],
-['Shock heating',30,'shocks|shock','Supernovae and cloud collisions heat gas in shocks.'],
-['Lyman-α cooling',30,'lyman alpha|lya|ly alpha','Collisionally excited Lyα cools gas near 10⁴ K.'],
-['CO rotational cooling',30,'co|co lines|co cooling|carbon monoxide','The main coolant of molecular clouds.'],
-['Forbidden metal-line cooling',30,'forbidden lines|metal lines|metal line cooling|collisionally excited lines|oiii|nii|sii|optical forbidden lines','Collisionally excited [O III], [N II], [S II] lines regulate HII region temperatures.'],
-['[O I] 63 μm cooling',60,'oi|o i|63 micron|63 um|oxygen fine structure','Takes over from [C II] in warmer, denser gas.'],
-['H₂ cooling',60,'h2|molecular hydrogen','Important in primordial, metal-free gas forming the first stars.'],
-['X-ray heating',60,'x rays|xray|x ray','Penetrating X-rays heat and partially ionize gas.'],
-['Turbulent dissipation',60,'turbulence|turbulent heating','Decaying turbulence heats the gas.'],
-['Free–free cooling',60,'bremsstrahlung|free free','Dominant cooling of the hottest gas, above ~10⁷ K.'],
-['Gas–grain collisions',85,'gas grain|dust cooling|gas dust collisions|gas grain coupling','Couples gas and dust temperatures in dense cores.'],
-['Ambipolar diffusion heating',85,'ambipolar diffusion|ion neutral friction|ion neutral drift','Friction between ions and neutrals in magnetized gas.'],
-['Adiabatic expansion',85,'adiabatic|expansion cooling|adiabatic cooling','Expanding superbubbles and outflows cool as they do work.'],
-['Inverse Compton cooling',100,'inverse compton|compton cooling|cmb compton|compton','Hot electrons scatter CMB photons; important at high redshift.']]}
-]};
+// Questions live in questions.csv (one row per answer):
+// tier, prompt_id, prompt, answer, points, aliases (separated by |), note
+const TIERS=['amateur','student','tenured'];
+let D={amateur:[],student:[],tenured:[]}, loaded=false;
+function buildD(rows){
+  const d={amateur:[],student:[],tenured:[]}, byId={}, bad=[];
+  rows.forEach((r,i)=>{
+    const t=(r.tier||'').trim().toLowerCase(), pts=Number(r.points);
+    if(!TIERS.includes(t)||!RN[pts]||!r.prompt_id||!r.answer){bad.push(i+2);return}   // i+2 = spreadsheet row number
+    if(!byId[r.prompt_id]){byId[r.prompt_id]={id:r.prompt_id.trim(),q:r.prompt.trim(),a:[]};d[t].push(byId[r.prompt_id])}
+    byId[r.prompt_id].a.push([r.answer.trim(),pts,(r.aliases||'').trim(),(r.note||'').trim()])});
+  if(bad.length)console.warn('questions.csv: skipped rows',bad.join(', '),'(check tier, points, prompt_id, answer)');
+  return d}
 
 // ---------- matching ----------
 const norm=s=>s.toLowerCase().replace(/[σΣ]/g,'sigma').replace(/[ωΩ]/g,'omega').replace(/[λΛ]/g,'lambda').replace(/τ/g,'tau')
@@ -391,23 +171,20 @@ function match(guess,prompt){
   return null}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// ---------- progress (this browser only) ----------
-let P={}; try{P=JSON.parse(localStorage.getItem('ohht')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('ohht',JSON.stringify(P))}catch(e){}};
-const weak=id=>P[id]&&P[id].last<60;
+// ---------- prompt selection: uniform random sample, no repeats within a round ----------
 function pick(tier){
-  const ps=D[tier].slice(), rank=p=>weak(p.id)?0:!P[p.id]?1:2;
-  ps.sort((a,b)=>rank(a)-rank(b)||((P[a.id]||{}).when||0)-((P[b.id]||{}).when||0)||Math.random()-.5);
+  const ps=D[tier].slice();
+  for(let i=ps.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ps[i],ps[j]]=[ps[j],ps[i]]}   // Fisher-Yates shuffle
   return ps.slice(0,ROUND)}
 
 // ---------- game ----------
 const G=document.getElementById('game');
 let tier='amateur', round=[], k=0, results=[], timer=null, t0=0;
-function start(){round=pick(tier);k=0;results=[];fly(0);ask()}
+function start(){if(!loaded)return;round=pick(tier);k=0;results=[];fly(0);ask()}
 const frac=()=>results.reduce((s,r)=>s+r.pts,0)/(round.length*100);
 function ask(){
   const p=round[k];
-  G.innerHTML=`<div class="meta"><span>Prompt ${k+1} of ${round.length}</span>${weak(p.id)?'<span class="badge">Review</span>':''}</div>
+  G.innerHTML=`<div class="meta"><span>Prompt ${k+1} of ${round.length}</span></div>
   <h2 class="q">${esc(p.q)}</h2><div class="timer"><i id="bar"></i></div>
   <div class="ans" id="f"><input id="in" aria-label="Your answer" placeholder="Type one answer" autocapitalize="off" spellcheck="false">
   <button type="button" class="primary" id="go">Submit</button><button type="button" id="pass">Pass</button></div>`;
@@ -434,11 +211,11 @@ function sparkle(el){
 function reveal(guess,timedOut){
   clearInterval(timer);
   const p=round[k], hit=guess?match(guess,p):null, pts=hit?hit[1]:0;
-  results.push({p,guess,hit,pts}); P[p.id]={last:pts,when:Date.now()}; save(); fly(frac());
+  results.push({p,guess,hit,pts}); fly(frac());
   const rare=pts===100;
   const v=hit?`${rare?BURST:''}<span class="${rare?'shine':'r'+pts}">${RN[pts]}: +${pts}</span><small>“${esc(guess)}” counts as ${esc(hit[0])}.</small>`
-    :guess?`Not on the list: 0<small>“${esc(guess)}” didn’t match. If it’s right, the list needs it; this prompt will come back.</small>`
-    :`${timedOut?'Time’s up':'Passed'}: 0<small>This prompt will come back next round.</small>`;
+    :guess?`Not on the list: 0<small>“${esc(guess)}” didn’t match. Think it should count? <a href="${FORM_MISS}" target="_blank" rel="noopener">Tell us here</a>.</small>`
+    :`${timedOut?'Time’s up':'Passed'}: 0<small>See the full list below.</small>`;
   const list=p.a.slice().sort((a,b)=>b[1]-a[1]).map(x=>`<li class="${hit&&hit[0]===x[0]?'you':''}"><b>${esc(x[0])}</b><span class="pts r${x[1]}">${RN[x[1]]} · ${x[1]}</span><p>${esc(x[3])}</p></li>`).join('');
   G.innerHTML=`<div class="meta"><span>Prompt ${k+1} of ${round.length}</span></div><h2 class="q">${esc(p.q)}</h2>
   <div class="verdict">${v}</div><ul class="list">${list}</ul>
@@ -448,7 +225,7 @@ function reveal(guess,timedOut){
   n.addEventListener('click',()=>{k++;k<round.length?ask():end()})}
 function end(){
   const tot=results.reduce((s,r)=>s+r.pts,0), max=round.length*100, gyr=tot/max*T0, z=zOf(gyr), a=1/(1+z);
-  const review=results.filter(r=>r.pts<60); fly(frac(),true);
+  fly(frac(),true);
   G.innerHTML=`<div class="end"><h2>${tot} of ${max} points</h2>
   <div class="stats"><div><span>Lookback time</span><b>${gyr.toFixed(2)} Gyr</b></div>
   <div><span>Redshift</span><b>z = ${isFinite(z)?z.toFixed(z<10?2:0):'\u221e'}</b></div>
@@ -464,10 +241,12 @@ function end(){
   <p>and the universe was a = 1/(1+z) of its present size.</p>
   <p>H\u2080 = ${H0} km/s/Mpc, \u03a9<sub>m</sub> = ${OM}, \u03a9<sub>\u039b</sub> = ${OL}, radiation neglected, so t\u2080 = ${T0.toFixed(2)} Gyr (a little less than the Hubble time 1/H\u2080 = ${TH.toFixed(2)} Gyr).</p></details>
   <ul class="list">${results.map(r=>`<li><b>${esc(r.p.q)}</b><span class="pts ${r.hit?'r'+r.pts:''}">${r.pts}</span><p>${r.hit?esc(r.hit[0]):r.guess?'“'+esc(r.guess)+'”: no match':'No answer'}</p></li>`).join('')}</ul>
-  ${review.length?`<p>Coming back next round for review: ${review.map(r=>esc(r.p.q)).join('; ')}.</p>`:'<p>No prompts flagged for review.</p>'}
-  <div class="row"><button class="primary" id="again">Play another ${tier} round</button><button id="reset">Reset progress</button></div></div>`;
-  document.getElementById('again').addEventListener('click',start);
-  document.getElementById('reset').addEventListener('click',()=>{P={};save();start()})}
+  <div class="forms">
+    <p>Want to submit a question? <a href="${FORM_Q}" target="_blank" rel="noopener">Put it here</a>.</p>
+    <p>If you answered something you suspect is right but was missed (either because the answer isn\u2019t there or because of a spelling/capitalization issue), please <a href="${FORM_MISS}" target="_blank" rel="noopener">fill out this form</a>.</p>
+  </div>
+  <div class="row"><button class="primary" id="again">Play another ${tier} round</button></div></div>`;
+  document.getElementById('again').addEventListener('click',start);}
 document.querySelectorAll('.tiers button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tiers button').forEach(x=>x.setAttribute('aria-pressed',x===b));tier=b.dataset.tier;start()}));
 
@@ -517,7 +296,10 @@ function fly(f,done){
   where.innerHTML=f===0?'On the launch pad. Score points to fly outward.'
     :f>=1?'You made it all the way back to <b>quantum fluctuations</b>. Once in a Hubble time.'
     :`${done?'Your round ended past':'Now passing'} <b>${stop[0]}</b>.`}
-start();
+fetch('questions.csv',{cache:'no-cache'})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
+  .then(t=>{D=buildD(Papa.parse(t.replace(/^\uFEFF/,''),{header:true,skipEmptyLines:true}).data);loaded=true;start()})
+  .catch(e=>{G.innerHTML='<h2 class="q">Couldn\u2019t load questions.csv</h2><p class="sub">Keep questions.csv next to index.html, and open the page through a web server (GitHub Pages, or python -m http.server) rather than by double-clicking the file.</p>'});
 }
 </script>
 </body>

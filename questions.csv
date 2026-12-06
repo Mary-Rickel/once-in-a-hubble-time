@@ -1,0 +1,217 @@
+﻿tier,prompt_id,prompt,answer,points,aliases,note
+amateur,a-exo,Name a way to detect an exoplanet,Transit,10,transit method|transits|transit photometry|transiting,The planet dims its star slightly as it crosses in front; Kepler and TESS found thousands this way.
+amateur,a-exo,Name a way to detect an exoplanet,Radial velocity,30,radial velocity method|rv|doppler|doppler spectroscopy|doppler shift|wobble|doppler wobble|stellar wobble,The star’s spectrum shifts back and forth as the planet tugs it; how 51 Peg b was found in 1995.
+amateur,a-exo,Name a way to detect an exoplanet,Direct imaging,30,imaging|coronagraph|coronagraphy|direct image,"Block the starlight and photograph the planet itself; best for young, hot giants on wide orbits."
+amateur,a-exo,Name a way to detect an exoplanet,Gravitational microlensing,60,microlensing|lensing|gravitational lensing,A foreground star and its planet briefly magnify a background star; sensitive to cold planets.
+amateur,a-exo,Name a way to detect an exoplanet,Astrometry,85,astrometric|astrometric wobble,The star’s tiny side-to-side motion on the sky; Gaia is expected to find many giant planets this way.
+amateur,a-exo,Name a way to detect an exoplanet,Pulsar timing,100,pulsar|pulsar timing variations,"Planets shift a pulsar’s pulse arrival times; the first confirmed exoplanets (PSR B1257+12, 1992) were found this way."
+amateur,a-exo,Name a way to detect an exoplanet,Transit timing variations,100,ttv|ttvs|transit timing,An unseen planet tugs a transiting one so its transits arrive early or late.
+amateur,a-rem,Name a type of stellar remnant,White dwarf,10,white dwarfs,"The Earth-sized core left by a Sun-like star, held up by electron degeneracy pressure."
+amateur,a-rem,Name a type of stellar remnant,Neutron star,10,neutron stars,The city-sized neutron core left by a core-collapse supernova.
+amateur,a-rem,Name a type of stellar remnant,Black hole,10,black holes|stellar black hole|stellar mass black hole,"When the collapsing core is too massive to be a neutron star, nothing stops the collapse."
+amateur,a-rem,Name a type of stellar remnant,Pulsar,30,pulsars|radio pulsar|millisecond pulsar,A rotating neutron star whose beamed emission sweeps past us like a lighthouse.
+amateur,a-rem,Name a type of stellar remnant,Supernova remnant,30,snr|supernova remnants,"The expanding debris shell, like the Crab Nebula or Cas A, rather than the compact core."
+amateur,a-rem,Name a type of stellar remnant,Magnetar,60,magnetars,A neutron star with a ~10¹⁴–10¹⁵ G field; source of giant flares.
+amateur,a-rem,Name a type of stellar remnant,Planetary nebula,60,planetary nebulae|pn,"The envelope a dying Sun-like star throws off, lit by the hot white dwarf at its center."
+amateur,a-rem,Name a type of stellar remnant,Black dwarf,100,black dwarfs,A white dwarf cooled until it stops glowing. Hypothetical: the universe is too young for any to exist yet.
+amateur,a-moon,Name a moon in the Solar System,The Moon,10,moon|luna|earths moon|selene,"Earth’s moon, probably formed from a giant impact."
+amateur,a-moon,Name a moon in the Solar System,Titan,10,,"Saturn’s largest moon, with a thick nitrogen atmosphere and methane lakes."
+amateur,a-moon,Name a moon in the Solar System,Europa,10,,Jupiter moon with a subsurface ocean; target of NASA’s Europa Clipper.
+amateur,a-moon,Name a moon in the Solar System,Io,30,,"The most volcanically active body in the Solar System, heated by Jupiter’s tides."
+amateur,a-moon,Name a moon in the Solar System,Ganymede,30,,"The largest moon in the Solar System, bigger than Mercury."
+amateur,a-moon,Name a moon in the Solar System,Callisto,30,,Jupiter’s heavily cratered outermost Galilean moon.
+amateur,a-moon,Name a moon in the Solar System,Enceladus,30,,Saturn moon venting water plumes from its south pole.
+amateur,a-moon,Name a moon in the Solar System,Phobos,30,,"Mars’s larger moon, slowly spiraling inward."
+amateur,a-moon,Name a moon in the Solar System,Deimos,60,,"Mars’s smaller, outer moon."
+amateur,a-moon,Name a moon in the Solar System,Triton,60,,"Neptune’s largest moon; it orbits backward, likely a captured Kuiper belt object."
+amateur,a-moon,Name a moon in the Solar System,Charon,60,,"Pluto’s moon, so massive the pair orbit a point between them."
+amateur,a-moon,Name a moon in the Solar System,Mimas,60,,Small Saturn moon marked by the huge Herschel crater.
+amateur,a-moon,Name a moon in the Solar System,Miranda,60,,Uranus moon with jumbled terrain and the ~20 km cliff Verona Rupes.
+amateur,a-moon,Name a moon in the Solar System,Iapetus,85,,Saturn moon with one dark and one bright hemisphere.
+amateur,a-moon,Name a moon in the Solar System,Rhea,85,,Saturn’s second-largest moon.
+amateur,a-moon,Name a moon in the Solar System,Dione,85,,Saturn moon with bright ice cliffs.
+amateur,a-moon,Name a moon in the Solar System,Tethys,85,,Icy Saturn moon with the giant Odysseus crater.
+amateur,a-moon,Name a moon in the Solar System,Hyperion,85,,Sponge-like Saturn moon that tumbles chaotically.
+amateur,a-moon,Name a moon in the Solar System,Titania,85,,Uranus’s largest moon.
+amateur,a-moon,Name a moon in the Solar System,Oberon,85,,Uranus’s outermost major moon.
+amateur,a-moon,Name a moon in the Solar System,Ariel,85,,Uranus moon with the brightest surface of its major moons.
+amateur,a-moon,Name a moon in the Solar System,Umbriel,85,,Uranus’s darkest major moon.
+amateur,a-moon,Name a moon in the Solar System,Amalthea,100,,"Small, red inner moon of Jupiter."
+amateur,a-moon,Name a moon in the Solar System,Proteus,100,,"Neptune’s second-largest moon, found by Voyager 2."
+amateur,a-moon,Name a moon in the Solar System,Nereid,100,,Neptune moon on one of the most eccentric orbits of any moon.
+amateur,a-moon,Name a moon in the Solar System,Pan,100,,Tiny ravioli-shaped moon clearing Saturn’s Encke Gap.
+amateur,a-moon,Name a moon in the Solar System,Dactyl,100,,"Moon of asteroid 243 Ida, the first asteroid moon confirmed (Galileo images)."
+amateur,a-moon,Name a moon in the Solar System,Dimorphos,100,,"Asteroid moon that NASA’s DART spacecraft hit in 2022, shortening its orbit."
+amateur,a-gal,Name a type of galaxy,Spiral,10,spiral galaxy|spirals,"A rotating disk with spiral arms of young stars, gas and dust."
+amateur,a-gal,Name a type of galaxy,Elliptical,10,elliptical galaxy|ellipticals,"A smooth, featureless ball of mostly old stars."
+amateur,a-gal,Name a type of galaxy,Irregular,30,irregular galaxy|irregulars,"No regular shape, like the Magellanic Clouds."
+amateur,a-gal,Name a type of galaxy,Barred spiral,30,barred|barred spiral galaxy,A spiral with a central bar of stars; the Milky Way is one.
+amateur,a-gal,Name a type of galaxy,Dwarf,30,dwarf galaxy|dwarf spheroidal|dwarf elliptical|dwarf irregular,"Small galaxies of up to a few billion stars, the most common type."
+amateur,a-gal,Name a type of galaxy,Lenticular,60,s0|lenticular galaxy,"A disk with no spiral arms, between spirals and ellipticals."
+amateur,a-gal,Name a type of galaxy,Starburst,60,starburst galaxy,"Forming stars far faster than it can sustain, like M82."
+amateur,a-gal,Name a type of galaxy,Seyfert,85,seyfert galaxy,A spiral with a bright active nucleus.
+amateur,a-gal,Name a type of galaxy,Ring,85,ring galaxy,"A ring of star formation, often from a head-on collision, like the Cartwheel."
+amateur,a-gal,Name a type of galaxy,Low surface brightness,85,lsb|lsb galaxy|low surface brightness galaxy,So diffuse it barely stands out from the sky background.
+amateur,a-gal,Name a type of galaxy,Ultra-diffuse,100,udg|ultra diffuse galaxy|ultradiffuse,Milky Way-sized but with ~1% of its stars.
+amateur,a-gal,Name a type of galaxy,Green pea,100,green peas|green pea galaxy,Compact starbursts found by Galaxy Zoo volunteers; strong [O III] makes them green.
+amateur,a-gal,Name a type of galaxy,Jellyfish,100,jellyfish galaxy,Gas tails stripped by ram pressure as it falls into a cluster.
+amateur,a-sun,Name a feature of the Sun,Sunspot,10,sunspots,"Cooler, darker areas where magnetic fields suppress convection."
+amateur,a-sun,Name a feature of the Sun,Solar flare,10,flare|flares|solar flares,A sudden burst of energy from tangled magnetic fields.
+amateur,a-sun,Name a feature of the Sun,Corona,30,solar corona,"The million-degree outer atmosphere, seen during total eclipses."
+amateur,a-sun,Name a feature of the Sun,Prominence,30,prominences|solar prominence,"A loop of cool, dense plasma held above the surface by magnetic fields."
+amateur,a-sun,Name a feature of the Sun,Coronal mass ejection,30,cme|cmes|coronal mass ejections,A billion-ton cloud of plasma launched into space.
+amateur,a-sun,Name a feature of the Sun,Photosphere,30,,"The visible surface, about 5,800 K."
+amateur,a-sun,Name a feature of the Sun,Chromosphere,60,,The thin layer above the photosphere that glows red in Hα.
+amateur,a-sun,Name a feature of the Sun,Granulation,60,granules|granule,"Convection cells about 1,000 km across that make the surface look grainy."
+amateur,a-sun,Name a feature of the Sun,Coronal hole,60,coronal holes,Dark regions of open field lines where the fast solar wind escapes.
+amateur,a-sun,Name a feature of the Sun,Filament,60,filaments,A prominence seen in silhouette against the disk.
+amateur,a-sun,Name a feature of the Sun,Spicule,85,spicules,Jets of chromospheric gas shooting up thousands of km.
+amateur,a-sun,Name a feature of the Sun,Faculae,85,facula,Bright patches near sunspots that make the Sun slightly brighter at solar maximum.
+amateur,a-sun,Name a feature of the Sun,Supergranulation,100,supergranules|supergranule,"Flow cells about 30,000 km across beneath the granulation."
+amateur,a-sun,Name a feature of the Sun,Coronal rain,100,,Plasma condensing in the corona and falling back along magnetic loops.
+amateur,a-sun,Name a feature of the Sun,Moreton wave,100,moreton waves,A flare-driven shock front racing across the chromosphere.
+student,s-rad,Name a radiative process,Blackbody,10,black body|thermal|thermal radiation|blackbody radiation|planck,"Thermal emission from matter in equilibrium, described by the Planck function."
+student,s-rad,Name a radiative process,Synchrotron,10,synchrotron radiation,Relativistic electrons spiraling in magnetic fields; powers radio jets and SNRs.
+student,s-rad,Name a radiative process,Bremsstrahlung,10,free free|braking radiation|thermal bremsstrahlung|free free emission,"Electrons decelerating in ions’ fields; radio continuum of HII regions, X-rays of clusters."
+student,s-rad,Name a radiative process,Recombination,30,free bound|radiative recombination|recombination radiation,"An electron captured by an ion emits a photon, giving Balmer lines and continuum."
+student,s-rad,Name a radiative process,Bound–bound line emission,30,bound bound|line emission|atomic transitions|spectral lines|emission lines,Electrons dropping between energy levels emit spectral lines.
+student,s-rad,Name a radiative process,Inverse Compton,30,inverse compton scattering|ic,Fast electrons boost low-energy photons to X- and gamma rays; the Sunyaev–Zel’dovich effect.
+student,s-rad,Name a radiative process,Thomson scattering,30,thomson|electron scattering,"Low-energy photons scattering off free electrons, with no energy change."
+student,s-rad,Name a radiative process,Compton scattering,60,compton,A high-energy photon loses energy to an electron.
+student,s-rad,Name a radiative process,21-cm spin-flip,60,21 cm|21cm|hyperfine|spin flip|hi line|21 cm line,Hydrogen hyperfine transition; maps neutral gas across galaxies.
+student,s-rad,Name a radiative process,Cyclotron,60,cyclotron radiation|gyroradiation,"The non-relativistic cousin of synchrotron, emitted at the gyrofrequency."
+student,s-rad,Name a radiative process,Rayleigh scattering,60,rayleigh,"Scattering by particles much smaller than the wavelength, ∝ λ⁻⁴."
+student,s-rad,Name a radiative process,Maser emission,85,maser|masers|stimulated emission,"Stimulated emission from population inversion, e.g. OH and H₂O masers."
+student,s-rad,Name a radiative process,Pair annihilation,85,annihilation|positron annihilation|511 kev,"Electron–positron pairs annihilate into 511 keV photons, seen from the Galactic center."
+student,s-rad,Name a radiative process,Curvature radiation,85,curvature,"Charges streaming along curved magnetic field lines, as in pulsar magnetospheres."
+student,s-rad,Name a radiative process,Cherenkov radiation,85,cherenkov|cerenkov|cerenkov radiation,Charges faster than light in a medium; ground telescopes use it to detect gamma-ray air showers.
+student,s-rad,Name a radiative process,Two-photon emission,100,two photon|2 photon|two photon continuum,"Decay from hydrogen’s 2s level by two photons, a nebular continuum."
+student,s-dist,Name a rung of the cosmic distance ladder,Parallax,10,trigonometric parallax|stellar parallax,Geometric distance from Earth’s orbit; Gaia measures it for over a billion stars.
+student,s-dist,Name a rung of the cosmic distance ladder,Cepheid variables,10,cepheid|cepheids|leavitt law|period luminosity|period luminosity relation,Henrietta Leavitt’s period–luminosity law.
+student,s-dist,Name a rung of the cosmic distance ladder,Type Ia supernovae,10,type ia|sn ia|snia|type 1a|supernova|supernovae|type ia supernova,Standardizable candles that revealed cosmic acceleration.
+student,s-dist,Name a rung of the cosmic distance ladder,Hubble’s law,30,hubble law|hubbles law|redshift|hubble lemaitre law|hubble flow,"Distance from recession velocity, d = v/H₀."
+student,s-dist,Name a rung of the cosmic distance ladder,Tip of the red giant branch,30,trgb|tip of the red giant branch,The helium flash caps red giant luminosity at a nearly fixed I-band magnitude.
+student,s-dist,Name a rung of the cosmic distance ladder,Tully–Fisher relation,30,tully fisher|tf,Spiral rotation speed predicts luminosity; often measured from HI line widths.
+student,s-dist,Name a rung of the cosmic distance ladder,RR Lyrae stars,30,rr lyrae|rr lyrae variables,Old pulsating stars of nearly constant luminosity.
+student,s-dist,Name a rung of the cosmic distance ladder,Radar ranging,60,radar,Timing radar echoes from planets set the AU.
+student,s-dist,Name a rung of the cosmic distance ladder,Main-sequence fitting,60,main sequence fitting|ms fitting|spectroscopic parallax,Matching a cluster’s main sequence to a calibrated one.
+student,s-dist,Name a rung of the cosmic distance ladder,Fundamental plane,60,faber jackson|dn sigma|d sigma|fundamental plane,"Relates size, surface brightness and velocity dispersion of ellipticals."
+student,s-dist,Name a rung of the cosmic distance ladder,Surface brightness fluctuations,60,sbf,Pixel-to-pixel graininess from resolved stars shrinks with distance.
+student,s-dist,Name a rung of the cosmic distance ladder,Eclipsing binaries,85,eclipsing binary|detached eclipsing binaries,"Radii from light curves plus velocities give direct distances, e.g. to the LMC."
+student,s-dist,Name a rung of the cosmic distance ladder,Water megamasers,85,megamaser|megamasers|maser|masers|ngc 4258|water megamaser,"Geometric distance from masers orbiting a black hole, like NGC 4258."
+student,s-dist,Name a rung of the cosmic distance ladder,Standard sirens,85,standard siren|gravitational waves|gravitational wave|gw170817,Gravitational-wave amplitude gives distance directly.
+student,s-dist,Name a rung of the cosmic distance ladder,Lensing time delays,85,time delay|time delays|time delay cosmography|strong lensing,Delays between lensed quasar images measure H₀.
+student,s-dist,Name a rung of the cosmic distance ladder,Mira variables,85,mira|miras,Long-period variables with an infrared period–luminosity law.
+student,s-dist,Name a rung of the cosmic distance ladder,JAGB stars,100,jagb|j region asymptotic giant branch|j region agb,Carbon-rich AGB stars with near-constant J-band magnitude.
+student,s-dist,Name a rung of the cosmic distance ladder,Planetary nebula luminosity function,100,pnlf,The bright cutoff of the [O III] 5007 luminosity function is a standard candle.
+student,s-dist,Name a rung of the cosmic distance ladder,Moving cluster method,100,moving cluster|convergent point,Proper motions converging on a point gave the Hyades distance.
+student,s-dist,Name a rung of the cosmic distance ladder,Globular cluster luminosity function,100,gclf,The peak of the globular cluster brightness distribution.
+student,s-opac,Name a source of opacity in stars,Electron scattering,10,thomson|thomson scattering|electron|es,"Dominates in the hot, fully ionized interiors of massive stars."
+student,s-opac,Name a source of opacity in stars,Bound–free absorption,10,bound free|photoionization|photoelectric absorption|kramers|kramers opacity,"Photons ionizing atoms; follows Kramers’ law, κ ∝ ρT⁻³·⁵."
+student,s-opac,Name a source of opacity in stars,Free–free absorption,10,free free|inverse bremsstrahlung,Free electrons absorb photons near ions; also Kramers-like.
+student,s-opac,Name a source of opacity in stars,H⁻ ion,30,h minus|hminus|negative hydrogen|negative hydrogen ion,Dominant continuum opacity in the Sun’s photosphere.
+student,s-opac,Name a source of opacity in stars,Bound–bound absorption,30,bound bound|line absorption|lines|line opacity|line blanketing,Absorption in spectral lines; line blanketing reshapes stellar spectra.
+student,s-opac,Name a source of opacity in stars,Molecules,60,molecular|tio|water|molecular bands|molecular opacity,"TiO, H₂O and CO bands dominate in M dwarfs and cool giants."
+student,s-opac,Name a source of opacity in stars,Dust grains,60,dust|grains,Condensed grains in AGB atmospheres and brown dwarfs.
+student,s-opac,Name a source of opacity in stars,Rayleigh scattering,85,rayleigh,Scattering by H and H₂ in cool stellar atmospheres.
+student,s-opac,Name a source of opacity in stars,Electron conduction,85,conduction|conductive opacity|conductive,"Degenerate electrons carry heat efficiently in white dwarfs, giving low effective opacity."
+student,s-opac,Name a source of opacity in stars,Iron opacity bump,100,iron bump|z bump|fe bump|kappa mechanism|iron opacity,"Fe-group opacity near 200,000 K drives β Cephei pulsations via the κ mechanism."
+student,s-cos,Name a cosmological parameter,Hubble constant,10,h0|hubble parameter|hubble,Today’s expansion rate; the CMB–Cepheid “Hubble tension”.
+student,s-cos,Name a cosmological parameter,Matter density,10,omega m|omegam|omega matter|matter density parameter,"Ω_m ≈ 0.3, about one sixth of it baryons."
+student,s-cos,Name a cosmological parameter,Dark energy density,10,omega lambda|cosmological constant|lambda|dark energy|omega de,"Ω_Λ ≈ 0.7, driving accelerated expansion."
+student,s-cos,Name a cosmological parameter,Baryon density,30,omega b|omega baryon|baryon fraction|baryon density parameter,"Ω_b h², pinned by BBN and the CMB acoustic peaks."
+student,s-cos,Name a cosmological parameter,Curvature,30,omega k|omegak|spatial curvature|curvature density,"Ω_k, consistent with a flat universe."
+student,s-cos,Name a cosmological parameter,Age of the universe,30,age|t0,"A derived parameter, about 13.8 Gyr in ΛCDM."
+student,s-cos,Name a cosmological parameter,Dark energy equation of state,60,w|equation of state|w0|wa,"w = P/ρc², exactly −1 for a cosmological constant."
+student,s-cos,Name a cosmological parameter,σ8,60,sigma 8|sigma8|s8,Amplitude of matter fluctuations on 8 h⁻¹ Mpc scales; the S₈ tension.
+student,s-cos,Name a cosmological parameter,Scalar spectral index,60,ns|n s|spectral index|scalar spectral index|tilt,"n_s ≈ 0.965, the slight red tilt predicted by inflation."
+student,s-cos,Name a cosmological parameter,Deceleration parameter,60,q0|deceleration,q₀ < 0 means accelerating expansion.
+student,s-cos,Name a cosmological parameter,Reionization optical depth,85,tau|optical depth|reionization|tau reionization,"τ ≈ 0.05, Thomson scattering of CMB photons after reionization."
+student,s-cos,Name a cosmological parameter,Primordial amplitude,85,as|a s|scalar amplitude|amplitude of fluctuations,"A_s, the amplitude of the primordial power spectrum."
+student,s-cos,Name a cosmological parameter,Sum of neutrino masses,85,neutrino mass|neutrino masses|mnu|sum mnu,"Σm_ν, bounded by the CMB and large-scale structure."
+student,s-cos,Name a cosmological parameter,N_eff,100,neff|n eff|effective number of neutrino species|effective number of relativistic species,"Effective number of relativistic species, 3.044 in the Standard Model."
+student,s-cos,Name a cosmological parameter,Tensor-to-scalar ratio,100,r|tensor to scalar|tensor to scalar ratio,"r, the amplitude of primordial gravitational waves from inflation."
+student,s-mass,Name a way a star loses mass,Stellar wind,10,wind|winds|solar wind|stellar winds,A steady outflow from the star’s surface.
+student,s-mass,Name a way a star loses mass,Supernova,10,supernovae|supernova explosion|core collapse,The star’s envelope is blown off in the explosion.
+student,s-mass,Name a way a star loses mass,Planetary nebula ejection,10,planetary nebula|planetary nebulae|pn,A Sun-like star sheds its envelope at the end of the AGB.
+student,s-mass,Name a way a star loses mass,Roche-lobe overflow,30,roche lobe overflow|rlof|mass transfer|binary mass transfer|roche lobe,Gas spills onto a companion in a close binary.
+student,s-mass,Name a way a star loses mass,Nova,30,novae|classical nova,Thermonuclear runaway on a white dwarf ejects accreted shell material.
+student,s-mass,Name a way a star loses mass,Coronal mass ejections,30,cme|cmes|coronal mass ejection,Magnetic eruptions carry plasma away from the corona.
+student,s-mass,Name a way a star loses mass,Line-driven wind,60,radiation driven wind|line driven|cak wind|radiatively driven wind|o star wind,Radiation pressure on UV lines powers the winds of hot massive stars (CAK theory).
+student,s-mass,Name a way a star loses mass,Dust-driven wind,60,dust driven|agb wind|superwind,Radiation pushes on dust in cool AGB atmospheres.
+student,s-mass,Name a way a star loses mass,Common-envelope ejection,60,common envelope,A binary inspiral inside a shared envelope unbinds it.
+student,s-mass,Name a way a star loses mass,LBV eruptions,60,lbv|luminous blue variable|eta carinae|great eruption,Giant eruptions like Eta Carinae’s in the 1840s.
+student,s-mass,Name a way a star loses mass,Tidal disruption,85,tde|tidal disruption event|tidal stripping,A star torn apart near a supermassive black hole.
+student,s-mass,Name a way a star loses mass,Neutrino losses,100,neutrinos|neutrino,Neutrinos carry off ~99% of the energy of core collapse.
+student,s-mass,Name a way a star loses mass,Radiating mass–energy,100,radiation|luminosity|fusion|e mc2|photons,The Sun converts about 4 million tonnes of mass to light every second.
+student,s-mass,Name a way a star loses mass,Pulsational pair instability,100,ppisn|pulsational pair instability supernova|pair instability,Pair-production pulses eject shells from very massive stars before core collapse.
+tenured,t-fb,Name a feedback process in galaxy evolution,Supernova feedback,10,supernovae|supernova|sn feedback|stellar feedback,Energy and momentum from supernovae heat and drive out gas.
+tenured,t-fb,Name a feedback process in galaxy evolution,AGN feedback,10,agn|black hole feedback|quasar feedback,Accreting black holes heat or eject gas and suppress cooling.
+tenured,t-fb,Name a feedback process in galaxy evolution,Stellar winds,30,winds|stellar wind,Pre-supernova feedback from massive-star winds.
+tenured,t-fb,Name a feedback process in galaxy evolution,Radiation pressure,30,radiation pressure on dust|radiative feedback,Photon momentum on dust disrupts star-forming clouds.
+tenured,t-fb,Name a feedback process in galaxy evolution,Photoionization,30,photoionisation|photoionization heating|hii region expansion|ionizing radiation,Ionizing photons heat gas and expand HII regions.
+tenured,t-fb,Name a feedback process in galaxy evolution,Radio-mode feedback,30,radio mode|jets|maintenance mode|jet feedback|kinetic mode,AGN jets inflate cavities and offset cooling in cluster cores.
+tenured,t-fb,Name a feedback process in galaxy evolution,Quasar-mode winds,60,quasar mode|quasar winds|radiative mode|agn winds|ufos|ultra fast outflows,"Radiatively driven AGN winds, including ultra-fast outflows."
+tenured,t-fb,Name a feedback process in galaxy evolution,Cosmic-ray feedback,60,cosmic rays|cosmic ray|cosmic ray driven winds,"Cosmic-ray pressure gradients drive cool, slow winds."
+tenured,t-fb,Name a feedback process in galaxy evolution,Galactic fountain,60,fountain|fountains|galactic fountains,"Disk gas launched by star formation cools and rains back, mixing metals and angular momentum."
+tenured,t-fb,Name a feedback process in galaxy evolution,Morphological quenching,85,morphological|bulge stabilization,A massive bulge stabilizes the gas disk against star formation.
+tenured,t-fb,Name a feedback process in galaxy evolution,Protostellar outflows,85,protostellar jets|outflows|bipolar outflows|herbig haro,Jets from forming stars stir turbulence in their natal clouds.
+tenured,t-fb,Name a feedback process in galaxy evolution,Photoelectric heating,85,photoelectric,"FUV photons eject electrons from grains, heating the neutral ISM."
+tenured,t-fb,Name a feedback process in galaxy evolution,X-ray binary heating,100,xrbs|x ray binaries|hmxbs|high mass x ray binaries,Pre-heating of the IGM at cosmic dawn by early X-ray binaries.
+tenured,t-fb,Name a feedback process in galaxy evolution,Lyman-α radiation pressure,100,lya|lyman alpha|ly alpha|lyman alpha pressure|resonant scattering,Resonant scattering of Lyα photons pushes on gas in early galaxies.
+tenured,t-cusp,Name a proposed solution to the cusp–core problem,Baryonic feedback,10,feedback|supernova feedback|supernova outflows|stellar feedback|bursty star formation|outflows,Repeated outflows make the potential fluctuate and pump energy into dark matter orbits.
+tenured,t-cusp,Name a proposed solution to the cusp–core problem,Self-interacting dark matter,10,sidm|self interacting,Dark matter scattering thermalizes and flattens the inner halo.
+tenured,t-cusp,Name a proposed solution to the cusp–core problem,Warm dark matter,30,wdm|sterile neutrinos|sterile neutrino,Free-streaming suppresses small-scale structure.
+tenured,t-cusp,Name a proposed solution to the cusp–core problem,Fuzzy dark matter,30,fdm|ultralight axions|ula|wave dark matter|ultralight dark matter|axions|axion,Kpc-scale de Broglie wavelengths form solitonic cores.
+tenured,t-cusp,Name a proposed solution to the cusp–core problem,Observational systematics,60,systematics|beam smearing|non circular motions|noncircular motions|pressure support|inclination errors,"Beam smearing, non-circular motions and pressure support can hide cusps."
+tenured,t-cusp,Name a proposed solution to the cusp–core problem,MOND,60,modified newtonian dynamics|modified gravity,Removes the halo entirely; rotation curves follow the baryons.
+tenured,t-cusp,Name a proposed solution to the cusp–core problem,AGN feedback,60,agn,Black-hole-driven outflows flatten cores in massive galaxies.
+tenured,t-cusp,Name a proposed solution to the cusp–core problem,Dynamical friction from gas clumps,85,dynamical friction|gas clumps|clump heating,Sinking clumps transfer orbital energy to the halo.
+tenured,t-cusp,Name a proposed solution to the cusp–core problem,Bar–halo interaction,85,bars|bar|bar halo,Angular momentum exchange with a bar can soften the cusp.
+tenured,t-cusp,Name a proposed solution to the cusp–core problem,Decaying dark matter,100,decaying|late decaying dark matter,Late decays give daughter particles kicks that puff up the halo center.
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,Leaky HII regions,10,ob stars|leaking photons|leaky hii regions|massive stars|lyman continuum leakage|photon leakage|o stars,Lyman-continuum photons from OB stars escaping the disk; the leading energy source.
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,HOLMES,30,hot low mass evolved stars|post agb|post agb stars|white dwarfs|hot evolved stars|pagb,Hot low-mass evolved stars give a hard field that raises line ratios with height.
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,Shocks,30,shock|shock ionization|supernova shocks,Supernova-driven shocks contribute collisional ionization.
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,Turbulent mixing layers,60,tml|mixing layers|turbulent mixing,Interfaces between hot and cool gas produce intermediate-temperature ions.
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,Cosmic rays,60,cosmic ray|cosmic ray heating,Cosmic-ray heating proposed to explain rising [N II]/Hα off the plane.
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,AGN,60,active galactic nucleus|agn ionization|fossil agn,Current or fossil nuclear activity ionizing gas along the minor axis.
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,Magnetic reconnection,85,reconnection,Reconnection heating as a supplemental source.
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,Photoelectric heating,85,photoelectric|photoelectric heating|dust heating,"Supplemental heating, not ionization, to explain line ratios rising with height."
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,Extragalactic UV background,85,uvb|uv background|metagalactic|cosmic uv background|extragalactic background,Too weak to matter except at large heights and the outer edges of disks.
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,X-rays,85,xray|x ray|soft x rays|hot halo,Soft X-rays from the hot halo add a little ionization.
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,Runaway OB stars,100,runaway stars|runaways|field ob stars|halo ob stars,OB stars ejected above the disk ionize gas in place.
+tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,Decaying neutrinos,100,sciama|decaying neutrinos|neutrino decay|decaying dark matter,Dennis Sciama’s 1990 proposal that decaying dark-matter neutrinos ionize the ISM.
+tenured,t-gr,Name an observational test of general relativity,Perihelion precession of Mercury,10,mercury|perihelion precession|mercury perihelion|precession of mercury,The anomalous 43″ per century that Newtonian gravity couldn’t explain.
+tenured,t-gr,Name an observational test of general relativity,Light deflection,10,gravitational lensing|lensing|light bending|eddington|1919 eclipse|deflection of light,"Starlight bent near the Sun, confirmed at the 1919 eclipse."
+tenured,t-gr,Name an observational test of general relativity,Gravitational waves,10,ligo|gw|gw150914|gravitational wave detection,LIGO’s 2015 detection of a binary black hole merger.
+tenured,t-gr,Name an observational test of general relativity,Gravitational redshift,30,pound rebka|redshift|gravitational time dilation|time dilation,"Pound–Rebka in 1959, and white dwarf spectra."
+tenured,t-gr,Name an observational test of general relativity,Shapiro delay,30,shapiro|time delay|radar echo delay,Radar echoes slowed passing near the Sun.
+tenured,t-gr,Name an observational test of general relativity,Binary pulsar orbital decay,30,hulse taylor|binary pulsar|psr b1913+16|orbital decay,The Hulse–Taylor orbit decays exactly as GW emission predicts.
+tenured,t-gr,Name an observational test of general relativity,Black hole shadow,30,eht|event horizon telescope|m87|black hole image|shadow,Shadow size of M87* and Sgr A* matches the Kerr metric.
+tenured,t-gr,Name an observational test of general relativity,GPS clock corrections,30,gps,Satellite clocks would drift ~38 μs/day without relativistic corrections.
+tenured,t-gr,Name an observational test of general relativity,Frame dragging,60,lense thirring|gravity probe b|lageos|frame dragging,Measured by Gravity Probe B and LAGEOS.
+tenured,t-gr,Name an observational test of general relativity,Geodetic precession,60,de sitter precession|geodetic effect|geodetic,"Gyroscope precession in curved spacetime, measured by Gravity Probe B."
+tenured,t-gr,Name an observational test of general relativity,S2 orbit around Sgr A*,60,s2|s2 star|sgr a|s stars|schwarzschild precession of s2,Gravitational redshift and Schwarzschild precession of a star at the Galactic center.
+tenured,t-gr,Name an observational test of general relativity,Double pulsar,85,psr j0737 3039|j0737|double pulsar,The most precise strong-field tests in a binary.
+tenured,t-gr,Name an observational test of general relativity,Cassini radio tracking,85,cassini|ppn gamma|gamma,Bounds the PPN parameter γ to within ~10⁻⁵ of GR.
+tenured,t-gr,Name an observational test of general relativity,Lunar laser ranging,85,llr|nordtvedt|nordtvedt effect|strong equivalence principle,Tests the strong equivalence principle (Nordtvedt effect).
+tenured,t-gr,Name an observational test of general relativity,Hafele–Keating experiment,85,hafele keating|atomic clocks on planes,Atomic clocks flown around the world in 1971.
+tenured,t-gr,Name an observational test of general relativity,Speed of gravity (GW170817),100,gw170817|speed of gravity|speed of gravitational waves,GWs and gamma rays arrived within ~2 s after 130 million years.
+tenured,t-gr,Name an observational test of general relativity,Ringdown tests,100,ringdown|quasinormal modes|no hair|black hole spectroscopy,Quasinormal modes of merger remnants test the no-hair theorem.
+tenured,t-ism,Name a heating or cooling process in the ISM,Photoelectric heating,10,photoelectric|pah heating|grain photoelectric heating|dust photoelectric,FUV photons eject electrons from grains and PAHs; the main heating of neutral gas.
+tenured,t-ism,Name a heating or cooling process in the ISM,[C II] 158 μm cooling,10,cii|c ii|158 micron|158 um|carbon fine structure|ionized carbon,The dominant coolant of the neutral ISM.
+tenured,t-ism,Name a heating or cooling process in the ISM,Cosmic-ray heating,30,cosmic rays|cosmic ray|cr heating,"Dominant heating inside dense, shielded molecular clouds."
+tenured,t-ism,Name a heating or cooling process in the ISM,Photoionization heating,30,photoionization|photoionisation,The excess energy of photoelectrons heats ionized gas.
+tenured,t-ism,Name a heating or cooling process in the ISM,Shock heating,30,shocks|shock,Supernovae and cloud collisions heat gas in shocks.
+tenured,t-ism,Name a heating or cooling process in the ISM,Lyman-α cooling,30,lyman alpha|lya|ly alpha,Collisionally excited Lyα cools gas near 10⁴ K.
+tenured,t-ism,Name a heating or cooling process in the ISM,CO rotational cooling,30,co|co lines|co cooling|carbon monoxide,The main coolant of molecular clouds.
+tenured,t-ism,Name a heating or cooling process in the ISM,Forbidden metal-line cooling,30,forbidden lines|metal lines|metal line cooling|collisionally excited lines|oiii|nii|sii|optical forbidden lines,"Collisionally excited [O III], [N II], [S II] lines regulate HII region temperatures."
+tenured,t-ism,Name a heating or cooling process in the ISM,[O I] 63 μm cooling,60,oi|o i|63 micron|63 um|oxygen fine structure,"Takes over from [C II] in warmer, denser gas."
+tenured,t-ism,Name a heating or cooling process in the ISM,H₂ cooling,60,h2|molecular hydrogen,"Important in primordial, metal-free gas forming the first stars."
+tenured,t-ism,Name a heating or cooling process in the ISM,X-ray heating,60,x rays|xray|x ray,Penetrating X-rays heat and partially ionize gas.
+tenured,t-ism,Name a heating or cooling process in the ISM,Turbulent dissipation,60,turbulence|turbulent heating,Decaying turbulence heats the gas.
+tenured,t-ism,Name a heating or cooling process in the ISM,Free–free cooling,60,bremsstrahlung|free free,"Dominant cooling of the hottest gas, above ~10⁷ K."
+tenured,t-ism,Name a heating or cooling process in the ISM,Gas–grain collisions,85,gas grain|dust cooling|gas dust collisions|gas grain coupling,Couples gas and dust temperatures in dense cores.
+tenured,t-ism,Name a heating or cooling process in the ISM,Ambipolar diffusion heating,85,ambipolar diffusion|ion neutral friction|ion neutral drift,Friction between ions and neutrals in magnetized gas.
+tenured,t-ism,Name a heating or cooling process in the ISM,Adiabatic expansion,85,adiabatic|expansion cooling|adiabatic cooling,Expanding superbubbles and outflows cool as they do work.
+tenured,t-ism,Name a heating or cooling process in the ISM,Inverse Compton cooling,100,inverse compton|compton cooling|cmb compton|compton,Hot electrons scatter CMB photons; important at high redshift.
