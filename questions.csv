@@ -310,6 +310,7 @@ tenured,t-cusp,Name a proposed solution to the cusp–core problem,AGN feedback,
 tenured,t-cusp,Name a proposed solution to the cusp–core problem,Dynamical friction from gas clumps,85,dynamical friction|gas clumps|clump heating,Sinking clumps transfer orbital energy to the halo.
 tenured,t-cusp,Name a proposed solution to the cusp–core problem,Bar–halo interaction,85,bars|bar|bar halo,Angular momentum exchange with a bar can soften the cusp.
 tenured,t-cusp,Name a proposed solution to the cusp–core problem,Decaying dark matter,100,decaying|late decaying dark matter,Late decays give daughter particles kicks that puff up the halo center.
+tenured,t-cusp,Name a proposed solution to the cusp–core problem,Violent Relaxation,100,violent| relaxation, Supernova evacuates it's surroundings altering the potential well.
 tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,Leaky HII regions,10,ob stars|leaking photons|leaky hii regions|massive stars|lyman continuum leakage|photon leakage|o stars,Lyman-continuum photons from OB stars escaping the disk; the leading energy source.
 tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,HOLMES,30,hot low mass evolved stars|post agb|post agb stars|white dwarfs|hot evolved stars|pagb,Hot low-mass evolved stars give a hard field that raises line ratios with height.
 tenured,t-dig,Name a proposed ionization source for extraplanar diffuse ionized gas,Shocks,30,shock|shock ionization|supernova shocks,Supernova-driven shocks contribute collisional ionization.
