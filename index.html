@@ -83,6 +83,15 @@ h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:80
 @media(max-width:520px){.stats{grid-template-columns:minmax(0,1fr)}}
 .eq{margin:14px 0;font-size:15px;color:var(--mute)}.eq summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px}
 .eq .m{color:var(--ink);font-size:16px;overflow-x:auto;white-space:nowrap}
+.game{transition:background-color 1.4s ease}
+.game.endtint{background-color:color-mix(in srgb,var(--tint) 22%,var(--card))}
+.dest{position:relative;height:230px;border-radius:14px;overflow:hidden;margin:0 0 16px;background:radial-gradient(circle at 50% 42%,var(--tint) 0%,color-mix(in srgb,var(--tint) 35%,#000) 45%,#000 85%);animation:tintin 1.4s ease-out}
+.dest svg{display:block;width:100%;height:100%}
+.dest .zoom{transform-origin:200px 105px;animation:zoom 1.8s cubic-bezier(.2,.8,.2,1)}
+.dest .tw{transform-box:fill-box;transform-origin:center;animation:tw 1.3s ease-in-out infinite}
+.dest p{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-weight:800;font-size:19px;text-shadow:0 1px 8px #000;color:#fff}
+@keyframes tintin{from{filter:saturate(0) brightness(.3)}to{filter:none}}
+@keyframes zoom{from{transform:scale(.12) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
 .gauge{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--o3),var(--ha));position:relative;margin:18px 0 6px}
 .gauge i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
@@ -237,7 +246,7 @@ function pick(tier){
 // ---------- game ----------
 const G=document.getElementById('game');
 let tier='amateur', round=[], k=0, results=[], timer=null, t0=0;
-function start(){if(!loaded)return;round=pick(tier);k=0;results=[];fly(0);ask()}
+function start(){if(!loaded)return;G.classList.remove('endtint');round=pick(tier);k=0;results=[];fly(0);ask()}
 const frac=()=>results.reduce((s,r)=>s+r.pts,0)/(round.length*100);
 function ask(){
   const p=round[k];
@@ -283,7 +292,14 @@ function reveal(guess,timedOut){
 function end(){
   const tot=results.reduce((s,r)=>s+r.pts,0), max=round.length*100, gyr=tot/max*T0, z=Math.max(0,zOf(gyr)), a=1/(1+z), pct=a*100;
   fly(frac(),true);
-  G.innerHTML=`<div class="end"><h2>${tot} of ${max} points</h2>
+  const si=STOPS.filter(s=>s[1]<=frac()+1e-9).length-1, stop=STOPS[si];
+  G.style.setProperty('--tint',TINT[si]); requestAnimationFrame(()=>G.classList.add('endtint'));
+  const twinkles=[[40,30],[350,40],[70,170],[330,160],[200,22],[120,80],[290,95]].map(([x,y],i)=>`<circle class="tw" cx="${x}" cy="${y}" r="${1.5+i%3*.7}" fill="#fff" style="animation-delay:${(i*.27).toFixed(2)}s"/>`).join('');
+  G.innerHTML=`<div class="end"><div class="dest"><svg viewBox="0 0 400 230" aria-hidden="true">${twinkles}
+    <g class="zoom"><g transform="translate(200 105) scale(3.6)">${stop[2](0,0)}</g></g>
+    <svg x="282" y="34" width="94" height="32" viewBox="-30 0 94 32">${document.querySelector('#rocket svg').innerHTML}</svg></svg>
+    <p>${si===0?'Still on the launch pad! Try again?':'You made it to '+stop[0]+'!'}</p></div>
+  <h2>${tot} of ${max} points</h2>
   <div class="stats"><div><span>Lookback time</span><b>${gyr.toFixed(2)} Gyr</b></div>
   <div><span>Redshift</span><b>z = ${isFinite(z)?z.toFixed(z<10?2:0):'\u221e'}</b></div>
   <div><span>Size of the universe</span><b>${isFinite(z)?(pct>=10?pct.toFixed(0):pct>=1?pct.toFixed(1):pct.toPrecision(1))+'% of today':'a point'}</b></div></div>
@@ -319,6 +335,8 @@ const skyObs=new ResizeObserver(drawSky); skyObs.observe(sky);
 // [name, icon drawer(x,y)]; stops are spaced evenly from Earth to the CMB
 const C=(x,y,r,f,extra='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${extra}/>`;
 const E=(x,y,rx,ry,f,rot=0,op=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`;
+// background tint for the end-screen close-up, one per stop (same order as STOPS)
+const TINT=['#2f7fd8','#ffb02e','#b08cff','#7c6cf0','#e6a15a','#4f8cff','#2bb5a8','#ff6a4d','#8fb8ff','#3a3f4a','#ff7a59','#c084fc'];
 const STOPS=[
 ['Earth',(x,y)=>C(x,y,11,'#2f7fd8','stroke="#14161b" stroke-width="1.2"')+E(x-3,y-3,5,3,'#3fae5a',-20)+E(x+4,y+4,3,2,'#3fae5a',10)],
 ['the Solar System',(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="20" ry="6" fill="none" stroke="var(--mute)" stroke-width="1"/><ellipse cx="${x}" cy="${y}" rx="12" ry="3.6" fill="none" stroke="var(--mute)" stroke-width="1"/>`+C(x,y,5,'#ffcc33')+C(x+12,y,2,'#d4553a')+C(x-19,y+2,3,'#e0b48a')],
