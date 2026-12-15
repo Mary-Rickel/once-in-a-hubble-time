@@ -12,8 +12,7 @@ amateur,a-rem,Name a type of stellar remnant,Black hole,10,black holes|stellar b
 amateur,a-rem,Name a type of stellar remnant,Pulsar,30,pulsars|radio pulsar|millisecond pulsar,A rotating neutron star whose beamed emission sweeps past us like a lighthouse.
 amateur,a-rem,Name a type of stellar remnant,Supernova remnant,30,snr|supernova remnants,"The expanding debris shell, like the Crab Nebula or Cas A, rather than the compact core."
 amateur,a-rem,Name a type of stellar remnant,Magnetar,60,magnetars,A neutron star with a ~10¹⁴–10¹⁵ G field; source of giant flares.
-amateur,a-rem,Name a type of stellar remnant,Planetary nebula,60,planetary nebulae|pn,"The envelope a dying Sun-like star throws off, lit by the hot white dwarf at its center."
-amateur,a-rem,Name a type of stellar remnant,Black dwarf,100,black dwarfs,A white dwarf cooled until it stops glowing. Hypothetical: the universe is too young for any to exist yet.
+amateur,a-rem,Name a type of stellar remnant,Planetary nebula,100,planetary nebulae|pn,"The envelope a dying Sun-like star throws off, lit by the hot white dwarf at its center."
 amateur,a-moon,Name a moon in the Solar System,The Moon,10,moon|luna|earths moon|selene,"Earth’s moon, probably formed from a giant impact."
 amateur,a-moon,Name a moon in the Solar System,Titan,10,,"Saturn’s largest moon, with a thick nitrogen atmosphere and methane lakes."
 amateur,a-moon,Name a moon in the Solar System,Europa,10,,Jupiter moon with a subsurface ocean; target of NASA’s Europa Clipper.
