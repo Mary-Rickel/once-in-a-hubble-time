@@ -94,15 +94,20 @@ h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:80
 @keyframes zoom{from{transform:scale(.12) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
 .plate{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;margin:14px 0 18px}
 .plate svg{width:100%;height:auto;display:block}
-.lift{transform-box:fill-box;transform-origin:center;animation:liftoff 1.8s cubic-bezier(.45,0,.2,1) both}
-.shadow{transform-box:fill-box;transform-origin:center;animation:drop 1.8s cubic-bezier(.45,0,.2,1) both}
-.led{fill:#3ddc84;animation:led 1.8s both}
-.holes{animation:show .6s 1.4s both}
-@keyframes liftoff{from{transform:translateY(0) rotate(0) scale(1)}to{transform:translateY(-30px) rotate(720deg) scale(1.04)}}
-@keyframes drop{from{opacity:0;transform:translateY(0) scale(1)}to{opacity:.8;transform:translateY(12px) scale(1.05)}}
-@keyframes led{from{fill:#3ddc84}35%{fill:#3ddc84}to{fill:#ffb02e}}
+.lift,.back,.face,.shadow{transform-box:fill-box;transform-origin:center}
+.lift{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.back{animation:flipout .4s ease-in 1s both}
+.face{animation:flipin .4s ease-out 1.4s both}
+.shadow{animation:cast .9s cubic-bezier(.2,.7,.2,1) both}
+.led{fill:#3ddc84;animation:led .9s both}
+.holes{animation:show .6s 1.7s both}
+@keyframes rise{to{transform:translateY(-34px) scale(1.07)}}
+@keyframes flipout{to{transform:scaleX(0)}}
+@keyframes flipin{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cast{from{opacity:0;transform:scale(1)}to{opacity:.8;transform:translateY(14px) scale(1.08)}}
+@keyframes led{to{fill:#ffb02e}}
 @keyframes show{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.lift{transform:translateY(-30px) scale(1.04)}.shadow{opacity:.8;transform:translateY(12px)}.led{fill:#ffb02e}}
+@media (prefers-reduced-motion:reduce){.lift{transform:translateY(-34px) scale(1.07)}.back{transform:scaleX(0)}.shadow{opacity:.8;transform:translateY(14px) scale(1.08)}.led{fill:#ffb02e}}
 .hole circle{transition:r .2s}
 .hole.you circle{animation:fiber 1.4s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff)}
 .hole.hl circle{stroke:#fff;stroke-width:3.5}
@@ -298,11 +303,18 @@ function sparkle(el){
     s.style.setProperty('--c',cols[i%4]); s.style.setProperty('--dx',(Math.cos(ang)*d).toFixed(0)+'px'); s.style.setProperty('--dy',(Math.sin(ang)*d).toFixed(0)+'px');
     s.style.animationDelay=(Math.random()*.25).toFixed(2)+'s';
     G.appendChild(s); setTimeout(()=>s.remove(),2200)}}
-// SDSS-style aluminum plug plate: bevelled rim, lathe rings, spare drilled holes and an engraved plate number
-// SDSS-style plug plate on a detector mount. The plate spins up off the detector, then the answer list fades in.
-function plateSVG(holes){
+// Stick figures for the plate face. Coordinates are 0-100 (north up); lines join star indexes.
+const SKY=[
+ {name:'ORION',stars:[[30,10],[68,14],[50,2],[38,48],[49,45],[60,42],[32,88],[72,84]],lines:[[0,2],[2,1],[0,3],[1,5],[3,4],[4,5],[3,6],[5,7]]},
+ {name:'BIG DIPPER',stars:[[6,22],[24,32],[40,38],[54,44],[60,72],[92,70],[88,40]],lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
+ {name:'CASSIOPEIA',stars:[[5,25],[25,60],[50,35],[75,62],[95,30]],lines:[[0,1],[1,2],[2,3],[3,4]]},
+ {name:'CYGNUS',stars:[[50,6],[50,44],[50,94],[16,48],[84,32]],lines:[[0,1],[1,2],[3,1],[1,4]]},
+ {name:'SOUTHERN CROSS',stars:[[48,6],[52,94],[12,46],[88,34],[68,62]],lines:[[0,1],[2,3]]}];
+
+// Plug plate on a detector: it lifts off, flips over (blank rear -> face), and the answer list fades in.
+function plateSVG(holes,prompt){
   const pt=(r,d)=>[150+r*Math.cos(d*Math.PI/180),150+r*Math.sin(d*Math.PI/180)];
-  let rings='',ticks='',bolts='',pins='',tiny='';
+  let rings='',ticks='',bolts='',pins='';
   for(let r=8;r<140;r+=3.2)rings+=`<circle cx="150" cy="150" r="${r.toFixed(1)}" fill="none" stroke="${Math.round(r/3.2)%2?'#fff':'#000'}" stroke-opacity=".05" stroke-width="1.4"/>`;
   for(let d=0;d<360;d+=5){
     const [x1,y1]=pt(d%30?129:126,d),[x2,y2]=pt(133,d);
@@ -311,14 +323,34 @@ function plateSVG(holes){
     const [x,y]=pt(138,d);
     bolts+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#1b1e23" stroke="#fff" stroke-opacity=".5" stroke-width=".7"/>`;
     pins+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#8a919c"/>`}
-  // tiny plugged fiber holes: random, but never closer than 11 px (the fiber-collision limit)
+
+  // pick a constellation from the prompt text, scale it to about 140 px, and draw it as scribed lines + star holes
+  let hs=0; for(const c of prompt)hs=(hs*31+c.charCodeAt(0))%997;
+  const sky=SKY[hs%SKY.length], S=sky.stars.map(s=>[150+(s[0]-50)*1.4,150+(s[1]-50)*1.4]);
+  const figure=sky.lines.map(([a,b])=>`<line x1="${S[a][0].toFixed(1)}" y1="${S[a][1].toFixed(1)}" x2="${S[b][0].toFixed(1)}" y2="${S[b][1].toFixed(1)}" stroke="#5a616b" stroke-width="1.1" stroke-opacity=".75"/>`).join('')
+    +S.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="#1b1e23" stroke="#f4f6f8" stroke-width="1.2"/>`).join('');
+
+  // tiny plugged fiber holes: random, never closer than 11 px to each other or 10 px to a constellation star
   let seed=891; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const dots=[];
   for(let i=0;i<1500;i++){
     const r=108*Math.sqrt(rnd()), t=rnd()*6.283, x=150+r*Math.cos(t), y=150+r*Math.sin(t);
-    if(r>14&&dots.every(p=>Math.hypot(p[0]-x,p[1]-y)>=11))dots.push([x,y])}
-  tiny=dots.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" fill="#1b1e23" stroke="#e6e9ed" stroke-width="1"/>`).join('');
-  return `<svg viewBox="-20 -56 340 376" role="img" aria-label="Plug plate lifting off a detector, one hole per answer">
+    if(r>14&&dots.every(p=>Math.hypot(p[0]-x,p[1]-y)>=11)&&S.every(s=>Math.hypot(s[0]-x,s[1]-y)>=10))dots.push([x,y])}
+  const tiny=dots.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" fill="#1b1e23" stroke="#e6e9ed" stroke-width="1"/>`).join('');
+
+  // the aluminum disk, drawn once and used for both the rear and the face
+  const disk=`<circle cx="150" cy="150" r="147" fill="url(#rim)"/><circle cx="150" cy="150" r="142" fill="url(#alu)"/>${rings}
+    <circle cx="150" cy="150" r="142" fill="url(#sheen)"/><circle cx="150" cy="150" r="142" fill="none" stroke="#2b2f36" stroke-opacity=".5"/>
+    ${ticks}${bolts}<circle cx="150" cy="150" r="9" fill="#15171b" stroke="#6b717a" stroke-width="1.5"/><rect x="143" y="284" width="14" height="15" rx="3" fill="#080a0e"/>`;
+  const barcode=[...Array(26)].map((_,i)=>`<rect x="${98+i*4.2}" y="200" width="${1+(i*5)%3}" height="24" fill="#2b2f36"/>`).join('');
+  const back=`<g class="back">${disk}${barcode}<text x="150" y="240" text-anchor="middle" font-size="7" letter-spacing="2" fill="#4b515b">PLATE 0891 · REAR</text></g>`;
+  const face=`<g class="face">${disk}${tiny}${figure}
+    <path id="engT" d="M 30 150 A 120 120 0 0 1 270 150" fill="none"/><path id="engB" d="M 26 150 A 124 124 0 0 0 274 150" fill="none"/>
+    <text font-size="7" letter-spacing="2" fill="#4b515b"><textPath href="#engT" startOffset="50%" text-anchor="middle">PLUG PLATE 0891</textPath></text>
+    <text font-size="7" letter-spacing="2" fill="#4b515b"><textPath href="#engB" startOffset="50%" text-anchor="middle">FIELD · ${sky.name}</textPath></text>
+    ${holes}</g>`;
+
+  return `<svg viewBox="-20 -56 340 376" role="img" aria-label="Plug plate lifting off a detector and flipping over, one hole per answer">
   <defs>
     <pattern id="ccd" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#2f3a4a" stroke-width=".6"/></pattern>
     <radialGradient id="shd"><stop offset=".72" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
@@ -335,21 +367,7 @@ function plateSVG(holes){
   <text x="6" y="313" font-size="7" letter-spacing="1" fill="#5f6b7d">DETECTOR 01</text>
   <circle class="led" cx="292" cy="311" r="3.2"/>
   <circle class="shadow" cx="150" cy="150" r="150" fill="url(#shd)"/>
-  <g class="lift">
-    <circle cx="150" cy="150" r="147" fill="url(#rim)"/>
-    <circle cx="150" cy="150" r="142" fill="url(#alu)"/>
-    ${rings}
-    <circle cx="150" cy="150" r="142" fill="url(#sheen)"/>
-    <circle cx="150" cy="150" r="142" fill="none" stroke="#2b2f36" stroke-opacity=".5"/>
-    ${ticks}${bolts}${tiny}
-    <circle cx="150" cy="150" r="9" fill="#15171b" stroke="#6b717a" stroke-width="1.5"/>
-    <rect x="143" y="284" width="14" height="15" rx="3" fill="#080a0e"/>
-    <path id="engT" d="M 30 150 A 120 120 0 0 1 270 150" fill="none"/>
-    <path id="engB" d="M 26 150 A 124 124 0 0 0 274 150" fill="none"/>
-    <text font-size="7" letter-spacing="2" fill="#4b515b"><textPath href="#engT" startOffset="50%" text-anchor="middle">PLUG PLATE 0891</textPath></text>
-    <text font-size="7" letter-spacing="2" fill="#4b515b"><textPath href="#engB" startOffset="50%" text-anchor="middle">ONCE IN A HUBBLE TIME · 3° FIELD</textPath></text>
-    ${holes}
-  </g></svg>`}
+  <g class="lift">${back}${face}</g></svg>`}
 function reveal(guess,timedOut){
   clearInterval(timer);
   const p=round[k], hit=guess?match(guess,p):null, pts=hit?hit[1]:0;
