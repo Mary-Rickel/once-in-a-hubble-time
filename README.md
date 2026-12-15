@@ -24,27 +24,46 @@ At the end of each round, your score becomes a lookback time, along with the red
 
 ### 1. Points
 
-A round is 4 prompts drawn at random from your tier, so the maximum score is 4 × 100 = **400 points**. Each answer's rarity (and so its points) is set in `questions.csv`. For now those values are assigned by hand; the plan is to replace them with real player data, so that an answer few players give becomes a rare one.
+A round is 7 prompts drawn at random from your tier, so the maximum score is 7 × 100 = **700 points**. Each answer's rarity/complexity (and so its points) is set in `questions.csv`. For now those values are assigned by hand; the plan is to replace them with real player data, so that an answer few players give becomes a rare one.
 
 ### 2. Lookback time
 
 Your score is turned into a lookback time by scaling linearly between today and the Big Bang:
 
-$$t_L = \frac{\text{score}}{400}\, t_0$$
+$$t_L = \frac{\text{score}}{700}\, t_0$$
 
 where $t_0$ is the age of the universe.
 
-### 3. Redshift
+### 3. Size of the universe
 
-The game assumes a flat ΛCDM universe with the Planck 2018 best-fit parameters: $H_0 = 67.36$ km s⁻¹ Mpc⁻¹, $\Omega_m = 0.3153$ and $\Omega_\Lambda = 0.6847$ (Planck Collaboration 2020), neglecting radiation. In that model the age of the universe at redshift $z$ is
+The game assumes a flat ΛCDM universe with values from the Benchmark Model (Ryden Intro Cosmology Table 6.2), ignoring radiation to make the math easier: 
+* $H_0 = 70$ km s⁻¹ Mpc⁻¹
+* $\Omega_m = 0.3$ (which includes baryonic matter $\Omega_{bary} = 0.04$ and dark matter $\Omega_{DM} = 0.26$)
+* $\Omega_\Lambda = 0.70$
+* $\Omega_{rad} = 0.000084$ (ignoring this term, so setting it equal to zero).
+* $\Omega_{0} = 1$ (flat).
 
-$$t(z) = \frac{2}{3H_0\sqrt{\Omega_\Lambda}}\,\sinh^{-1}\!\left[\sqrt{\frac{\Omega_\Lambda}{\Omega_m}}\,(1+z)^{-3/2}\right]$$
+The age of the universe at scale factor $a$ is
 
-Setting $z = 0$ gives the present age, $t_0 = 13.80$ Gyr, in agreement with Planck's $13.797 \pm 0.023$ Gyr (the small difference comes from neglecting radiation). This is a little less than the Hubble time, $1/H_0 = 14.52$ Gyr.
+$$
+t(a) = \int_0^{a} \frac{da'}{a' H(a')}
+  = \frac{1}{H_0} \int_0^{a} \frac{da'}{\left[ \dfrac{\Omega_{r,0}}{a'^2} + \dfrac{\Omega_{m,0}}{a'} + \Omega_{\Lambda,0}\, a'^2 + (1 - \Omega_0) \right]^{1/2}}
+$$
 
-Since $t_L = t_0 - t(z)$, inverting gives the redshift for any lookback time:
+With $\Omega_{r,0} = 0$ and $\Omega_0 = 1$ this integrates exactly:
 
-$$z = \left[\frac{\sqrt{\Omega_\Lambda/\Omega_m}}{\sinh\!\left(\tfrac{3}{2}H_0\sqrt{\Omega_\Lambda}\,(t_0 - t_L)\right)}\right]^{2/3} - 1$$
+$$
+t(a) = \frac{2}{3 H_0 \sqrt{\Omega_{\Lambda,0}}}\, \sinh^{-1}\!\left( \sqrt{\frac{\Omega_{\Lambda,0}}{\Omega_{m,0}}}\, a^{3/2} \right)
+$$
+
+so today's age is $t_0 = t(1) = 13.47$ Gyr, and the lookback time to scale factor $a$ is $t_L = t_0 - t(a)$.
+
+The game sets $t_L = f\, t_0$, where $f$ is your fraction of a perfect score, and inverts for the scale factor and redshift:
+
+$$
+a = \left[ \frac{\sinh\big(\kappa\,(1-f)\,t_0\big)}{\sinh(\kappa\, t_0)} \right]^{2/3}, \qquad \kappa = \tfrac{3}{2}\sqrt{\Omega_{\Lambda,0}}\, H_0, \qquad z = \frac{1}{a} - 1
+$$
+
 
 ### 4. Size of the universe
 
