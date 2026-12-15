@@ -386,7 +386,7 @@ function reveal(guess,timedOut){
     return `<li class="${you?'you':''}" data-i="${i}"><span class="num" style="--sc:${SLIT[x[1]]}">${i+1}</span>
       <div class="lab"><b>${esc(x[0])}</b><span class="pts r${x[1]}">${RN[x[1]]} · ${x[1]}</span>${you?'<span class="youtag">your answer</span>':''}<p>${esc(x[3])}</p></div></li>`}).join('');
   G.innerHTML=`<div class="meta"><span>Prompt ${k+1} of ${round.length}</span></div><h2 class="q">${esc(p.q)}</h2>
-  <div class="verdict">${v}</div><div class="plate">${plateSVG(holes)}<ul class="holes">${list}</ul></div>
+  <div class="verdict">${v}</div><div class="plate">${plateSVG(holes,p.q)}<ul class="holes">${list}</ul></div>
   <button class="primary" id="next">${k+1<round.length?'Next prompt':'See your lookback'}</button>`;
   if(rare)sparkle(G.querySelector('.verdict'));
   const yl=G.querySelector('.holes li.you'), hl=G.querySelector('.holes');
