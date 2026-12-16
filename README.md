@@ -30,7 +30,7 @@ A round is 7 prompts drawn at random from your tier, so the maximum score is 7 Ã
 
 Your score is turned into a lookback time by scaling linearly between today and the Big Bang:
 
-$$t_L = \frac{\text{score}}{700}\, t_0$$
+$$t_L = \frac{\text{score}}{700}\ *t_0$$
 
 where $t_0$ is the age of the universe. $t_0$ in the benchmark model is about 13.47 Gyr.
 
