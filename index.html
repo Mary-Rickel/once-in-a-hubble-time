@@ -391,7 +391,8 @@ function reveal(guess,timedOut){
   G.querySelectorAll('.holes li,.hole').forEach(el=>{
     const set=on=>G.querySelectorAll(`[data-i="${el.dataset.i}"]`).forEach(x=>x.classList.toggle('hl',on));
     el.addEventListener('mouseenter',()=>set(true)); el.addEventListener('mouseleave',()=>set(false))});
-  const n=document.getElementById('next'); n.focus({preventScroll:true});
+  G.scrollIntoView({behavior:'smooth',block:'start'});
+    const n=document.getElementById('next'); n.focus({preventScroll:true});
   n.addEventListener('click',()=>{k++;k<round.length?ask():end()})}
 function end(){
   const tot=results.reduce((s,r)=>s+r.pts,0), max=round.length*100, gyr=tot/max*T0, z=Math.max(0,zOf(gyr)), a=1/(1+z), pct=a*100;
