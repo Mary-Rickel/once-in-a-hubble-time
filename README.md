@@ -8,7 +8,7 @@ Remember, your answers are timed (ack!!)! You only have **30 seconds** to answer
 
 ## How scoring works
 
-Any correct answer counts, but rarer answers are worth more:
+Any correct answer counts, but rarer (or more complicated) answers are worth more:
 
 | Rarity | Points |
 |---|---|
