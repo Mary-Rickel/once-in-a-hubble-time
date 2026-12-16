@@ -32,7 +32,7 @@ Your score is turned into a lookback time by scaling linearly between today and 
 
 $$t_L = \frac{\text{score}}{700}\ *t_0$$
 
-where $t_0$ is the age of the universe. $t_0$ in the benchmark model is about 13.47 Gyr.
+where $t_0$ is the age of the universe. $t_0$ in the Benchmark Model is about 13.47 Gyr.
 
 ### 3. Scale of the universe
 
@@ -61,7 +61,7 @@ so today's age is $t_0 = t(1) = 13.47$ Gyr, and the lookback time to scale facto
 The game sets $t_L = f\, t_0$, where $f$ is your fraction of a perfect score, and inverts for the scale factor and redshift:
 
 $$
-a = \left[ \frac{\sinh\big(\kappa\,(1-f)\,t_0\big)}{\sinh(\kappa\, t_0)} \right]^{2/3}, \qquad \kappa = \tfrac{3}{2}\sqrt{\Omega_{\Lambda,0}}\, H_0, \qquad z = \frac{1}{a} - 1
+a = \left[ \frac{\sinh\big(\kappa\,(1-f)\,t_0\big)}{\sinh(\kappa\, t_0)} \right]^{2/3}, \qquad \kappa = \tfrac{3}{2}\sqrt{\Omega_{\Lambda,0}}\, H_0
 $$
 
 
@@ -99,7 +99,7 @@ The rocket animation is a separate, illustrative route: its stops (Earth, the So
 | File | What it does |
 |---|---|
 | `index.html` | The whole game: layout, timer, answer matching, scoring and the rocket animation |
-| `questions.csv` | Every prompt and answer, one answer per row (There is a link to a google sheets where questions are stored this is just a backup) |
+| `questions.csv` | Every prompt and answer, one answer per row (there is a link to a google sheets where questions are stored this is just a backup) |
 
 ### Editing the questions
 
