@@ -32,9 +32,9 @@ Your score is turned into a lookback time by scaling linearly between today and 
 
 $$t_L = \frac{\text{score}}{700}\, t_0$$
 
-where $t_0$ is the age of the universe.
+where $t_0$ is the age of the universe. $t_0$ in the benchmark model is about 13.47 Gyr.
 
-### 3. Size of the universe
+### 3. Scale of the universe
 
 The game assumes a flat ΛCDM universe with values from the Benchmark Model (Ryden Intro Cosmology Table 6.2), ignoring radiation to make the math easier: 
 * $H_0 = 70$ km s⁻¹ Mpc⁻¹
@@ -65,23 +65,25 @@ a = \left[ \frac{\sinh\big(\kappa\,(1-f)\,t_0\big)}{\sinh(\kappa\, t_0)} \right]
 $$
 
 
-### 4. Size of the universe
+### 4. Redshift
 
-The scale factor gives how big the universe was compared with today:
+The scale factor you solved for in 3, as you know, can be easily converted into a redshift:
 
 $$a = \frac{1}{1+z}$$
 
+$$z = \frac{1}{a} - 1$$
+
 ### Examples
 
-| Score | Lookback time | Redshift | Size of the universe |
+| Score (of 700) | Lookback time | Redshift | Size of the universe |
 |---|---|---|---|
-| 40 | 1.38 Gyr | z = 0.10 | 91% of today |
-| 100 | 3.45 Gyr | z = 0.29 | 78% |
-| 200 | 6.90 Gyr | z = 0.77 | 56% |
-| 300 | 10.35 Gyr | z = 1.89 | 35% |
-| 360 | 12.42 Gyr | z = 4.37 | 19% |
-| 390 | 13.46 Gyr | z = 12.6 | 7% |
-| 400 | 13.80 Gyr | z = ∞ | the Big Bang |
+| 70 | 1.35 Gyr | z = 0.10 | 91% of today |
+| 175 | 3.37 Gyr | z = 0.29 | 77% |
+| 350 | 6.73 Gyr | z = 0.78 | 56% |
+| 525 | 10.10 Gyr | z = 1.91 | 34% |
+| 630 | 12.12 Gyr | z = 4.41 | 18% |
+| 680 | 13.08 Gyr | z = 11.5 | 8% |
+| 700 | 13.47 Gyr | z = ∞ | the Big Bang |
 
 Because lookback scales linearly with score, half a perfect score only reaches z ≈ 0.8, and the high-redshift universe is reserved for nearly perfect rounds.
 
@@ -97,11 +99,11 @@ The rocket animation is a separate, illustrative route: its stops (Earth, the So
 | File | What it does |
 |---|---|
 | `index.html` | The whole game: layout, timer, answer matching, scoring and the rocket animation |
-| `questions.csv` | Every prompt and answer, one answer per row |
+| `questions.csv` | Every prompt and answer, one answer per row (There is a link to a google sheets where questions are stored this is just a backup) |
 
 ### Editing the questions
 
-Open `questions.csv` in Excel, Google Sheets or Numbers. The columns are:
+Open `questions.csv` in Excel, Google Sheets or Numbers (There is a google sheet this pulls from!!). The columns are:
 
 - `tier`: `amateur`, `student` or `tenured`
 - `prompt_id`: a short unique ID; rows that share an ID form one prompt
@@ -115,7 +117,9 @@ In Excel, save with **CSV UTF-8 (Comma delimited)** so symbols like Ω and σ₈
 
 ### Running it locally
 
-The page loads `questions.csv`, so open it through a local server rather than by double-clicking the file:
+The page loads `questions.csv` if it can't access the google sheets link, so if you need to operate locally, open it through a local server rather than by double-clicking the file:
+
+Full disclosure, the questions.csv probably wont be updated very often, but the google sheet will be!
 
 ```
 python -m http.server 8000
@@ -125,13 +129,10 @@ Then visit [http://localhost:8000](http://localhost:8000).
 
 ## References
 
-- Carroll, S. M., Press, W. H., & Turner, E. L. 1992, ARA&A, 30, 499: the cosmological constant and the age of the universe
-- Hogg, D. W. 1999, arXiv:astro-ph/9905116: definitions of lookback time and other distance measures
-- Kolb, E. W., & Turner, M. S. 1990, *The Early Universe* (Addison-Wesley): analytic age–redshift relation for a flat universe
-- Planck Collaboration 2020, A&A, 641, A6 (Planck 2018 results. VI. Cosmological parameters): $H_0$, $\Omega_m$ and $\Omega_\Lambda$ used in the game (Table 2, TT,TE,EE+lowE+lensing)
+- Ryden Introduction to Cosmology
 
 ## Credits
 
 Once in a Hubble Time was inspired by [Krillion](https://krillion.io/), the daily trivia game by kp where the rarest correct answer is the "One in a Krillion." Go play it too!
 
-The HTML code for this website was generated with Claude. Questions and answers are verified by the authors and expert reviewers.
+The HTML, CSS, and Java code for this website was generated with Claude. Questions and answers are verified by the authors and expert reviewers.

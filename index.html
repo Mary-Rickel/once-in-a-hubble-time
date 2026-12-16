@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Once in a Hubble Time</title>
 <meta name="google-site-verification" content="ddG7mVRm-XF6xqB_b2DxyRV1WLLJSfc-_7LYl0T8Kv4" />
-<meta name="description" content="Once in a Hubble Time: an astronomy trivia game where rarer correct answers take you further back in cosmic time.">
+<meta name="description" content="Once in a Hubble Time: an astronomy trivia game where rarer (or more complicated) correct answers take you further back in cosmic time.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -228,10 +228,10 @@ const SLIT={10:'#5fa8ff',30:'#3fd0c4',60:'#ffd34d',85:'#ff9a3c',100:'#ff3b4e'}; 
 const ROUND=7, SECS=30;
 const FORM_Q='https://forms.gle/63VzxpRp39U6VWGo8';      // submit a new question
 const FORM_MISS='https://forms.gle/xCA4knT6vnajGNQe9';   // report a correct answer that was missed
-// Flat LambdaCDM, radiation neglected. Planck 2018 VI, Table 2, TT,TE,EE+lowE+lensing
-const H0=67.36, OM=0.3153, OL=0.6847;
+// Flat LambdaCDM, radiation neglected. Ryden benchmark intro cosmology
+const H0=70, OM=0.3, OL=0.7;
 const TH=977.8/H0;                                                // Hubble time 1/H0 in Gyr (977.8 Gyr km/s/Mpc)
-const T0=TH*2/(3*Math.sqrt(OL))*Math.asinh(Math.sqrt(OL/OM));    // age of the universe, ~13.80 Gyr
+const T0=TH*2/(3*Math.sqrt(OL))*Math.asinh(Math.sqrt(OL/OM));    // age of the universe, ~13.47 Gyr
 function zOf(tL){                                                // redshift at lookback time tL (Gyr)
   const t=T0-tL; if(t<=0)return Infinity;
   return Math.pow(Math.sqrt(OL/OM)/Math.sinh(1.5*Math.sqrt(OL)*t/TH),2/3)-1}
