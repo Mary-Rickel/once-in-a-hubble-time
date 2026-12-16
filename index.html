@@ -417,7 +417,7 @@ function end(){
   <p>Your lookback time is t<sub>L</sub> = t\u2080 \u2212 t(z), so solving for z gives</p>
   <p class="m">z = [ \u221a(\u03a9<sub>\u039b</sub>/\u03a9<sub>m</sub>) / sinh( 1.5 H\u2080\u221a\u03a9<sub>\u039b</sub> (t\u2080 \u2212 t<sub>L</sub>) ) ]<sup>2/3</sup> \u2212 1</p>
   <p>and the universe was a = 1/(1+z) of its present size.</p>
-  <p>H\u2080 = ${H0} km/s/Mpc, \u03a9<sub>m</sub> = ${OM}, \u03a9<sub>\u039b</sub> = ${OL}, radiation neglected (Planck 2018 values), so t\u2080 = ${T0.toFixed(2)} Gyr (a little less than the Hubble time 1/H\u2080 = ${TH.toFixed(2)} Gyr).</p></details>
+  <p>H\u2080 = ${H0} km/s/Mpc, \u03a9<sub>m</sub> = ${OM}, \u03a9<sub>\u039b</sub> = ${OL}, radiation neglected (Benchmark Model values), so t\u2080 = ${T0.toFixed(2)} Gyr (a little less than the Hubble time 1/H\u2080 = ${TH.toFixed(2)} Gyr).</p></details>
   <ul class="list">${results.map(r=>`<li><b>${esc(r.p.q)}</b><span class="pts ${r.hit?'r'+r.pts:''}">${r.pts}</span><p>${r.hit?esc(r.hit[0]):r.guess?'“'+esc(r.guess)+'”: no match':'No answer'}</p></li>`).join('')}</ul>
   <div class="forms">
     <p>Want to submit a question? <a href="${FORM_Q}" target="_blank" rel="noopener">Put it here</a>.</p>
