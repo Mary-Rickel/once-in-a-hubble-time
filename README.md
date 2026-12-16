@@ -24,7 +24,7 @@ At the end of each round, your score becomes a lookback time, along with the red
 
 ### 1. Points
 
-A round is 7 prompts drawn at random from your tier, so the maximum score is 7 × 100 = **700 points**. Each answer's rarity/complexity (and so its points) is set in `questions.csv`. For now those values are assigned by hand; the plan is to replace them with real player data, so that an answer few players give becomes a rare one.
+A round is 7 prompts drawn at random from your tier, so the maximum score is 7 × 100 = **700 points**. Each answer's rarity/complexity (and so its points) is set in a [Question bank (Google Sheet, CSV)](https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1oiZkyV0F8oFOukhVmyTUXrRDFYz3V0hbAXDMgaDFklBA5CY1JqRegFTgGpKYbDrayytlu0ShUZvH/pub?output=csv) linked with backup hardcopy in `questions.csv`. For now those values are assigned by hand, specifically by the hand of grad student whose primary research experience is galaxies (just trying to spread the love!).
 
 ### 2. Lookback time
 
@@ -40,7 +40,7 @@ The game assumes a flat ΛCDM universe with values from the Benchmark Model (Ryd
 * $H_0 = 70$ km s⁻¹ Mpc⁻¹
 * $\Omega_m = 0.3$ (which includes baryonic matter $\Omega_{bary} = 0.04$ and dark matter $\Omega_{DM} = 0.26$)
 * $\Omega_\Lambda = 0.70$
-* $\Omega_{rad} = 0.000084$ (ignoring this term, so setting it equal to zero).
+* $\Omega_{rad} = 0.000084$ (ignoring this term, so setting it equal to zero... it becomes a whole nightmare if this is included).
 * $\Omega_{0} = 1$ (flat).
 
 The age of the universe at scale factor $a$ is
