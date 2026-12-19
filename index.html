@@ -104,6 +104,10 @@ h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:80
 .miss .antenna{animation:droop 1s ease-in-out both}
 .bub{transform-origin:50% 100%;animation:pop .35s .2s cubic-bezier(.3,1.6,.5,1) both}
 .arm{animation:poke .3s .55s ease-in-out 2}
+.warp{transform-origin:160px 95px;animation:warp 1.1s cubic-bezier(.15,.7,.2,1) both}
+@keyframes warp{from{transform:scale(.45);opacity:0}to{transform:none;opacity:1}}
+.streak{stroke-dasharray:.25 1;opacity:0;animation:streak .8s ease-out both}
+@keyframes streak{from{stroke-dashoffset:.25;opacity:.9}to{stroke-dashoffset:-1;opacity:0}}
 .bankrim{stroke:#ffd34d;animation:rim .5s 1.1s ease-out both}
 .bankglow{opacity:.35;animation:glow .5s 1.1s ease-out both}
 .sweep{transform-origin:36px 182px;animation:spin 2.4s linear infinite}
@@ -320,7 +324,7 @@ function cockpitSVG(ans,hit,mood,si){
   let seed=42, stars=''; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;   // stars, the same every time
   for(let i=0;i<80;i++)stars+=`<circle cx="${(rnd()*320).toFixed(1)}" cy="${(rnd()*200).toFixed(1)}" r="${(.4+rnd()*1.1).toFixed(2)}" fill="#fff" opacity="${(.3+rnd()*.7).toFixed(2)}"/>`;
   const bubble={rare:'\u2605',hit:'!',miss:'?'}[mood];
-
+  const streaks=[...Array(24)].map((_,i)=>{const a=i*15*Math.PI/180;return `<line class="streak" pathLength="1" x1="${(160+Math.cos(a)*20).toFixed(1)}" y1="${(95+Math.sin(a)*20).toFixed(1)}" x2="${(160+Math.cos(a)*230).toFixed(1)}" y2="${(95+Math.sin(a)*230).toFixed(1)}" stroke="#cfe0ff" stroke-width="1.2"/>`}).join('');
   // busy bits for the answer bank and dashboard
   const leds=[...Array(12)].map((_,i)=>`<circle class="led${i%3+1}" cx="${164+i*10}" cy="186" r="2.4" fill="${['#3ddc84','#ffd34d','#ff4d5e','#5fa8ff'][i%4]}"/>`).join('');
   const bars=[...Array(9)].map((_,i)=>{const hgt=4+((i*7+3)%9)*2;return `<rect x="${236+i*5}" y="${166-hgt}" width="3" height="${hgt}" fill="#3ddc84" opacity=".85"/>`}).join('');
@@ -338,9 +342,10 @@ function cockpitSVG(ans,hit,mood,si){
   <rect width="320" height="360" fill="#151820"/>
 
     <!-- 1. the windshield: ahead is where the rocket is headed -->
-  <g><rect width="320" height="360" fill="url(#space)"/>${stars}
+    <rect width="320" height="360" fill="url(#space)"/>
+  <g class="warp">${stars}
     <g transform="translate(160 95) scale(2.4)">${STOPS[si][2](0,0)}</g></g>
-
+${streaks}
   <!-- 2. my own spaceship drawing (its window is left empty so the view above shows through) -->
   <image href="spaceship0.svg" x="0" y="0" width="320" height="360"/>
 
