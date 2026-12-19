@@ -337,25 +337,12 @@ function cockpitSVG(ans,hit,mood,si){
   </defs>
   <rect width="320" height="360" fill="#151820"/>
 
-  <!-- 1. the windshield: ahead is where the rocket is headed -->
+    <!-- 1. the windshield: ahead is where the rocket is headed -->
   <g clip-path="url(#glass)"><rect width="320" height="120" fill="url(#space)"/>${stars}
     <g transform="translate(205 58) scale(2)">${STOPS[si][2](0,0)}</g></g>
-  <path d="M10 10 Q160 -6 310 10 L300 118 L20 118 Z" fill="none" stroke="#4b5263" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M108 4 L100 118 M212 4 L220 118" stroke="#4b5263" stroke-width="5"/>
 
-  <!-- 2. the dashboard: gauges, switches, keypad, radar, faders, vents -->
-  <path d="M0 214 L18 116 L302 116 L320 214 Z" fill="url(#dash)"/>
-  <path d="M18 116 L302 116" stroke="#8a93a4" stroke-width="1.5"/>
-  <rect x="0" y="214" width="320" height="22" fill="#1d2129"/>
-  ${[...Array(14)].map((_,i)=>`<rect x="${20+i*20}" y="221" width="12" height="2" rx="1" fill="#0d1016"/>`).join('')}
-  <g fill="#0d1016" stroke="#6b7482" stroke-width="1.2"><circle cx="34" cy="136" r="11"/><circle cx="66" cy="136" r="11"/></g>
-  <path d="M34 136 L40 130 M66 136 L60 129" stroke="#ff9a3c" stroke-width="1.5" stroke-linecap="round"/>
-  ${toggles}${keys}${faders}
-  <circle cx="36" cy="182" r="16" fill="#04120b" stroke="#6b7482" stroke-width="1.2"/>
-  <circle cx="36" cy="182" r="9" fill="none" stroke="#1f5a3a" stroke-width=".8"/>
-  <line class="sweep" x1="36" y1="182" x2="36" y2="167" stroke="#3ddc84" stroke-width="1.5"/>
-  <circle cx="42" cy="176" r="1.6" fill="#3ddc84"/>
-  <circle cx="74" cy="192" r="8" fill="#c8102e" stroke="#5a0a14" stroke-width="2"/>
+  <!-- 2. my own spaceship drawing (its window is left empty so the view above shows through) -->
+  <image href="spaceship0.svg" x="0" y="0" width="320" height="360"/>
 
   <!-- 3. the answer bank: a busy technical panel whose rim lights up yellow -->
   <rect class="bankglow" x="150" y="124" width="142" height="74" rx="7" fill="none" stroke="#ffd34d" stroke-width="7"/>
