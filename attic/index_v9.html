@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Once in a Hubble Time</title>
+<meta name="google-site-verification" content="ddG7mVRm-XF6xqB_b2DxyRV1WLLJSfc-_7LYl0T8Kv4" />
+<meta name="description" content="Once in a Hubble Time: an astronomy trivia game where rarer correct answers take you further back in cosmic time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful but exact, written for astronomers.
+   IDEA: an observing log on a photographic plate. Light theme is a negative plate, dark theme is the night sky.
+   PICTURE: the game card on a star field; score shown as lookback time out toward the Hubble time.
+   COLOUR and TYPE: black or white sky, H-alpha red accent, [O III] teal support; Archivo.
+   LAYOUT: one centered column; tier picker, then prompt, then reveal. */
+:root{color-scheme:dark;--bg:#000;--ink:#eceef2;--mute:#9aa1ad;--card:#0e1118;--line:#262c38;--ha:#ff4d5e;--o3:#3fd0c4;--star:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 18px;cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--o3);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="prelaunch">
+
+<style>
+header{position:relative;overflow:hidden;padding:44px 0 26px}
+#sky{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+header .wrap{position:relative}
+h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 22px;max-width:56ch}
+.tiers{display:flex;flex-wrap:wrap;gap:8px}
+.tiers button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header>
+  <svg id="sky" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h1>Once in a Hubble Time</h1>
+    <p class="sub">Name something real, and the more obscure your correct answer, the deeper you see. After every prompt you get the full answer list.</p>
+    <div class="tiers" role="group" aria-label="Difficulty">
+      <button data-tier="amateur" aria-pressed="true">Amateur</button>
+      <button data-tier="student" aria-pressed="false">Student</button>
+      <button data-tier="tenured" aria-pressed="false">Tenured</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.game{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);margin:8px 0 28px}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;margin-bottom:10px}
+.badge{background:var(--o3);color:var(--bg);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600}
+.q{font-size:clamp(24px,4vw,32px);line-height:1.15;font-weight:800;margin:0 0 16px;text-wrap:balance}
+.timer{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.timer i{display:block;height:100%;width:100%;background:var(--ha);transition:width .1s linear}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px;min-height:48px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg)}
+.primary{background:var(--ha);color:#fff;border-color:var(--ha)}
+.verdict{margin:18px 0 6px;font-size:20px;font-weight:800}
+.verdict small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.burst{display:inline-block;vertical-align:middle;width:60px;height:60px;margin:-10px 8px -10px -6px}
+.burst .spin{transform-origin:30px 30px;animation:spin 4s linear infinite}
+.burst .tw{transform-box:fill-box;transform-origin:center;animation:tw 1.1s ease-in-out infinite}
+.shine{background:linear-gradient(90deg,#ff4d5e,#ffd34d,#3fd0c4,#ffd34d,#ff4d5e);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.4s linear infinite}
+.spark{position:absolute;width:12px;height:12px;pointer-events:none;background:var(--c);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:fly 1.7s ease-out forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tw{50%{opacity:.2;transform:scale(.5)}}
+@keyframes shine{to{background-position:300% 0}}
+@keyframes fly{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(270deg);opacity:0}}
+.list{list-style:none;margin:12px 0 18px;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list b{font-weight:600}.list p{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px}
+.list li.you{background:color-mix(in srgb,var(--o3) 12%,transparent);padding-inline:10px;border-radius:8px}
+.pts{font-size:13px;white-space:nowrap;font-weight:600}
+.r10{color:var(--mute)}.r30{color:var(--ink)}.r60{color:var(--o3)}.r85{color:var(--ha)}.r100{color:var(--ha);text-decoration:underline}
+.end h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stats span{display:block;font-size:13px;color:var(--mute)}.stats b{font-size:clamp(18px,3vw,24px);white-space:nowrap}
+@media(max-width:520px){.stats{grid-template-columns:minmax(0,1fr)}}
+.eq{margin:14px 0;font-size:15px;color:var(--mute)}.eq summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px}
+.eq .m{color:var(--ink);font-size:16px;overflow-x:auto;white-space:nowrap}
+.game{transition:background-color 1.4s ease}
+.game.endtint{background-color:color-mix(in srgb,var(--tint) 22%,var(--card))}
+.dest{position:relative;height:230px;border-radius:14px;overflow:hidden;margin:0 0 16px;background:radial-gradient(circle at 50% 42%,var(--tint) 0%,color-mix(in srgb,var(--tint) 35%,#000) 45%,#000 85%);animation:tintin 1.4s ease-out}
+.dest svg{display:block;width:100%;height:100%}
+.dest .zoom{transform-origin:200px 105px;animation:zoom 1.8s cubic-bezier(.2,.8,.2,1)}
+.dest .tw{transform-box:fill-box;transform-origin:center;animation:tw 1.3s ease-in-out infinite}
+.dest p{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-weight:800;font-size:19px;text-shadow:0 1px 8px #000;color:#fff}
+@keyframes tintin{from{filter:saturate(0) brightness(.3)}to{filter:none}}
+@keyframes zoom{from{transform:scale(.12) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.plate{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;margin:14px 0 18px}
+.plate svg{width:100%;height:auto;display:block}
+.lift,.back,.face,.shadow{transform-box:fill-box;transform-origin:center}
+.lift{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.back{animation:flipout .4s ease-in 1s both}
+.face{animation:flipin .4s ease-out 1.4s both}
+.shadow{animation:cast .9s cubic-bezier(.2,.7,.2,1) both}
+.led{fill:#3ddc84;animation:led .9s both}
+.holes{animation:show .6s 1.7s both}
+@keyframes rise{to{transform:scale(1.08)}}
+@keyframes flipout{to{transform:scaleX(0)}}
+@keyframes flipin{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cast{from{opacity:0;transform:none}to{opacity:.8;transform:translate(8px,12px) scale(1.04)}}
+@keyframes led{to{fill:#ffb02e}}
+@keyframes show{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lift{transform:scale(1.08)}.back{transform:scaleX(0)}.shadow{opacity:.8;transform:translate(8px,12px) scale(1.04)}.led{fill:#ffb02e}}
+.hole circle{transition:r .2s}
+.hole.you circle{animation:fiber 1.4s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff)}
+.hole.hl circle{stroke:#fff;stroke-width:3.5}
+@keyframes fiber{50%{filter:drop-shadow(0 0 12px #fff) brightness(1.4)}}
+.holes{list-style:none;margin:0;padding:0 4px 0 0;max-height:440px;overflow-y:auto;overflow-x:hidden}
+.holes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:7px 4px;border-bottom:1px solid var(--line);border-radius:6px}
+.holes li.you,.holes li.hl{background:color-mix(in srgb,var(--o3) 12%,transparent)}
+.num{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--sc);display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+.lab b{font-weight:600;margin-right:8px}.lab .pts{font-size:13px;white-space:nowrap}
+.lab p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.youtag{display:inline-block;white-space:nowrap;margin:2px 0 0 8px;font-size:12px;font-weight:700;color:#07080a;background:var(--o3);border-radius:99px;padding:1px 8px}
+@media(max-width:620px){.plate{grid-template-columns:minmax(0,1fr)}.plate svg{max-width:300px;margin:0 auto}.holes{max-height:none}}
+.gauge{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--o3),var(--ha));position:relative;margin:18px 0 6px}
+.gauge i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.forms{border-top:1px solid var(--line);margin-top:18px;padding-top:6px;font-size:15px}
+.forms p{margin:10px 0}
+.game a{color:var(--o3);text-underline-offset:3px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+</style>
+<style>
+.trip{position:relative;height:166px;margin:4px 0 6px}
+.trip #tsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#rocket{position:absolute;top:30%;left:24px;transform:translate(-72%,-50%);line-height:0;transition:left 1.8s cubic-bezier(.45,0,.2,1);animation:bob 1.6s ease-in-out infinite}
+#rocket .flame{transform-box:fill-box;transform-origin:right center;animation:flick .18s steps(2) infinite}
+.puff{transform-box:fill-box;transform-origin:center;animation:puff 1s linear infinite;opacity:0}
+.puff:nth-child(2){animation-delay:.25s}.puff:nth-child(3){animation-delay:.5s}.puff:nth-child(4){animation-delay:.75s}
+@keyframes puff{0%{opacity:.9;transform:translateX(0) scale(.6)}100%{opacity:0;transform:translateX(-26px) scale(1.8)}}
+@keyframes bob{50%{margin-top:-4px}}
+@keyframes flick{50%{transform:scaleX(.6)}}
+.where{margin:0 0 4px;color:var(--mute);font-size:14px;min-height:22px}
+.where b{color:var(--ink)}
+</style>
+<main class="wrap">
+<style>
+/* launch pad: shown until a level is picked */
+body.prelaunch .tiers,body.prelaunch .trip,body.prelaunch #where,body.prelaunch #game{display:none}
+body:not(.prelaunch) #launch{display:none}
+#launch{text-align:center;margin:0 0 28px}
+#launch svg{width:100%;max-width:520px;max-height:48vh;display:block;margin:0 auto;overflow:visible}
+#launch .status{font-size:20px;font-weight:800;margin:10px 0 14px;min-height:30px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px;margin:0 auto}
+.picks button{height:auto;min-height:64px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.picks button span{font-size:13px;font-weight:400;color:var(--mute)}
+.picks button:hover{border-color:var(--ha)}
+@media(max-width:480px){.picks{grid-template-columns:minmax(0,1fr)}}
+#armL,#armR{transition:transform .7s cubic-bezier(.5,0,.3,1)}
+#armL{transform-origin:122px 176px}#armR{transform-origin:278px 176px}
+.go #armL{transform:rotate(-55deg)}.go #armR{transform:rotate(55deg)}
+#lflame{opacity:0;transform-origin:200px 262px}
+.go #lflame{opacity:1;animation:lflick .12s steps(2) infinite;transition:opacity .2s .45s}
+@keyframes lflick{50%{transform:scaleY(.75)}}
+#lrocket{transition:transform 2s cubic-bezier(.55,0,.85,.4) .8s}
+.go #lrocket{transform:translateY(-560px)}
+.smoke{opacity:0;transform-box:fill-box;transform-origin:center}
+.go .smoke{animation:smoke 2.4s ease-out .5s forwards}
+@keyframes smoke{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(2.6)}}
+#launch.fade{transition:opacity .5s;opacity:0}
+</style>
+<section id="launch" aria-label="Launch">
+  <svg viewBox="0 0 400 300" aria-hidden="true">
+    <path d="M0 300 V282 Q200 250 400 282 V300 Z" fill="#1f5f3a"/>
+    <path d="M0 282 Q200 250 400 282" fill="none" stroke="#5fa0ff" stroke-width="3" opacity=".6"/>
+    <rect x="150" y="262" width="100" height="10" rx="2" fill="#6b7280"/><rect x="165" y="272" width="70" height="16" fill="#4b5563"/>
+    <g fill="none" stroke="#c8102e" stroke-width="3">
+      <path d="M108 272 V120 M136 272 V120 M108 120 H136"/><path d="M108 140 L136 160 L108 180 L136 200 L108 220 L136 240 L108 260"/>
+      <path d="M264 272 V120 M292 272 V120 M264 120 H292"/><path d="M292 140 L264 160 L292 180 L264 200 L292 220 L264 240 L292 260"/>
+    </g>
+    <g id="armL"><rect x="122" y="172" width="62" height="8" fill="#9aa1ad"/><rect x="122" y="212" width="62" height="8" fill="#9aa1ad"/></g>
+    <g id="armR"><rect x="216" y="172" width="62" height="8" fill="#9aa1ad"/><rect x="216" y="212" width="62" height="8" fill="#9aa1ad"/></g>
+    <g class="smokes"><circle class="smoke" cx="170" cy="268" r="16" fill="#c9ccd3"/><circle class="smoke" cx="230" cy="268" r="16" fill="#c9ccd3"/><circle class="smoke" cx="200" cy="276" r="20" fill="#e5e7eb"/><circle class="smoke" cx="146" cy="276" r="12" fill="#c9ccd3"/><circle class="smoke" cx="254" cy="276" r="12" fill="#c9ccd3"/></g>
+    <g id="lrocket">
+      <g id="lflame"><path d="M188 258 L200 300 L212 258 Z" fill="#ffb02e"/><path d="M193 258 L200 282 L207 258 Z" fill="#ff5a3c"/></g>
+      <path d="M184 222 L170 262 L184 252 Z" fill="#c8102e" stroke="#14161b" stroke-width="1.5"/><path d="M216 222 L230 262 L216 252 Z" fill="#c8102e" stroke="#14161b" stroke-width="1.5"/>
+      <path d="M184 258 V150 Q188 118 200 100 Q212 118 216 150 V258 Z" fill="#f4f4f4" stroke="#14161b" stroke-width="2"/>
+      <path d="M184.6 144 Q188 118 200 100 Q212 118 215.4 144 Z" fill="#c8102e" stroke="#14161b" stroke-width="2"/>
+      <circle cx="200" cy="178" r="8" fill="#3fd0c4" stroke="#14161b" stroke-width="2"/><circle cx="197" cy="175" r="2.4" fill="#fff"/>
+      <rect x="186" y="252" width="28" height="6" fill="#9aa1ad" stroke="#14161b" stroke-width="1.5"/>
+    </g>
+  </svg>
+  <p class="status" id="lstatus">Ready for launch. Choose your level:</p>
+  <div class="picks">
+    <button data-launch="amateur">Amateur<span>For everyone</span></button>
+    <button data-launch="student">Student<span>Astronomy students</span></button>
+    <button data-launch="tenured">Tenured<span>Professional astronomers</span></button>
+  </div>
+</section>
+  <div class="trip" id="trip" aria-hidden="true">
+    <svg id="tsvg"></svg>
+    <div id="rocket"><svg viewBox="-30 0 94 32" width="94" height="32"><g><circle class="puff" cx="2" cy="16" r="3" fill="#ffb02e"/><circle class="puff" cx="2" cy="16" r="3" fill="#ff7a3c"/><circle class="puff" cx="2" cy="16" r="3" fill="#c9ccd3"/><circle class="puff" cx="2" cy="16" r="3" fill="#ffb02e"/></g>
+      <path class="flame" d="M14 16 L1 9 L6 16 L1 23 Z" fill="#ffb02e"/><path class="flame" d="M14 16 L7 12.5 L9 16 L7 19.5 Z" fill="#ff5a3c"/>
+      <path d="M18 9 L11 2 L28 9 Z" fill="var(--ha)" stroke="#14161b" stroke-width="1.2"/><path d="M18 23 L11 30 L28 23 Z" fill="var(--ha)" stroke="#14161b" stroke-width="1.2"/>
+      <path d="M14 9 H44 Q57 11 62 16 Q57 21 44 23 H14 Z" fill="#f4f4f4" stroke="#14161b" stroke-width="1.5"/>
+      <path d="M48 9.6 Q57 11 62 16 Q57 21 48 22.4 Z" fill="var(--ha)" stroke="#14161b" stroke-width="1.5"/>
+      <circle cx="35" cy="16" r="4.5" fill="var(--o3)" stroke="#14161b" stroke-width="1.5"/><circle cx="33.5" cy="14.5" r="1.3" fill="#fff"/>
+    </svg></div>
+  </div>
+  <p class="where" id="where"></p>
+  <section class="game" id="game" aria-live="polite"></section>
+</main>
+
+<style>
+footer a{color:var(--o3);text-underline-offset:3px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;padding:0;list-style:none}
+</style>
+<footer>
+  <div class="wrap">
+    <ul class="legend">
+      <li class="r10">Naked eye: 10</li><li class="r30">Binoculars: 30</li><li class="r60">Telescope: 60</li><li class="r85">Deep field: 85</li><li class="r100">Once in a Hubble Time: 100</li>
+    </ul>
+    <p>Inspired by <a href="https://krillion.io/" target="_blank" rel="noopener">Krillion</a>, the daily trivia game by kp where the rarest correct answer is the “One in a Krillion.” The code for this site was generated with Claude.</p>
+    <p>Prototype: rarity points are set by hand for now. Your score sets a lookback time, scaled so a perfect round reaches the Big Bang; redshift and size follow from flat ΛCDM (Planck 2018: H₀ = 67.36, Ω<sub>m</sub> = 0.3153).</p>
+  </div>
+</footer>
+
+<script>
+{
+const RN={10:'Naked eye',30:'Binoculars',60:'Telescope',85:'Deep field',100:'Once in a Hubble Time'};
+const SLIT={10:'#5fa8ff',30:'#3fd0c4',60:'#ffd34d',85:'#ff9a3c',100:'#ff3b4e'};   // slit colors by points, blue to H-alpha red
+const ROUND=7, SECS=30;
+const FORM_Q='https://forms.gle/63VzxpRp39U6VWGo8';      // submit a new question
+const FORM_MISS='https://forms.gle/xCA4knT6vnajGNQe9';   // report a correct answer that was missed
+// Flat LambdaCDM, radiation neglected. Planck 2018 VI, Table 2, TT,TE,EE+lowE+lensing
+const H0=67.36, OM=0.3153, OL=0.6847;
+const TH=977.8/H0;                                                // Hubble time 1/H0 in Gyr (977.8 Gyr km/s/Mpc)
+const T0=TH*2/(3*Math.sqrt(OL))*Math.asinh(Math.sqrt(OL/OM));    // age of the universe, ~13.80 Gyr
+function zOf(tL){                                                // redshift at lookback time tL (Gyr)
+  const t=T0-tL; if(t<=0)return Infinity;
+  return Math.pow(Math.sqrt(OL/OM)/Math.sinh(1.5*Math.sqrt(OL)*t/TH),2/3)-1}
+// Questions live in questions.csv (one row per answer):
+// tier, prompt_id, prompt, answer, points, aliases (separated by |), note
+const TIERS=['amateur','student','tenured'];
+let D={amateur:[],student:[],tenured:[]}, loaded=false;
+function buildD(rows){
+  const d={amateur:[],student:[],tenured:[]}, byId={}, bad=[];
+  rows.forEach((r,i)=>{
+    const t=(r.tier||'').trim().toLowerCase(), pts=Number(r.points);
+    if(!TIERS.includes(t)||!RN[pts]||!r.prompt_id||!r.answer){bad.push(i+2);return}   // i+2 = spreadsheet row number
+    if(!byId[r.prompt_id]){byId[r.prompt_id]={id:r.prompt_id.trim(),q:r.prompt.trim(),a:[]};d[t].push(byId[r.prompt_id])}
+    byId[r.prompt_id].a.push([r.answer.trim(),pts,(r.aliases||'').trim(),(r.note||'').trim()])});
+  if(bad.length)console.warn('questions.csv: skipped rows',bad.join(', '),'(check tier, points, prompt_id, answer)');
+  return d}
+
+// ---------- matching ----------
+const norm=s=>s.toLowerCase().replace(/[σΣ]/g,'sigma').replace(/[ωΩ]/g,'omega').replace(/[λΛ]/g,'lambda').replace(/τ/g,'tau')
+  .normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 2;const p=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){let prev=p[0];p[0]=i;for(let j=1;j<=b.length;j++){const t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return p[b.length]}
+function match(guess,prompt){
+  const g=norm(guess); if(!g)return null;
+  const keys=prompt.a.map(x=>[x[0],...x[2].split('|')].filter(Boolean).map(norm));
+  let i=keys.findIndex(k=>k.includes(g)); if(i>=0)return prompt.a[i];
+  // one-typo tolerance only for long words with no digits (NGC 891 is not NGC 819)
+  if(g.length>=6&&!/\d/.test(g)){i=keys.findIndex(k=>k.some(x=>x.length>=6&&lev(g,x)<=1)); if(i>=0)return prompt.a[i]}
+  return null}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- prompt selection: uniform random sample, no repeats within a round ----------
+function pick(tier){
+  const ps=D[tier].slice();
+  for(let i=ps.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ps[i],ps[j]]=[ps[j],ps[i]]}   // Fisher-Yates shuffle
+  return ps.slice(0,ROUND)}
+
+// ---------- game ----------
+const G=document.getElementById('game');
+let tier='amateur', round=[], k=0, results=[], timer=null, t0=0;
+function start(){if(!loaded)return;G.classList.remove('endtint');round=pick(tier);k=0;results=[];fly(0);ask()}
+const frac=()=>results.reduce((s,r)=>s+r.pts,0)/(round.length*100);
+function ask(){
+  const p=round[k];
+  G.innerHTML=`<div class="meta"><span>Prompt ${k+1} of ${round.length}</span></div>
+  <h2 class="q">${esc(p.q)}</h2><div class="timer"><i id="bar"></i></div>
+  <div class="ans" id="f"><input id="in" aria-label="Your answer" placeholder="Type one answer" autocapitalize="off" spellcheck="false">
+  <button type="button" class="primary" id="go">Submit</button><button type="button" id="pass">Pass</button></div>`;
+  const inp=document.getElementById('in'); inp.focus();
+  // no <form>: the artifact viewer's sandbox blocks form submission, so wire the button and Enter key directly
+  const send=()=>{if(inp.value.trim())reveal(inp.value.trim())};
+  document.getElementById('go').addEventListener('click',send);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send()}});
+  document.getElementById('pass').addEventListener('click',()=>reveal(''));
+  t0=Date.now(); clearInterval(timer);
+  timer=setInterval(()=>{const left=1-(Date.now()-t0)/(SECS*1000);const b=document.getElementById('bar');if(b)b.style.width=Math.max(0,left*100)+'%';if(left<=0)reveal(inp.value.trim(),true)},100)}
+// rotating starburst + flying sparkles for a "Once in a Hubble Time" answer
+const BURST=`<svg class="burst" viewBox="0 0 60 60" aria-hidden="true"><g class="spin">${[...Array(12)].map((_,i)=>`<path d="M30 30 L28.5 ${i%2?8:2} L31.5 ${i%2?8:2} Z" fill="${i%2?'#3fd0c4':'#ffd34d'}" transform="rotate(${i*30} 30 30)"/>`).join('')}</g>
+<path d="M30 16 L33 27 L44 30 L33 33 L30 44 L27 33 L16 30 L27 27 Z" fill="#fff"/>
+${[[10,12,0],[50,10,.3],[52,48,.6],[8,50,.9]].map(([x,y,d])=>`<circle class="tw" cx="${x}" cy="${y}" r="2.2" fill="#ffd34d" style="animation-delay:${d}s"/>`).join('')}</svg>`;
+function sparkle(el){
+  const cols=['#ffd34d','#ff4d5e','#3fd0c4','#ffffff'], x0=el.offsetLeft+30, y0=el.offsetTop+20;
+  for(let i=0;i<24;i++){
+    const s=document.createElement('span'), ang=Math.random()*2*Math.PI, d=60+Math.random()*140;
+    s.className='spark'; s.style.left=x0+'px'; s.style.top=y0+'px';
+    s.style.setProperty('--c',cols[i%4]); s.style.setProperty('--dx',(Math.cos(ang)*d).toFixed(0)+'px'); s.style.setProperty('--dy',(Math.sin(ang)*d).toFixed(0)+'px');
+    s.style.animationDelay=(Math.random()*.25).toFixed(2)+'s';
+    G.appendChild(s); setTimeout(()=>s.remove(),2200)}}
+// Stick figures for the plate face. Coordinates are 0-100 (north up); lines join star indexes.
+const SKY=[
+ {name:'ORION',stars:[[30,10],[68,14],[50,2],[38,48],[49,45],[60,42],[32,88],[72,84]],lines:[[0,2],[2,1],[0,3],[1,5],[3,4],[4,5],[3,6],[5,7]]},
+ {name:'BIG DIPPER',stars:[[6,22],[24,32],[40,38],[54,44],[60,72],[92,70],[88,40]],lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
+ {name:'CASSIOPEIA',stars:[[5,25],[25,60],[50,35],[75,62],[95,30]],lines:[[0,1],[1,2],[2,3],[3,4]]},
+ {name:'CYGNUS',stars:[[50,6],[50,44],[50,94],[16,48],[84,32]],lines:[[0,1],[1,2],[3,1],[1,4]]},
+ {name:'SOUTHERN CROSS',stars:[[48,6],[52,94],[12,46],[88,34],[68,62]],lines:[[0,1],[2,3]]}];
+
+// Plug plate on a detector: it lifts off, flips over (blank rear -> face), and the answer list fades in.
+function plateSVG(holes,prompt){
+  const pt=(r,d)=>[150+r*Math.cos(d*Math.PI/180),150+r*Math.sin(d*Math.PI/180)];
+  let rings='',ticks='',bolts='',pins='';
+  for(let r=8;r<140;r+=3.2)rings+=`<circle cx="150" cy="150" r="${r.toFixed(1)}" fill="none" stroke="${Math.round(r/3.2)%2?'#fff':'#000'}" stroke-opacity=".05" stroke-width="1.4"/>`;
+  for(let d=0;d<360;d+=5){
+    const [x1,y1]=pt(d%30?129:126,d),[x2,y2]=pt(133,d);
+    ticks+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#3a3f47" stroke-width="${d%30?.6:1.1}"/>`}
+  for(let d=15;d<360;d+=30){
+    const [x,y]=pt(138,d);
+    bolts+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#1b1e23" stroke="#fff" stroke-opacity=".5" stroke-width=".7"/>`;
+    pins+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#8a919c"/>`}
+
+  // pick a constellation from the prompt text, scale it to about 140 px, and draw it as scribed lines + star holes
+  let hs=0; for(const c of prompt)hs=(hs*31+c.charCodeAt(0))%997;
+  const sky=SKY[hs%SKY.length], S=sky.stars.map(s=>[150+(s[0]-50)*1.4,150+(s[1]-50)*1.4]);
+  const figure=sky.lines.map(([a,b])=>`<line x1="${S[a][0].toFixed(1)}" y1="${S[a][1].toFixed(1)}" x2="${S[b][0].toFixed(1)}" y2="${S[b][1].toFixed(1)}" stroke="#5a616b" stroke-width="1.1" stroke-opacity=".75"/>`).join('')
+    +S.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="#1b1e23" stroke="#f4f6f8" stroke-width="1.2"/>`).join('');
+
+  // tiny plugged fiber holes: random, never closer than 11 px to each other or 10 px to a constellation star
+  let seed=891; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const dots=[];
+  for(let i=0;i<1500;i++){
+    const r=108*Math.sqrt(rnd()), t=rnd()*6.283, x=150+r*Math.cos(t), y=150+r*Math.sin(t);
+    if(r>14&&dots.every(p=>Math.hypot(p[0]-x,p[1]-y)>=11)&&S.every(s=>Math.hypot(s[0]-x,s[1]-y)>=10))dots.push([x,y])}
+  const tiny=dots.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" fill="#1b1e23" stroke="#e6e9ed" stroke-width="1"/>`).join('');
+
+  // the aluminum disk, drawn once and used for both the rear and the face
+  const disk=`<circle cx="150" cy="150" r="147" fill="url(#rim)"/><circle cx="150" cy="150" r="142" fill="url(#alu)"/>${rings}
+    <circle cx="150" cy="150" r="142" fill="url(#sheen)"/><circle cx="150" cy="150" r="142" fill="none" stroke="#2b2f36" stroke-opacity=".5"/>
+    ${ticks}${bolts}<circle cx="150" cy="150" r="9" fill="#15171b" stroke="#6b717a" stroke-width="1.5"/><rect x="143" y="284" width="14" height="15" rx="3" fill="#080a0e"/>`;
+  const barcode=[...Array(26)].map((_,i)=>`<rect x="${98+i*4.2}" y="200" width="${1+(i*5)%3}" height="24" fill="#2b2f36"/>`).join('');
+  const back=`<g class="back">${disk}${barcode}<text x="150" y="240" text-anchor="middle" font-size="7" letter-spacing="2" fill="#4b515b">PLATE 0891 · REAR</text></g>`;
+  const face=`<g class="face">${disk}${tiny}${figure}
+    <path id="engT" d="M 30 150 A 120 120 0 0 1 270 150" fill="none"/><path id="engB" d="M 26 150 A 124 124 0 0 0 274 150" fill="none"/>
+    <text font-size="7" letter-spacing="2" fill="#4b515b"><textPath href="#engT" startOffset="50%" text-anchor="middle">PLUG PLATE 0891</textPath></text>
+    <text font-size="7" letter-spacing="2" fill="#4b515b"><textPath href="#engB" startOffset="50%" text-anchor="middle">FIELD · ${sky.name}</textPath></text>
+    ${holes}</g>`;
+
+  return `<svg viewBox="-20 -56 340 376" role="img" aria-label="Plug plate lifting off a detector and flipping over, one hole per answer">
+  <defs>
+    <pattern id="ccd" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#2f3a4a" stroke-width=".6"/></pattern>
+    <radialGradient id="shd"><stop offset=".72" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="alu" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#c3c8cf"/><stop offset=".8" stop-color="#9aa0a9"/><stop offset="1" stop-color="#80868f"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset=".5" stop-color="#7d838c"/><stop offset="1" stop-color="#3d424a"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".15"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="ferrule" cx="35%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#9aa0a9"/><stop offset="1" stop-color="#4b515b"/></radialGradient>
+  </defs>
+  <rect x="-20" y="-20" width="340" height="340" rx="14" fill="#10141b" stroke="#2c3442" stroke-width="2"/>
+  <rect x="-20" y="-20" width="340" height="340" rx="14" fill="url(#ccd)" opacity=".6"/>
+  <circle cx="150" cy="150" r="150" fill="#080a0e" stroke="#3a4352" stroke-width="2"/>
+  ${pins}<circle cx="150" cy="150" r="5" fill="#8a919c"/>
+  <g fill="#6b7482"><circle cx="-8" cy="-8" r="4"/><circle cx="308" cy="-8" r="4"/><circle cx="-8" cy="308" r="4"/><circle cx="308" cy="308" r="4"/></g>
+  <text x="6" y="313" font-size="7" letter-spacing="1" fill="#5f6b7d">DETECTOR 01</text>
+  <circle class="led" cx="292" cy="311" r="3.2"/>
+  <circle class="shadow" cx="150" cy="150" r="150" fill="url(#shd)"/>
+  <g class="lift">${back}${face}</g></svg>`}
+function reveal(guess,timedOut){
+  clearInterval(timer);
+  const p=round[k], hit=guess?match(guess,p):null, pts=hit?hit[1]:0;
+  results.push({p,guess,hit,pts}); fly(frac());
+  const rare=pts===100;
+  const v=hit?`${rare?BURST:''}<span class="${rare?'shine':'r'+pts}">${RN[pts]}: +${pts}</span><small>“${esc(guess)}” counts as ${esc(hit[0])}.</small>`
+    :guess?`Not on the list: 0<small>“${esc(guess)}” didn’t match. Think it should count? <a href="${FORM_MISS}" target="_blank" rel="noopener">Tell us here</a>.</small>`
+    :`${timedOut?'Time’s up':'Passed'}: 0<small>See the full list below.</small>`;
+  // answers drawn as plugged holes on an SDSS-style plate: hole ring color = points (blue 10 -> H-alpha red 100)
+  const ans=p.a.slice().sort((a,b)=>b[1]-a[1]), na=ans.length;
+  const holes=ans.map((x,i)=>{   // Vogel spiral keeps holes evenly spread without overlaps
+    const r=112*Math.sqrt((i+.5)/na), th=i*2.39996+.6, cx=150+r*Math.cos(th), cy=150+r*Math.sin(th), you=hit&&hit[0]===x[0];
+    return `<g class="hole${you?' you':''}" data-i="${i}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${you?7.5:6}" fill="${you?SLIT[x[1]]:'url(#ferrule)'}" stroke="${SLIT[x[1]]}" stroke-width="2.6"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="1.6" fill="${you?'#fff':'#15171b'}"/>
+      <text x="${(cx+8).toFixed(1)}" y="${(cy-6).toFixed(1)}" font-size="9" fill="#2b2f36">${i+1}</text></g>`}).join('');
+  const list=ans.map((x,i)=>{const you=hit&&hit[0]===x[0];
+    return `<li class="${you?'you':''}" data-i="${i}"><span class="num" style="--sc:${SLIT[x[1]]}">${i+1}</span>
+      <div class="lab"><b>${esc(x[0])}</b><span class="pts r${x[1]}">${RN[x[1]]} · ${x[1]}</span>${you?'<span class="youtag">your answer</span>':''}<p>${esc(x[3])}</p></div></li>`}).join('');
+  G.innerHTML=`<div class="meta"><span>Prompt ${k+1} of ${round.length}</span></div><h2 class="q">${esc(p.q)}</h2>
+  <div class="verdict">${v}</div><div class="plate">${plateSVG(holes,p.q)}<ul class="holes">${list}</ul></div>
+  <button class="primary" id="next">${k+1<round.length?'Next prompt':'See your lookback'}</button>`;
+  if(rare)sparkle(G.querySelector('.verdict'));
+  const yl=G.querySelector('.holes li.you'), hl=G.querySelector('.holes');
+  if(yl&&hl.scrollHeight>hl.clientHeight)hl.scrollTop=yl.offsetTop-hl.offsetTop-40;   // show your answer in the list without moving the page
+  G.querySelectorAll('.holes li,.hole').forEach(el=>{
+    const set=on=>G.querySelectorAll(`[data-i="${el.dataset.i}"]`).forEach(x=>x.classList.toggle('hl',on));
+    el.addEventListener('mouseenter',()=>set(true)); el.addEventListener('mouseleave',()=>set(false))});
+  const n=document.getElementById('next'); n.focus({preventScroll:true});
+  n.addEventListener('click',()=>{k++;k<round.length?ask():end()})}
+function end(){
+  const tot=results.reduce((s,r)=>s+r.pts,0), max=round.length*100, gyr=tot/max*T0, z=Math.max(0,zOf(gyr)), a=1/(1+z), pct=a*100;
+  fly(frac(),true);
+  const si=STOPS.filter(s=>s[1]<=frac()+1e-9).length-1, stop=STOPS[si];
+  G.style.setProperty('--tint',TINT[si]); requestAnimationFrame(()=>G.classList.add('endtint'));
+  const twinkles=[[40,30],[350,40],[70,170],[330,160],[200,22],[120,80],[290,95]].map(([x,y],i)=>`<circle class="tw" cx="${x}" cy="${y}" r="${1.5+i%3*.7}" fill="#fff" style="animation-delay:${(i*.27).toFixed(2)}s"/>`).join('');
+  G.innerHTML=`<div class="end"><div class="dest"><svg viewBox="0 0 400 230" aria-hidden="true">${twinkles}
+    <g class="zoom"><g transform="translate(200 105) scale(3.6)">${stop[2](0,0)}</g></g>
+    <svg x="282" y="34" width="94" height="32" viewBox="-30 0 94 32">${document.querySelector('#rocket svg').innerHTML}</svg></svg>
+    <p>${si===0?'Still on the launch pad! Try again?':'You made it to '+stop[0]+'!'}</p></div>
+  <h2>${tot} of ${max} points</h2>
+  <div class="stats"><div><span>Lookback time</span><b>${gyr.toFixed(2)} Gyr</b></div>
+  <div><span>Redshift</span><b>z = ${isFinite(z)?z.toFixed(z<10?2:0):'\u221e'}</b></div>
+  <div><span>Size of the universe</span><b>${isFinite(z)?(pct>=10?pct.toFixed(0):pct>=1?pct.toFixed(1):pct.toPrecision(1))+'% of today':'a point'}</b></div></div>
+  ${tot===max?'<p class="sub">That happens once in a Hubble time.</p>':''}
+  <div class="gauge"><i style="left:calc(${Math.min(100,tot/max*100)}% - 2px)"></i></div>
+  <div class="scale"><span>Today</span><span>Big Bang, ${T0.toFixed(1)} Gyr ago</span></div>
+  <details class="eq"><summary>How z and size are calculated</summary>
+  <p>In a flat \u039bCDM universe the age at redshift z is</p>
+  <p class="m">t(z) = 2 / (3H\u2080\u221a\u03a9<sub>\u039b</sub>) \u00b7 sinh<sup>\u22121</sup>[ \u221a(\u03a9<sub>\u039b</sub>/\u03a9<sub>m</sub>) (1+z)<sup>\u22123/2</sup> ]</p>
+  <p>Your lookback time is t<sub>L</sub> = t\u2080 \u2212 t(z), so solving for z gives</p>
+  <p class="m">z = [ \u221a(\u03a9<sub>\u039b</sub>/\u03a9<sub>m</sub>) / sinh( 1.5 H\u2080\u221a\u03a9<sub>\u039b</sub> (t\u2080 \u2212 t<sub>L</sub>) ) ]<sup>2/3</sup> \u2212 1</p>
+  <p>and the universe was a = 1/(1+z) of its present size.</p>
+  <p>H\u2080 = ${H0} km/s/Mpc, \u03a9<sub>m</sub> = ${OM}, \u03a9<sub>\u039b</sub> = ${OL}, radiation neglected (Planck 2018 values), so t\u2080 = ${T0.toFixed(2)} Gyr (a little less than the Hubble time 1/H\u2080 = ${TH.toFixed(2)} Gyr).</p></details>
+  <ul class="list">${results.map(r=>`<li><b>${esc(r.p.q)}</b><span class="pts ${r.hit?'r'+r.pts:''}">${r.pts}</span><p>${r.hit?esc(r.hit[0]):r.guess?'“'+esc(r.guess)+'”: no match':'No answer'}</p></li>`).join('')}</ul>
+  <div class="forms">
+    <p>Want to submit a question? <a href="${FORM_Q}" target="_blank" rel="noopener">Put it here</a>.</p>
+    <p>If you answered something you suspect is right but was missed (either because the answer isn\u2019t there or because of a spelling/capitalization issue), please <a href="${FORM_MISS}" target="_blank" rel="noopener">fill out this form</a>.</p>
+  </div>
+  <div class="row"><button class="primary" id="again">Play another ${tier} round</button></div></div>`;
+  document.getElementById('again').addEventListener('click',start);}
+document.querySelectorAll('.tiers button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tiers button').forEach(x=>x.setAttribute('aria-pressed',x===b));tier=b.dataset.tier;start()}));
+
+// ---------- star field ----------
+const sky=document.getElementById('sky');
+const drawSky=()=>{const W=sky.clientWidth,H=sky.clientHeight;let s='',seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<Math.round(W*H/2200);i++){const z=r();s+=`<circle cx="${(r()*W).toFixed(1)}" cy="${(r()*H).toFixed(1)}" r="${(z<.93?.6+z*.6:1.6+z).toFixed(2)}" fill="var(--star)" opacity="${(.25+r()*.6).toFixed(2)}"/>`}
+  s+=`<ellipse cx="${W*.86}" cy="${H*.3}" rx="60" ry="7" fill="var(--ha)" opacity=".5" transform="rotate(-18 ${W*.86} ${H*.3})"/><ellipse cx="${W*.86}" cy="${H*.3}" rx="22" ry="3.5" fill="var(--star)" opacity=".8" transform="rotate(-18 ${W*.86} ${H*.3})"/>`;
+  sky.innerHTML=s};
+const skyObs=new ResizeObserver(drawSky); skyObs.observe(sky);
+
+// ---------- rocket journey ----------
+// [name, icon drawer(x,y)]; stops are spaced evenly from Earth to the CMB
+const C=(x,y,r,f,extra='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${extra}/>`;
+const E=(x,y,rx,ry,f,rot=0,op=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`;
+// background tint for the end-screen close-up, one per stop (same order as STOPS)
+const TINT=['#2f7fd8','#ffb02e','#b08cff','#7c6cf0','#e6a15a','#4f8cff','#2bb5a8','#ff6a4d','#8fb8ff','#3a3f4a','#ff7a59','#c084fc'];
+const STOPS=[
+['Earth',(x,y)=>C(x,y,11,'#2f7fd8','stroke="#14161b" stroke-width="1.2"')+E(x-3,y-3,5,3,'#3fae5a',-20)+E(x+4,y+4,3,2,'#3fae5a',10)],
+['the Solar System',(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="20" ry="6" fill="none" stroke="var(--mute)" stroke-width="1"/><ellipse cx="${x}" cy="${y}" rx="12" ry="3.6" fill="none" stroke="var(--mute)" stroke-width="1"/>`+C(x,y,5,'#ffcc33')+C(x+12,y,2,'#d4553a')+C(x-19,y+2,3,'#e0b48a')],
+['the Milky Way',(x,y)=>E(x,y,22,3.2,'#e9d9b0')+E(x,y,6,4.5,'#fff3d0')+`<line x1="${x-20}" y1="${y}" x2="${x+20}" y2="${y}" stroke="#5a3a28" stroke-width="1.2"/>`],
+['the Local Group',(x,y)=>E(x-8,y-5,11,4.5,'#d9c9f0',-35,.9)+E(x-8,y-5,3,2,'#fff',-35)+E(x+9,y+6,7,2,'#e9d9b0',10)+E(x+10,y-9,3.5,2,'#cfd8f0',40,.8)+C(x-2,y+10,1.8,'#cfd8f0')],
+['the Virgo Cluster',(x,y)=>E(x-7,y-4,5,3.5,'#f0d8b0',0,.9)+E(x+6,y-6,3,2,'#f0d8b0')+E(x+2,y+5,6,4,'#f0d8b0',20,.9)+E(x-8,y+7,2.5,1.5,'#cfd8f0')],
+['Laniakea',(x,y)=>[[-20,-12,0,0,18,-10],[-20,12,0,0,18,12],[-4,-20,0,0,4,20]].map(([x1,y1,cx,cy,x2,y2])=>`<path d="M${x+x1} ${y+y1} Q${x+cx} ${y+cy} ${x+x2} ${y+y2}" stroke="#8fb8ff" stroke-width="1.2" fill="none" opacity=".7"/>`).join('')+C(x,y,3,'#cfe0ff')],
+['cosmic noon',(x,y)=>[[-7,-6],[6,-4],[-2,6],[9,8]].map(([a,b])=>E(x+a,y+b,5,3,'#7fb2ff',25,.9)+C(x+a+1,y+b,1.2,'#fff')).join('')],
+['the first galaxies',(x,y)=>[[-6,-5,'#ff8a6a'],[4,-7,'#ff5a5a'],[7,3,'#ffa070'],[-3,5,'#e85050'],[0,0,'#ff7060']].map(([a,b,c])=>E(x+a,y+b,2.4,1.5,c,30)).join('')],
+['the first stars',(x,y)=>`<path d="M${x} ${y-13} L${x+2.5} ${y-2.5} L${x+13} ${y} L${x+2.5} ${y+2.5} L${x} ${y+13} L${x-2.5} ${y+2.5} L${x-13} ${y} L${x-2.5} ${y-2.5} Z" fill="#bcd4ff"/>`+C(x,y,4,'#fff')],
+['the Dark Ages',(x,y)=>C(x,y,16,'#3a3f4a','opacity=".55"')+C(x-5,y-4,1,'#9aa1ad')+C(x+6,y+3,1,'#9aa1ad')],
+['the CMB',(x,y)=>`<rect x="${x-6}" y="${y-24}" width="18" height="48" rx="5" fill="url(#cmb)"/>`],
+['quantum fluctuations',(x,y)=>`<path d="M${x-14} ${y} q3.5 -9 7 0 t7 0 t7 0 t7 0" stroke="#d9a8ff" stroke-width="2" fill="none"/>`+[[-10,-12],[4,-14],[10,12],[-6,13],[0,9],[-13,8],[13,-8]].map(([a,b],i)=>C(x+a,y+b,1+i%3*.5,'#d9a8ff','opacity=".7"')).join('')]
+].map((s,i,arr)=>[s[0],i/(arr.length-1),s[1]]);
+const tsvg=document.getElementById('tsvg'), rocket=document.getElementById('rocket'), where=document.getElementById('where');
+const PAD=24;
+function drawTrip(){
+  const W=tsvg.clientWidth,H=tsvg.clientHeight,y=H*.62,wide=W>=640;
+  let s=`<defs><linearGradient id="cmb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset=".33" stop-color="#3fd0c4"/><stop offset=".66" stop-color="#ffb02e"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs>`;
+  s+=`<line x1="${PAD}" y1="${y}" x2="${W-PAD}" y2="${y}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+  STOPS.forEach(([n,f,draw],i)=>{const x=PAD+f*(W-2*PAD);s+=draw(x,y);
+    if(!wide)return;
+    const last=i===STOPS.length-1, ty=y+(i%2?44:30), lab=n.replace(/^the /,'');
+    // last stop: anchor to its right edge and wrap onto two lines so it clears its neighbours
+    s+=last?`<text x="${x+8}" y="${ty}" text-anchor="end" font-size="13" fill="var(--mute)"><tspan>quantum</tspan><tspan x="${x+8}" dy="15">fluctuations</tspan></text>`
+      :`<text x="${x}" y="${ty}" text-anchor="middle" font-size="13" fill="var(--mute)">${lab}</text>`});
+  tsvg.innerHTML=s}
+const tripObs=new ResizeObserver(drawTrip); tripObs.observe(tsvg);
+function fly(f,done){
+  rocket.style.left=`calc(${PAD}px + ${f} * (100% - ${2*PAD}px))`;
+  const stop=STOPS.filter(s=>s[1]<=f+1e-9).pop();
+  where.innerHTML=f===0?'On the launch pad. Score points to fly outward.'
+    :f>=1?'You made it all the way back to <b>quantum fluctuations</b>. Once in a Hubble time.'
+    :`${done?'Your round ended past':'Now passing'} <b>${stop[0]}</b>.`}
+// ---------- launch pad ----------
+let launched=false;
+function launch(t){
+  const L=document.getElementById('launch'), fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tier=t; document.querySelectorAll('.tiers button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tier===t));
+  document.querySelectorAll('[data-launch]').forEach(b=>b.disabled=true);
+  document.getElementById('lstatus').textContent='Liftoff!';
+  L.classList.add('go');
+  setTimeout(()=>L.classList.add('fade'),fast?0:2600);
+  setTimeout(()=>{document.body.classList.remove('prelaunch');launched=true;if(loaded)start()},fast?0:3100)}
+document.querySelectorAll('[data-launch]').forEach(b=>b.addEventListener('click',()=>launch(b.dataset.launch)));
+
+// Paste your Google Sheet's "Publish to web" CSV link between the quotes. Leave it empty to use questions.csv.
+const SHEET_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1oiZkyV0F8oFOukhVmyTUXrRDFYz3V0hbAXDMgaDFklBA5CY1JqRegFTgGpKYbDrayytlu0ShUZvH/pub?output=csv';
+const loadCSV=url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()});
+(SHEET_URL?loadCSV(SHEET_URL).catch(()=>loadCSV('questions.csv')):loadCSV('questions.csv'))   // if the sheet fails, fall back to questions.csv
+  .then(t=>{D=buildD(Papa.parse(t.replace(/^\uFEFF/,''),{header:true,skipEmptyLines:true}).data);loaded=true;if(launched)start()})
+  .catch(e=>{G.innerHTML='<h2 class="q">Couldn\u2019t load questions.csv</h2><p class="sub">Keep questions.csv next to index.html, and open the page through a web server (GitHub Pages, or python -m http.server) rather than by double-clicking the file.</p>'});
+}
+</script>
+</body>
+</html>
