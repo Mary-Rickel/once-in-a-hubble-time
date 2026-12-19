@@ -92,31 +92,36 @@ h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:80
 .dest p{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-weight:800;font-size:19px;text-shadow:0 1px 8px #000;color:#fff}
 @keyframes tintin{from{filter:saturate(0) brightness(.3)}to{filter:none}}
 @keyframes zoom{from{transform:scale(.12) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
-.plate{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;margin:6px 0 18px}
-/* 3D plate reveal: the whole rig starts tilted edge-on, the plate lifts off the detector,
-   then the rig rotates face-up and the plate settles back down. Ends with no transform, so it is crisp. */
-.stage{perspective:1000px;max-width:300px}
-.rig{position:relative;aspect-ratio:1/1.25;transform-style:preserve-3d}
-.rig svg{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1;display:block;transform-origin:50% 50%}
-.det{transform:translateY(62%) rotateX(80deg)}
-.pl{animation:rise 1.6s cubic-bezier(.3,.6,.2,1) both}
-.led{fill:#ffb02e;animation:led 1.6s both}
-.holes{animation:show .6s 1.4s both}
-@keyframes rise{0%{transform:translateY(62%) rotateX(80deg)}30%{transform:translateY(45%) rotateX(80deg)}100%{transform:none}}
-@keyframes led{0%,20%{fill:#3ddc84}30%,100%{fill:#ffb02e}}
-@keyframes show{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-.hole circle{transition:r .2s}
-.hole.you circle{animation:fiber 1.4s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff)}
-.hole.hl circle{stroke:#fff;stroke-width:3.5}
-@keyframes fiber{50%{filter:drop-shadow(0 0 12px #fff) brightness(1.4)}}
-.holes{list-style:none;margin:0;padding:0 4px 0 0;max-height:440px;overflow-y:auto;overflow-x:hidden}
-.holes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:7px 4px;border-bottom:1px solid var(--line);border-radius:6px}
-.holes li.you,.holes li.hl{background:color-mix(in srgb,var(--o3) 12%,transparent)}
+/* cockpit reveal: the alien reacts, then the view zooms into the control panel (the zoom moves the SVG viewBox, so it stays sharp) */
+.deck{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start;margin:6px 0 18px}
+.cockpit{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#151820}
+.alien,.antenna,.bub{transform-box:fill-box}
+.alien{transform-origin:50% 100%}
+.antenna{transform-origin:50% 100%}
+.hit .alien{animation:nod .45s ease-in-out 2}
+.rare .alien{animation:hop .4s ease-in-out 3}
+.miss .alien{animation:puzzle 1.1s ease-in-out}
+.hit .antenna,.rare .antenna{animation:wiggle .22s ease-in-out 5}
+.bub{transform-origin:50% 100%;animation:pop .35s .15s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes nod{50%{transform:rotate(-6deg)}}
+@keyframes hop{50%{transform:translateY(-6px)}}
+@keyframes puzzle{30%,70%{transform:rotate(8deg)}}
+@keyframes wiggle{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.hole.you .lamp{animation:blink .7s steps(2) infinite}
+.hole.hl .bezel{stroke:#fff;stroke-width:2}
+@keyframes blink{50%{opacity:.35}}
+/* the answer list as a green-screen monitor */
+.holes{list-style:none;margin:0;padding:6px 8px;max-height:440px;overflow-y:auto;overflow-x:hidden;background:#04120b;border:2px solid #1f3b2d;border-radius:12px;box-shadow:inset 0 0 24px #000;font-family:ui-monospace,Menlo,Consolas,monospace;color:#b8ffd0;animation:show .6s 2s both}
+.holes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:7px 4px;border-bottom:1px dashed #1f3b2d;border-radius:6px}
+.holes li:last-child{border-bottom:0}
+.holes li.you,.holes li.hl{background:#0d2a1b}
 .num{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--sc);display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
 .lab b{font-weight:600;margin-right:8px}.lab .pts{font-size:13px;white-space:nowrap}
-.lab p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.lab p{margin:2px 0 0;color:#6fbf8c;font-size:13px}
 .youtag{display:inline-block;white-space:nowrap;margin:2px 0 0 8px;font-size:12px;font-weight:700;color:#07080a;background:var(--o3);border-radius:99px;padding:1px 8px}
-@media(max-width:620px){.plate{grid-template-columns:minmax(0,1fr)}.stage{margin:0 auto;width:100%}.holes{max-height:none}}
+@keyframes show{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media(max-width:620px){.deck{grid-template-columns:minmax(0,1fr)}.holes{max-height:none}}
 .gauge{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--o3),var(--ha));position:relative;margin:18px 0 6px}
 .gauge i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
@@ -300,71 +305,65 @@ function sparkle(el){
     s.style.setProperty('--c',cols[i%4]); s.style.setProperty('--dx',(Math.cos(ang)*d).toFixed(0)+'px'); s.style.setProperty('--dy',(Math.sin(ang)*d).toFixed(0)+'px');
     s.style.animationDelay=(Math.random()*.25).toFixed(2)+'s';
     G.appendChild(s); setTimeout(()=>s.remove(),2200)}}
-// Stick figures for the plate face. Coordinates are 0-100 (north up); lines join star indexes.
-const SKY=[
- {name:'ORION',stars:[[30,10],[68,14],[50,2],[38,48],[49,45],[60,42],[32,88],[72,84]],lines:[[0,2],[2,1],[0,3],[1,5],[3,4],[4,5],[3,6],[5,7]]},
- {name:'BIG DIPPER',stars:[[6,22],[24,32],[40,38],[54,44],[60,72],[92,70],[88,40]],lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
- {name:'CASSIOPEIA',stars:[[5,25],[25,60],[50,35],[75,62],[95,30]],lines:[[0,1],[1,2],[2,3],[3,4]]},
- {name:'CYGNUS',stars:[[50,6],[50,44],[50,94],[16,48],[84,32]],lines:[[0,1],[1,2],[3,1],[1,4]]},
- {name:'SOUTHERN CROSS',stars:[[48,6],[52,94],[12,46],[88,34],[68,62]],lines:[[0,1],[2,3]]}];
+// Cockpit seen from behind the alien pilot. Out the window: the stop the rocket has reached.
+// buttons = the answer buttons (built in reveal), mood = 'hit' | 'rare' | 'miss', si = index into STOPS
+function cockpitSVG(buttons,mood,si){
+  // stars out the window, the same every time
+  let seed=42, stars=''; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<60;i++)stars+=`<circle cx="${(30+rnd()*340).toFixed(1)}" cy="${(8+rnd()*170).toFixed(1)}" r="${(.4+rnd()*1.1).toFixed(2)}" fill="#fff" opacity="${(.3+rnd()*.7).toFixed(2)}"/>`;
+  const bubble={rare:'\u2605',hit:'!',miss:'?'}[mood];
+  return `<svg class="cockpit ${mood}" viewBox="0 0 400 300" role="img" aria-label="Spaceship cockpit with an alien pilot, looking out at ${STOPS[si][0]}">
+  <defs>
+    <linearGradient id="space" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03050d"/><stop offset="1" stop-color="#0d1a38"/></linearGradient>
+    <linearGradient id="console" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5262"/><stop offset="1" stop-color="#20242d"/></linearGradient>
+    <clipPath id="glass"><path d="M30 18 Q200 -8 370 18 L352 172 Q200 188 48 172 Z"/></clipPath>
+  </defs>
+  <rect width="400" height="300" fill="#151820"/>
+  <!-- the window and the view outside -->
+  <g clip-path="url(#glass)">
+    <rect width="400" height="200" fill="url(#space)"/>${stars}
+    <g transform="translate(268 82) scale(2.6)">${STOPS[si][2](0,0)}</g>
+    <path d="M60 30 L150 22 L90 160 L40 150 Z" fill="#fff" opacity=".05"/>
+  </g>
+  <path d="M30 18 Q200 -8 370 18 L352 172 Q200 188 48 172 Z" fill="none" stroke="#4b5263" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M142 10 L128 178 M258 10 L272 178" stroke="#4b5263" stroke-width="5"/>
+  <!-- the alien pilot (head and body sit behind the console) -->
+  <g class="alien">
+    <rect x="44" y="160" width="44" height="60" rx="16" fill="#5b6bff" stroke="#2a338a" stroke-width="2"/>
+    <g class="antenna"><path d="M66 118 Q64 104 72 94" fill="none" stroke="#3f9c3a" stroke-width="3" stroke-linecap="round"/><circle cx="73" cy="92" r="5" fill="#ffd34d" stroke="#b8860b" stroke-width="1.5"/></g>
+    <ellipse cx="66" cy="140" rx="27" ry="23" fill="#7ee07a" stroke="#2f6b2c" stroke-width="2"/>
+    <ellipse cx="56" cy="139" rx="7" ry="10" fill="#0b0d12" transform="rotate(-12 56 139)"/><ellipse cx="77" cy="139" rx="7" ry="10" fill="#0b0d12" transform="rotate(12 77 139)"/>
+    <circle cx="54" cy="135" r="2.4" fill="#fff"/><circle cx="75" cy="135" r="2.4" fill="#fff"/>
+    <path d="M60 153 Q66 ${mood==='miss'?154:158} 72 153" fill="none" stroke="#2f6b2c" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g class="bub"><circle cx="104" cy="112" r="12" fill="#fff" stroke="#0b0d12" stroke-width="1.5"/><path d="M96 120 L92 128 L102 122 Z" fill="#fff" stroke="#0b0d12" stroke-width="1.5"/><text x="104" y="117" text-anchor="middle" font-size="15" font-weight="800" fill="${mood==='miss'?'#5f6b7d':'#c8102e'}">${bubble}</text></g>
+  <!-- the console -->
+  <path d="M10 300 L54 186 L346 186 L390 300 Z" fill="url(#console)"/>
+  <path d="M54 186 L346 186" stroke="#8a93a4" stroke-width="1.5"/>
+  <g fill="#0d1016" stroke="#6b7482" stroke-width="1.5"><circle cx="78" cy="232" r="13"/><circle cx="322" cy="232" r="13"/></g>
+  <path d="M78 232 L86 224 M322 232 L313 226" stroke="#ff9a3c" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="300" y="258" width="52" height="22" rx="4" fill="#04120b" stroke="#1f3b2d"/>
+  <text x="326" y="272" text-anchor="middle" font-size="6.5" fill="#7dffb0" font-family="ui-monospace,monospace">NAV OK</text>
+  <!-- the answer bank: one lit button per answer -->
+  <rect x="112" y="200" width="176" height="94" rx="8" fill="#1a1e26" stroke="#4b5263" stroke-width="1.5"/>
+  <text x="200" y="196" text-anchor="middle" font-size="6" letter-spacing="1.5" fill="#9aa1ad">ANSWER BANK</text>
+  ${buttons}
+  <!-- the alien's hand on the console -->
+  <path d="M84 196 Q100 192 114 202" fill="none" stroke="#7ee07a" stroke-width="7" stroke-linecap="round"/><circle cx="116" cy="203" r="5" fill="#7ee07a" stroke="#2f6b2c" stroke-width="1.5"/>
+  </svg>`}
 
-// Plug plate on a detector, seen edge-on at first: the plate lifts off, the view tilts face-up, and the plate settles back down.
-function plateSVG(holes,prompt){
-  const pt=(r,d)=>[150+r*Math.cos(d*Math.PI/180),150+r*Math.sin(d*Math.PI/180)];
-  let rings='',ticks='',bolts='',pins='';
-  for(let r=8;r<140;r+=3.2)rings+=`<circle cx="150" cy="150" r="${r.toFixed(1)}" fill="none" stroke="${Math.round(r/3.2)%2?'#fff':'#000'}" stroke-opacity=".05" stroke-width="1.4"/>`;
-  for(let d=0;d<360;d+=5){
-    const [x1,y1]=pt(d%30?129:126,d),[x2,y2]=pt(133,d);
-    ticks+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#3a3f47" stroke-width="${d%30?.6:1.1}"/>`}
-  for(let d=15;d<360;d+=30){
-    const [x,y]=pt(138,d);
-    bolts+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#1b1e23" stroke="#fff" stroke-opacity=".5" stroke-width=".7"/>`;
-    pins+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#8a919c"/>`}
-
-  // pick a constellation from the prompt text, scale it to about 140 px, and draw it as scribed lines + star holes
-  let hs=0; for(const c of prompt)hs=(hs*31+c.charCodeAt(0))%997;
-  const sky=SKY[hs%SKY.length], S=sky.stars.map(s=>[150+(s[0]-50)*1.4,150+(s[1]-50)*1.4]);
-  const figure=sky.lines.map(([a,b])=>`<line x1="${S[a][0].toFixed(1)}" y1="${S[a][1].toFixed(1)}" x2="${S[b][0].toFixed(1)}" y2="${S[b][1].toFixed(1)}" stroke="#5a616b" stroke-width="1.1" stroke-opacity=".75"/>`).join('')
-    +S.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="#1b1e23" stroke="#f4f6f8" stroke-width="1.2"/>`).join('');
-
-  // tiny plugged fiber holes: random, never closer than 11 px to each other or 10 px to a constellation star
-  let seed=891; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  const dots=[];
-  for(let i=0;i<1500;i++){
-    const r=108*Math.sqrt(rnd()), t=rnd()*6.283, x=150+r*Math.cos(t), y=150+r*Math.sin(t);
-    if(r>14&&dots.every(p=>Math.hypot(p[0]-x,p[1]-y)>=11)&&S.every(s=>Math.hypot(s[0]-x,s[1]-y)>=10))dots.push([x,y])}
-  const tiny=dots.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" fill="#1b1e23" stroke="#e6e9ed" stroke-width="1"/>`).join('');
-
-  // the detector: a dark mount with a pixel grid, the plate's socket, locating pins, screws and a status LED
-  const det=`<svg class="det" viewBox="-20 -20 340 340" aria-hidden="true"><defs>
-    <pattern id="ccd" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#2f3a4a" stroke-width=".6"/></pattern>
-    <radialGradient id="shd"><stop offset=".72" stop-color="#000" stop-opacity=".8"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
-    <rect x="-20" y="-20" width="340" height="340" rx="14" fill="#10141b" stroke="#2c3442" stroke-width="2"/>
-    <rect x="-20" y="-20" width="340" height="340" rx="14" fill="url(#ccd)" opacity=".6"/>
-    <circle cx="150" cy="150" r="150" fill="#080a0e" stroke="#3a4352" stroke-width="2"/>
-    ${pins}<circle cx="150" cy="150" r="5" fill="#8a919c"/>
-    <g fill="#6b7482"><circle cx="-8" cy="-8" r="4"/><circle cx="308" cy="-8" r="4"/><circle cx="-8" cy="308" r="4"/><circle cx="308" cy="308" r="4"/></g>
-    <text x="6" y="313" font-size="7" letter-spacing="1" fill="#5f6b7d">DETECTOR 01</text>
-    <circle class="led" cx="292" cy="311" r="3.2"/>
-    <circle class="shadow" cx="160" cy="162" r="150" fill="url(#shd)"/></svg>`;
-
-  // the plate: aluminum disk, fiber holes, constellation, engraving and the answer holes
-  const pl=`<svg class="pl" viewBox="-20 -20 340 340" role="img" aria-label="Plug plate, one hole per answer, field ${sky.name.toLowerCase()}"><defs>
-    <radialGradient id="alu" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#c3c8cf"/><stop offset=".8" stop-color="#9aa0a9"/><stop offset="1" stop-color="#80868f"/></radialGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset=".5" stop-color="#7d838c"/><stop offset="1" stop-color="#3d424a"/></linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".15"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <radialGradient id="ferrule" cx="35%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#9aa0a9"/><stop offset="1" stop-color="#4b515b"/></radialGradient></defs>
-    <circle cx="150" cy="150" r="147" fill="url(#rim)"/><circle cx="150" cy="150" r="142" fill="url(#alu)"/>${rings}
-    <circle cx="150" cy="150" r="142" fill="url(#sheen)"/><circle cx="150" cy="150" r="142" fill="none" stroke="#2b2f36" stroke-opacity=".5"/>
-    ${ticks}${bolts}<circle cx="150" cy="150" r="9" fill="#15171b" stroke="#6b717a" stroke-width="1.5"/><rect x="143" y="284" width="14" height="15" rx="3" fill="#080a0e"/>
-    ${tiny}${figure}
-    <path id="engT" d="M 30 150 A 120 120 0 0 1 270 150" fill="none"/><path id="engB" d="M 26 150 A 124 124 0 0 0 274 150" fill="none"/>
-    <text font-size="7" letter-spacing="2" fill="#4b515b"><textPath href="#engT" startOffset="50%" text-anchor="middle">PLUG PLATE 0891</textPath></text>
-    <text font-size="7" letter-spacing="2" fill="#4b515b"><textPath href="#engB" startOffset="50%" text-anchor="middle">FIELD \u00b7 ${sky.name}</textPath></text>
-    ${holes}</svg>`;
-
-  // .stage gives the 3D perspective; .rig is what tilts; .pl sits on top and lifts off .det
-  return `<div class="stage"><div class="rig">${det}${pl}</div></div>`}
+// Zoom the cockpit view onto the answer bank by animating the SVG viewBox (the drawing's camera window).
+// Redrawn as vectors every frame, so it stays sharp. Waits 1.1 s so you can see the alien react first.
+function zoomIn(svg){
+  const A=[0,0,400,300], B=[108,162,184,138];     // full cockpit -> answer bank (both 4:3, bottom edge stays at 300)
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){svg.setAttribute('viewBox',B.join(' '));return}
+  const begin=performance.now()+1100, dur=1000;
+  const step=now=>{
+    if(!svg.isConnected)return;                    // stop if the player already moved on
+    const u=Math.min(1,Math.max(0,(now-begin)/dur)), e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;   // ease in-out
+    svg.setAttribute('viewBox',A.map((v,i)=>(v+(B[i]-v)*e).toFixed(2)).join(' '));
+    if(u<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step)}
 function reveal(guess,timedOut){
   clearInterval(timer);
   const p=round[k], hit=guess?match(guess,p):null, pts=hit?hit[1]:0;
@@ -373,19 +372,23 @@ function reveal(guess,timedOut){
   const v=hit?`${rare?BURST:''}<span class="${rare?'shine':'r'+pts}">${RN[pts]}: +${pts}</span><small>“${esc(guess)}” counts as ${esc(hit[0])}.</small>`
     :guess?`Not on the list: 0<small>“${esc(guess)}” didn’t match. Think it should count? <a href="${FORM_MISS}" target="_blank" rel="noopener">Tell us here</a>.</small>`
     :`${timedOut?'Time’s up':'Passed'}: 0<small>See the full list below.</small>`;
-  // answers drawn as plugged holes on an SDSS-style plate: hole ring color = points (blue 10 -> H-alpha red 100)
+  // answers as lit buttons on the control panel, 8 per row: lamp color = points (blue 10 -> H-alpha red 100)
   const ans=p.a.slice().sort((a,b)=>b[1]-a[1]), na=ans.length;
-  const holes=ans.map((x,i)=>{   // Vogel spiral keeps holes evenly spread without overlaps
-    const r=104*Math.sqrt((i+.5)/na), th=i*2.39996+.6, cx=150+r*Math.cos(th), cy=150+r*Math.sin(th), you=hit&&hit[0]===x[0];
-    return `<g class="hole${you?' you':''}" data-i="${i}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${you?7.5:6}" fill="${you?SLIT[x[1]]:'url(#ferrule)'}" stroke="${SLIT[x[1]]}" stroke-width="2.6"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="1.6" fill="${you?'#fff':'#15171b'}"/>
-      <text x="${(cx+8).toFixed(1)}" y="${(cy-6).toFixed(1)}" font-size="9" fill="#2b2f36">${i+1}</text></g>`}).join('');
+  const cols=8, rows=Math.ceil(na/cols), dx=20, dy=Math.min(19,80/rows), x0=200-(Math.min(na,cols)-1)*dx/2, y0=214;
+  const holes=ans.map((x,i)=>{
+    const cx=x0+(i%cols)*dx, cy=y0+Math.floor(i/cols)*dy, you=hit&&hit[0]===x[0];
+    return `<g class="hole${you?' you':''}" data-i="${i}"><circle class="bezel" cx="${cx}" cy="${cy.toFixed(1)}" r="7.5" fill="#0d1016" stroke="#4b5263" stroke-width="1"/>
+      <circle class="lamp" cx="${cx}" cy="${cy.toFixed(1)}" r="5.6" fill="${SLIT[x[1]]}" opacity="${you?1:.8}"${you?' stroke="#fff" stroke-width="1.4"':''}/>
+      <text x="${cx}" y="${(cy+2).toFixed(1)}" text-anchor="middle" font-size="5.5" font-weight="700" fill="#07080a">${i+1}</text></g>`}).join('');
+  const si=STOPS.filter(s=>s[1]<=frac()+1e-9).length-1, mood=rare?'rare':hit?'hit':'miss';
   const list=ans.map((x,i)=>{const you=hit&&hit[0]===x[0];
     return `<li class="${you?'you':''}" data-i="${i}"><span class="num" style="--sc:${SLIT[x[1]]}">${i+1}</span>
       <div class="lab"><b>${esc(x[0])}</b><span class="pts r${x[1]}">${RN[x[1]]} · ${x[1]}</span>${you?'<span class="youtag">your answer</span>':''}<p>${esc(x[3])}</p></div></li>`}).join('');
   G.innerHTML=`<div class="meta"><span>Prompt ${k+1} of ${round.length}</span></div><h2 class="q">${esc(p.q)}</h2>
-  <div class="verdict">${v}</div><div class="plate">${plateSVG(holes,p.q)}<ul class="holes">${list}</ul></div>
+  <div class="verdict">${v}</div><div class="deck">${cockpitSVG(holes,mood,si)}<ul class="holes">${list}</ul></div>
   <button class="primary" id="next">${k+1<round.length?'Next prompt':'See your lookback'}</button>`;
   if(rare)sparkle(G.querySelector('.verdict'));
+  zoomIn(G.querySelector('.cockpit'));
   const yl=G.querySelector('.holes li.you'), hl=G.querySelector('.holes');
   if(yl&&hl.scrollHeight>hl.clientHeight)hl.scrollTop=yl.offsetTop-hl.offsetTop-40;   // show your answer in the list without moving the page
   G.querySelectorAll('.holes li,.hole').forEach(el=>{
