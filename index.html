@@ -8,58 +8,103 @@
 <meta name="description" content="Once in a Hubble Time: an astronomy trivia game where rarer (or more complicated) correct answers take you further back in cosmic time.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: playful but exact, written for astronomers.
-   IDEA: an observing log on a photographic plate. Light theme is a negative plate, dark theme is the night sky.
-   PICTURE: the game card on a star field; score shown as lookback time out toward the Hubble time.
-   COLOUR and TYPE: black or white sky, H-alpha red accent, [O III] teal support; Archivo.
-   LAYOUT: one centered column; tier picker, then prompt, then reveal. */
-:root{color-scheme:dark;--bg:#000;--ink:#eceef2;--mute:#9aa1ad;--card:#0e1118;--line:#262c38;--ha:#ff4d5e;--o3:#3fd0c4;--star:#fff}
+/* VOICE: calm mission control, playful but exact.
+   IDEA: a spacecraft console floating in front of a nebula; every panel is frosted glass with HUD corner brackets.
+   PICTURE: launch pad console, then the cockpit with the alien pilot.
+   COLOUR and TYPE: near-black, one cyan accent, violet and magenta only in the nebula; Sora titles, Inter text, JetBrains Mono labels.
+   LAYOUT: thin top bar, title, then the console. */
+:root{color-scheme:dark;--bg:#04050a;--ink:#e8edf5;--mute:#8a94a6;--card:rgba(12,18,30,.6);--line:rgba(140,200,255,.16);--ha:#ff4d6d;--o3:#38e8ff;--violet:#9b7bff;--magenta:#ff4fd8;--star:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 button,input{font:inherit;color:inherit}
-button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 18px;cursor:pointer;font-weight:600}
-button:focus-visible,input:focus-visible{outline:3px solid var(--o3);outline-offset:2px}
-.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,16px)}
+button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(8,12,20,.6);padding:0 18px;cursor:pointer;font-weight:600;transition:border-color .2s,box-shadow .2s}
+button:hover{border-color:var(--o3)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--o3);outline-offset:2px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="prelaunch">
 
 <style>
-header{position:relative;overflow:hidden;padding:28px 0 18px}
-#sky{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-header .wrap{position:relative}
-h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
-.sub{color:var(--mute);margin:0 0 22px;max-width:56ch}
-.tiers{display:flex;flex-wrap:wrap;gap:8px}
-.tiers button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* background: nebula clouds + stars + faint grid, fixed behind everything */
+.nebula{position:fixed;inset:-25%;z-index:-3;filter:blur(40px);animation:drift 60s ease-in-out infinite alternate;
+  background:
+   radial-gradient(38% 32% at 28% 32%,rgba(155,123,255,.6),transparent 70%),
+   radial-gradient(30% 26% at 72% 24%,rgba(56,232,255,.38),transparent 70%),
+   radial-gradient(42% 36% at 62% 72%,rgba(255,79,216,.38),transparent 70%),
+   radial-gradient(28% 24% at 16% 78%,rgba(60,110,255,.32),transparent 70%),
+   radial-gradient(20% 18% at 48% 50%,rgba(255,180,120,.16),transparent 70%)}
+@keyframes drift{to{transform:rotate(6deg) scale(1.08) translate(2%,-1%)}}
+#stars{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+.grid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px;
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%)}
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1000px;margin:0 auto;padding:18px max(4vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand svg{width:26px;height:26px}
+.nav{display:flex;gap:22px;flex-wrap:wrap}
+.nav a{color:var(--mute);text-decoration:none}.nav a:hover{color:var(--o3)}
+/* title area; after launch it shrinks so the game sits higher */
+.hero{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 16px}
+.kicker{color:var(--o3);margin:0 0 12px}
+h1{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(38px,6.4vw,52px);line-height:1.05;letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
+h1 span{background:linear-gradient(90deg,#fff,#b9f6ff 40%,#c9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:17px;max-width:58ch;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--mute);background:rgba(10,14,24,.5)}
+.chip b{color:var(--ink);font-weight:500}
+body:not(.prelaunch) .hero{padding-top:6px}
+body:not(.prelaunch) h1{font-size:clamp(26px,4vw,32px);margin-bottom:10px}
+body:not(.prelaunch) .kicker,body:not(.prelaunch) .hero .sub,body:not(.prelaunch) .chips{display:none}
+/* level switcher shown during play */
+.tiers{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:rgba(8,12,20,.55);backdrop-filter:blur(10px)}
+.tiers button{min-height:36px;border:0;background:none;border-radius:10px;color:var(--mute)}
+.tiers button[aria-pressed=true]{background:var(--o3);color:#041016;box-shadow:0 0 16px rgba(56,232,255,.4)}
 </style>
-<header>
-  <svg id="sky" aria-hidden="true"></svg>
-  <div class="wrap">
-    <h1>Once in a Hubble Time</h1>
-    <p class="sub">Name something real, and the more obscure your correct answer, the deeper you see. After every prompt you get the full answer list.</p>
-    <div class="tiers" role="group" aria-label="Difficulty">
-      <button data-tier="amateur" aria-pressed="true">Amateur</button>
-      <button data-tier="student" aria-pressed="false">Student</button>
-      <button data-tier="tenured" aria-pressed="false">Tenured</button>
-    </div>
-  </div>
+<div class="nebula" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="grid" aria-hidden="true"></div>
+<header class="bar">
+  <a class="brand mono" href="#">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#38e8ff" stroke-width="1.5"/><ellipse cx="13" cy="13" rx="11" ry="4" fill="none" stroke="#9b7bff" stroke-width="1.2" transform="rotate(-25 13 13)"/><circle cx="13" cy="13" r="2.4" fill="#e8edf5"/></svg>
+    Hubble Time
+  </a>
+  <nav class="nav mono"><a href="#launch">Play</a><a href="https://forms.gle/63VzxpRp39U6VWGo8" target="_blank" rel="noopener">Submit a question</a></nav>
 </header>
+<section class="hero">
+  <p class="kicker mono">Mission 001 · Astronomy recall</p>
+  <h1><span>Once in a Hubble Time</span></h1>
+  <p class="sub">Name something real. The deeper your answer, the further back your rocket flies, all the way to the Big Bang if you're good enough.</p>
+  <div class="chips mono"><span class="chip"><b>7</b> prompts</span><span class="chip"><b>30 s</b> each</span><span class="chip">t₀ <b>13.47 Gyr</b></span></div>
+  <div class="tiers" role="group" aria-label="Difficulty">
+    <button data-tier="amateur" aria-pressed="true">Amateur</button>
+    <button data-tier="student" aria-pressed="false">Student</button>
+    <button data-tier="tenured" aria-pressed="false">Tenured</button>
+  </div>
+</section>
 
 <style>
-.game{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);margin:8px 0 28px}
-.meta{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;margin-bottom:10px}
+.game{position:relative;overflow:hidden;background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px);margin:8px 0 28px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
+/* HUD corner brackets, reused on every glass panel */
+.game::before,.game::after,.panel::before,.panel::after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--o3);pointer-events:none;z-index:1}
+.game::before,.panel::before{top:10px;left:10px;border-right:0;border-bottom:0;border-top-left-radius:8px}
+.game::after,.panel::after{bottom:10px;right:10px;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--o3);margin-bottom:10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .badge{background:var(--o3);color:var(--bg);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600}
-.q{font-size:clamp(24px,4vw,32px);line-height:1.15;font-weight:800;margin:0 0 16px;text-wrap:balance}
-.timer{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
-.timer i{display:block;height:100%;width:100%;background:var(--ha);transition:width .1s linear}
+.q{font-family:Sora,sans-serif;font-size:clamp(24px,4vw,32px);line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0 0 16px;text-wrap:balance}
+.timer{height:4px;background:rgba(140,200,255,.12);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--o3),var(--violet));box-shadow:0 0 12px var(--o3);transition:width .1s linear}
 .ans{display:flex;gap:8px;flex-wrap:wrap}
-.ans input{flex:1 1 220px;min-height:48px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg)}
-.primary{background:var(--ha);color:#fff;border-color:var(--ha)}
-.verdict{margin:10px 0 4px;font-size:20px;font-weight:800}
+.ans input{flex:1 1 220px;min-height:50px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 16px;background:rgba(4,6,12,.7)}
+.ans input:focus{border-color:var(--o3);box-shadow:0 0 0 1px var(--o3),0 0 20px rgba(56,232,255,.2);outline:0}
+.primary{background:var(--o3);color:#041016;border-color:var(--o3);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.primary:hover{box-shadow:0 0 22px rgba(56,232,255,.55)}
+.verdict{margin:10px 0 4px;font-family:Sora,sans-serif;font-size:20px;font-weight:600}
 .verdict small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
 .burst{display:inline-block;vertical-align:middle;width:60px;height:60px;margin:-10px 8px -10px -6px}
 .burst .spin{transform-origin:30px 30px;animation:spin 4s linear infinite}
@@ -70,16 +115,16 @@ h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:80
 @keyframes tw{50%{opacity:.2;transform:scale(.5)}}
 @keyframes shine{to{background-position:300% 0}}
 @keyframes fly{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(270deg);opacity:0}}
-.list{list-style:none;margin:12px 0 18px;padding:0;border-top:1px solid var(--line)}
+.list{list-style:none;margin:16px 0 18px;padding:0;border-top:1px solid var(--line)}
 .list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list b{font-weight:600}.list p{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px}
 .list li.you{background:color-mix(in srgb,var(--o3) 12%,transparent);padding-inline:10px;border-radius:8px}
 .pts{font-size:13px;white-space:nowrap;font-weight:600}
-.r10{color:var(--mute)}.r30{color:var(--ink)}.r60{color:var(--o3)}.r85{color:var(--ha)}.r100{color:var(--ha);text-decoration:underline}
-.end h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+.r10{color:#5fa8ff}.r30{color:var(--o3)}.r60{color:#ffd34d}.r85{color:#ff9a3c}.r100{color:var(--ha);text-shadow:0 0 10px rgba(255,77,109,.6)}
+.end h2{font-family:Sora,sans-serif;font-size:30px;line-height:1.1;margin:0 0 6px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
-.stats div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.stats span{display:block;font-size:13px;color:var(--mute)}.stats b{font-size:clamp(18px,3vw,24px);white-space:nowrap}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(4,6,12,.5)}
+.stats span{display:block;color:var(--o3);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.stats b{font-size:clamp(18px,3vw,24px);white-space:nowrap}
 @media(max-width:520px){.stats{grid-template-columns:minmax(0,1fr)}}
 .eq{margin:14px 0;font-size:15px;color:var(--mute)}.eq summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px}
 .eq .m{color:var(--ink);font-size:16px;overflow-x:auto;white-space:nowrap}
@@ -95,7 +140,7 @@ h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:80
 /* cockpit reveal, seen from right behind the pilot (taller than wide, so the answer list gets more room):
    the alien wiggles, answers with a symbol and pokes the answer bank, the bank's rim lights up yellow, then the list appears */
 .deck{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;margin:6px 0 18px}
-.cockpit{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#151820}
+.cockpit{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#0b0f18;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 16px 40px rgba(0,0,0,.45)}
 .alien,.antenna,.bub,.arm{transform-box:fill-box}
 .alien{transform-origin:50% 100%;animation:wiggle .5s ease-in-out 2}
 .antenna{transform-origin:50% 100%;animation:boing .25s ease-in-out 4}
@@ -123,18 +168,18 @@ h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:80
 @keyframes glow{from{opacity:0}to{opacity:.35}}
 @keyframes blink{50%{opacity:.25}}
 /* the answer list as a green-screen monitor */
-.holes{list-style:none;margin:0;padding:6px 8px;max-height:440px;overflow-y:auto;overflow-x:hidden;background:#04120b;border:2px solid #1f3b2d;border-radius:12px;box-shadow:inset 0 0 24px #000;color:#fff;animation:show .6s 1.5s both}
-.holes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:7px 4px;border-bottom:1px dashed #1f3b2d;border-radius:6px}
+.holes{list-style:none;margin:0;padding:6px 8px;max-height:440px;overflow-y:auto;overflow-x:hidden;background:rgba(4,8,16,.7);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 0 30px rgba(0,0,0,.6);color:#fff;animation:show .6s 1.5s both}
+.holes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:9px 6px;border-bottom:1px solid rgba(140,200,255,.08);border-radius:8px}
 .holes li:last-child{border-bottom:0}
-.holes li.you,.holes li.hl{background:#10331f}
+.holes li.you,.holes li.hl{background:rgba(56,232,255,.1);box-shadow:inset 2px 0 0 var(--o3)}
 .num{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--sc);display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
-.lab b{font-weight:600;margin-right:8px}.lab .pts{font-size:13px;white-space:nowrap}
-.lab p{margin:2px 0 0;color:#e4efe7;font-size:13px}
+.lab b{font-weight:600;margin-right:8px}.lab .pts{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.lab p{margin:2px 0 0;color:#cdd5e1;font-size:13.5px}
 .youtag{display:inline-block;white-space:nowrap;margin:2px 0 0 8px;font-size:12px;font-weight:700;color:#07080a;background:var(--o3);border-radius:99px;padding:1px 8px}
 @keyframes show{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 @media(max-width:620px){.deck{grid-template-columns:minmax(0,1fr)}.cockpit{max-width:340px;margin:0 auto}.holes{max-height:none}}
-.gauge{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--o3),var(--ha));position:relative;margin:18px 0 6px}
-.gauge i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px}
+.gauge{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--o3),var(--violet),var(--magenta));position:relative;margin:20px 0 8px;box-shadow:0 0 16px rgba(155,123,255,.35)}
+.gauge i{position:absolute;top:-7px;width:4px;height:22px;background:#fff;border-radius:2px;box-shadow:0 0 10px #fff}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 .forms{border-top:1px solid var(--line);margin-top:18px;padding-top:6px;font-size:15px}
 .forms p{margin:10px 0}
@@ -151,70 +196,108 @@ h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:80
 @keyframes puff{0%{opacity:.9;transform:translateX(0) scale(.6)}100%{opacity:0;transform:translateX(-26px) scale(1.8)}}
 @keyframes bob{50%{margin-top:-4px}}
 @keyframes flick{50%{transform:scaleX(.6)}}
-.where{margin:0 0 4px;color:var(--mute);font-size:14px;min-height:22px}
+.where{margin:0 0 4px;color:var(--mute);min-height:22px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
 .where b{color:var(--ink)}
 </style>
 <main class="wrap">
 <style>
-/* launch pad: shown until a level is picked */
+/* launch console: shown until a level is picked */
 body.prelaunch .tiers,body.prelaunch .trip,body.prelaunch #where,body.prelaunch #game{display:none}
 body:not(.prelaunch) #launch{display:none}
-#launch{text-align:center;margin:0 0 28px}
-#launch svg{width:100%;max-width:520px;max-height:48vh;display:block;margin:0 auto;overflow:visible}
-#launch .status{font-size:20px;font-weight:800;margin:10px 0 14px;min-height:30px}
-.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px;margin:0 auto}
-.picks button{height:auto;min-height:64px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.picks button span{font-size:13px;font-weight:400;color:var(--mute)}
-.picks button:hover{border-color:var(--ha)}
-@media(max-width:480px){.picks{grid-template-columns:minmax(0,1fr)}}
-#armL,#armR{transition:transform .7s cubic-bezier(.5,0,.3,1)}
-#armL{transform-origin:122px 176px}#armR{transform-origin:278px 176px}
-.go #armL{transform:rotate(-55deg)}.go #armR{transform:rotate(55deg)}
-#lflame{opacity:0;transform-origin:200px 262px}
-.go #lflame{opacity:1;animation:lflick .12s steps(2) infinite;transition:opacity .2s .45s}
+#launch{margin:8px 0 32px}
+.panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,36px);align-items:center;
+  padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:18px;background:var(--card);backdrop-filter:blur(16px);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
+@media(max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}}
+.pad svg{width:100%;max-height:380px;display:block;overflow:visible}
+.armL,.armR{transition:transform .7s cubic-bezier(.5,0,.3,1)}
+.armL{transform-origin:118px 170px}.armR{transform-origin:242px 170px}
+.go .armL{transform:rotate(-50deg)}.go .armR{transform:rotate(50deg)}
+.lrocket{transition:transform 1.9s cubic-bezier(.6,0,.85,.35) .7s}
+.go .lrocket{transform:translateY(-520px)}
+.lflame{opacity:0;transform-box:fill-box;transform-origin:50% 0}
+.go .lflame{opacity:1;animation:lflick .1s steps(2) infinite}
 @keyframes lflick{50%{transform:scaleY(.75)}}
-#lrocket{transition:transform 2s cubic-bezier(.55,0,.85,.4) .8s}
-.go #lrocket{transform:translateY(-560px)}
-.smoke{opacity:0;transform-box:fill-box;transform-origin:center}
-.go .smoke{animation:smoke 2.4s ease-out .5s forwards}
-@keyframes smoke{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(2.6)}}
+.ring{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.readout{display:flex;justify-content:space-between;gap:10px;color:var(--mute);margin-top:8px}
+.readout b{color:var(--o3);font-weight:500}
+.pick h2{font-family:Sora,sans-serif;font-size:22px;margin:6px 0 14px;letter-spacing:-.01em}
+.levels{display:grid;gap:10px}
+.level{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;
+  padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(8,12,20,.55);transition:border-color .2s,box-shadow .2s,transform .2s}
+.level:hover,.level:focus-visible{border-color:var(--o3);box-shadow:0 0 0 1px var(--o3),0 0 28px rgba(56,232,255,.25);transform:translateY(-1px);outline:0}
+.level:disabled{cursor:default}
+.level svg{width:44px;height:44px}
+.level b{display:block;font-family:Sora,sans-serif;font-size:17px;font-weight:600}
+.level small{color:var(--mute);font-size:14px;font-weight:400}
+.level .go-tag{color:var(--o3)}
 #launch.fade{transition:opacity .5s;opacity:0}
 </style>
 <section id="launch" aria-label="Launch">
-  <svg viewBox="0 0 400 300" aria-hidden="true">
-    <path d="M0 300 V282 Q200 250 400 282 V300 Z" fill="#1f5f3a"/>
-    <path d="M0 282 Q200 250 400 282" fill="none" stroke="#5fa0ff" stroke-width="3" opacity=".6"/>
-    <rect x="150" y="262" width="100" height="10" rx="2" fill="#6b7280"/><rect x="165" y="272" width="70" height="16" fill="#4b5563"/>
-    <g fill="none" stroke="#c8102e" stroke-width="3">
-      <path d="M108 272 V120 M136 272 V120 M108 120 H136"/><path d="M108 140 L136 160 L108 180 L136 200 L108 220 L136 240 L108 260"/>
-      <path d="M264 272 V120 M292 272 V120 M264 120 H292"/><path d="M292 140 L264 160 L292 180 L264 200 L292 220 L264 240 L292 260"/>
-    </g>
-    <g id="armL"><rect x="122" y="172" width="62" height="8" fill="#9aa1ad"/><rect x="122" y="212" width="62" height="8" fill="#9aa1ad"/></g>
-    <g id="armR"><rect x="216" y="172" width="62" height="8" fill="#9aa1ad"/><rect x="216" y="212" width="62" height="8" fill="#9aa1ad"/></g>
-    <g class="smokes"><circle class="smoke" cx="170" cy="268" r="16" fill="#c9ccd3"/><circle class="smoke" cx="230" cy="268" r="16" fill="#c9ccd3"/><circle class="smoke" cx="200" cy="276" r="20" fill="#e5e7eb"/><circle class="smoke" cx="146" cy="276" r="12" fill="#c9ccd3"/><circle class="smoke" cx="254" cy="276" r="12" fill="#c9ccd3"/></g>
-    <g id="lrocket">
-      <g id="lflame"><path d="M188 258 L200 300 L212 258 Z" fill="#ffb02e"/><path d="M193 258 L200 282 L207 258 Z" fill="#ff5a3c"/></g>
-      <path d="M184 222 L170 262 L184 252 Z" fill="#c8102e" stroke="#14161b" stroke-width="1.5"/><path d="M216 222 L230 262 L216 252 Z" fill="#c8102e" stroke="#14161b" stroke-width="1.5"/>
-      <path d="M184 258 V150 Q188 118 200 100 Q212 118 216 150 V258 Z" fill="#f4f4f4" stroke="#14161b" stroke-width="2"/>
-      <path d="M184.6 144 Q188 118 200 100 Q212 118 215.4 144 Z" fill="#c8102e" stroke="#14161b" stroke-width="2"/>
-      <circle cx="200" cy="178" r="8" fill="#3fd0c4" stroke="#14161b" stroke-width="2"/><circle cx="197" cy="175" r="2.4" fill="#fff"/>
-      <rect x="186" y="252" width="28" height="6" fill="#9aa1ad" stroke="#14161b" stroke-width="1.5"/>
-    </g>
-  </svg>
-  <p class="status" id="lstatus">Ready for launch. Choose your level:</p>
-  <div class="picks">
-    <button data-launch="amateur">Amateur<span>For everyone</span></button>
-    <button data-launch="student">Student<span>Astronomy students</span></button>
-    <button data-launch="tenured">Tenured<span>Professional astronomers</span></button>
+  <div class="panel">
+    <div class="pad">
+      <svg viewBox="0 0 360 330" aria-label="Rocket on its launch pad">
+        <defs>
+          <linearGradient id="hull" x1="0" x2="1"><stop offset="0" stop-color="#9aa6b8"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#b8c2d0"/></linearGradient>
+          <radialGradient id="glowPad"><stop offset="0" stop-color="#38e8ff" stop-opacity=".55"/><stop offset="1" stop-color="#38e8ff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8a55"/><stop offset=".5" stop-color="#1b5a3a"/><stop offset="1" stop-color="#0c2a1e"/></linearGradient>
+        </defs>
+        <!-- Earth: the curved planet surface the pad sits on, with a thin glow of atmosphere along the horizon -->
+        <path d="M0 314 Q180 272 360 314" fill="none" stroke="#5fa0ff" stroke-width="10" opacity=".18"/>
+        <path d="M0 330 L0 314 Q180 272 360 314 L360 330 Z" fill="url(#earth)"/>
+        <path d="M0 314 Q180 272 360 314" fill="none" stroke="#7fc0ff" stroke-width="2" opacity=".8"/>
+        <path d="M40 318 Q70 308 104 314 M250 312 Q286 306 320 316" fill="none" stroke="#3fae5a" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+        <ellipse cx="180" cy="292" rx="150" ry="26" fill="url(#glowPad)"/>
+        <ellipse class="ring" cx="180" cy="292" rx="92" ry="14" fill="none" stroke="#38e8ff" stroke-width="1.5"/>
+        <ellipse cx="180" cy="292" rx="60" ry="9" fill="#0c1220" stroke="rgba(140,200,255,.4)"/>
+        <g stroke="rgba(140,200,255,.55)" stroke-width="2" fill="none">
+          <path d="M100 292 V92 M118 292 V92 M100 92 H118"/><path d="M100 120 L118 140 L100 160 L118 180 L100 200 L118 220 L100 240 L118 260 L100 280"/>
+          <path d="M260 292 V92 M242 292 V92 M242 92 H260"/><path d="M260 120 L242 140 L260 160 L242 180 L260 200 L242 220 L260 240 L242 260 L260 280"/>
+        </g>
+        <g class="armL"><rect x="118" y="166" width="46" height="5" rx="2.5" fill="#cfd8e6"/></g>
+        <g class="armR"><rect x="196" y="166" width="46" height="5" rx="2.5" fill="#cfd8e6"/></g>
+        <g class="lrocket">
+          <g class="lflame"><path d="M168 268 L180 326 L192 268 Z" fill="#38e8ff" opacity=".9"/><path d="M173 268 L180 302 L187 268 Z" fill="#fff"/></g>
+          <path d="M164 226 L148 270 L164 260 Z M196 226 L212 270 L196 260 Z" fill="#9b7bff"/>
+          <path d="M164 266 V128 Q168 92 180 70 Q192 92 196 128 V266 Z" fill="url(#hull)"/>
+          <circle cx="180" cy="150" r="9" fill="#0c1220" stroke="#38e8ff" stroke-width="2"/>
+          <rect x="166" y="190" width="28" height="3" rx="1.5" fill="#38e8ff" opacity=".8"/>
+          <rect x="166" y="262" width="28" height="6" rx="2" fill="#5b6475"/>
+        </g>
+      </svg>
+      <div class="readout mono"><span>Pad 39 · <b id="lstatus">Standby</b></span><span>Fuel <b>100%</b></span></div>
+    </div>
+    <div class="pick">
+      <p class="mono" style="color:var(--o3);margin:0">Select clearance level</p>
+      <h2>Where are you launching from?</h2>
+      <div class="levels">
+        <button class="level" data-launch="amateur">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="rgba(56,232,255,.08)" stroke="rgba(56,232,255,.4)"/><path d="M10 22 Q22 12 34 22 Q22 32 10 22 Z" fill="none" stroke="#38e8ff" stroke-width="1.6"/><circle cx="22" cy="22" r="4" fill="#38e8ff"/></svg>
+          <span><b>Amateur</b><small>For everyone: planets, moons, night-sky sights</small></span>
+          <span class="mono go-tag">Launch →</span>
+        </button>
+        <button class="level" data-launch="student">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="rgba(155,123,255,.08)" stroke="rgba(155,123,255,.45)"/><path d="M12 28 L28 14 L32 18 L16 32 Z" fill="none" stroke="#9b7bff" stroke-width="1.6"/><path d="M16 32 L14 36 M20 30 L20 36" stroke="#9b7bff" stroke-width="1.6"/><circle cx="31" cy="13" r="2" fill="#9b7bff"/></svg>
+          <span><b>Student</b><small>Spectral lines, stellar types, cosmology</small></span>
+          <span class="mono go-tag">Launch →</span>
+        </button>
+        <button class="level" data-launch="tenured">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="rgba(255,79,216,.08)" stroke="rgba(255,79,216,.45)"/><ellipse cx="22" cy="22" rx="13" ry="5" fill="none" stroke="#ff4fd8" stroke-width="1.6" transform="rotate(-20 22 22)"/><circle cx="22" cy="22" r="3.5" fill="#ff4fd8"/></svg>
+          <span><b>Tenured</b><small>Feedback, nucleosynthesis, the ISM in detail</small></span>
+          <span class="mono go-tag">Launch →</span>
+        </button>
+      </div>
+    </div>
   </div>
 </section>
   <div class="trip" id="trip" aria-hidden="true">
     <svg id="tsvg"></svg>
     <div id="rocket"><svg viewBox="-30 0 94 32" width="94" height="32"><g><circle class="puff" cx="2" cy="16" r="3" fill="#ffb02e"/><circle class="puff" cx="2" cy="16" r="3" fill="#ff7a3c"/><circle class="puff" cx="2" cy="16" r="3" fill="#c9ccd3"/><circle class="puff" cx="2" cy="16" r="3" fill="#ffb02e"/></g>
       <path class="flame" d="M14 16 L1 9 L6 16 L1 23 Z" fill="#ffb02e"/><path class="flame" d="M14 16 L7 12.5 L9 16 L7 19.5 Z" fill="#ff5a3c"/>
-      <path d="M18 9 L11 2 L28 9 Z" fill="var(--ha)" stroke="#14161b" stroke-width="1.2"/><path d="M18 23 L11 30 L28 23 Z" fill="var(--ha)" stroke="#14161b" stroke-width="1.2"/>
+      <path d="M18 9 L11 2 L28 9 Z" fill="var(--violet)" stroke="#14161b" stroke-width="1.2"/><path d="M18 23 L11 30 L28 23 Z" fill="var(--violet)" stroke="#14161b" stroke-width="1.2"/>
       <path d="M14 9 H44 Q57 11 62 16 Q57 21 44 23 H14 Z" fill="#f4f4f4" stroke="#14161b" stroke-width="1.5"/>
-      <path d="M48 9.6 Q57 11 62 16 Q57 21 48 22.4 Z" fill="var(--ha)" stroke="#14161b" stroke-width="1.5"/>
+      <path d="M48 9.6 Q57 11 62 16 Q57 21 48 22.4 Z" fill="var(--violet)" stroke="#14161b" stroke-width="1.5"/>
       <circle cx="35" cy="16" r="4.5" fill="var(--o3)" stroke="#14161b" stroke-width="1.5"/><circle cx="33.5" cy="14.5" r="1.3" fill="#fff"/>
     </svg></div>
   </div>
@@ -224,8 +307,8 @@ body:not(.prelaunch) #launch{display:none}
 
 <style>
 footer a{color:var(--o3);text-underline-offset:3px}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;padding:0;list-style:none}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px;background:linear-gradient(transparent,rgba(4,5,10,.8))}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;padding:0;list-style:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.06em}
 </style>
 <footer>
   <div class="wrap">
@@ -242,6 +325,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 const RN={10:'Naked eye',30:'Binoculars',60:'Telescope',85:'Deep field',100:'Once in a Hubble Time'};
 const SLIT={10:'#5fa8ff',30:'#3fd0c4',60:'#ffd34d',85:'#ff9a3c',100:'#ff3b4e'};   // slit colors by points, blue to H-alpha red
 const ROUND=7, SECS=30;
+// Your own drawings (SVG files next to index.html). Leave a name empty ('') to use the built-in drawing instead.
+//  cockpit: the cockpit around the window (keep the window area empty so space shows through)
+//  alien:   the pilot (the whole drawing wiggles and bounces; leave empty to keep the built-in alien with its antenna and arm)
+const ART={cockpit:'spaceship0.svg', alien:''};
 const FORM_Q='https://forms.gle/63VzxpRp39U6VWGo8';      // submit a new question
 const FORM_MISS='https://forms.gle/xCA4knT6vnajGNQe9';   // report a correct answer that was missed
 // Flat LambdaCDM, radiation neglected. Ryden benchmark intro cosmology
@@ -292,7 +379,7 @@ function start(){if(!loaded)return;G.classList.remove('endtint');round=pick(tier
 const frac=()=>results.reduce((s,r)=>s+r.pts,0)/(round.length*100);
 function ask(){
   const p=round[k];
-  G.innerHTML=`<div class="meta"><span>Prompt ${k+1} of ${round.length}</span></div>
+  G.innerHTML=`<div class="meta"><span>Prompt ${String(k+1).padStart(2,'0')} / ${String(round.length).padStart(2,'0')}</span><span>${tier}</span></div>
   <h2 class="q">${esc(p.q)}</h2><div class="timer"><i id="bar"></i></div>
   <div class="ans" id="f"><input id="in" aria-label="Your answer" placeholder="Type one answer" autocapitalize="off" spellcheck="false">
   <button type="button" class="primary" id="go">Submit</button><button type="button" id="pass">Pass</button></div>`;
@@ -346,8 +433,19 @@ function cockpitSVG(ans,hit,mood,si){
   <g class="warp">${stars}
     <g transform="translate(160 95) scale(2.4)">${STOPS[si][2](0,0)}</g></g>
 ${streaks}
-  <!-- 2. my own spaceship drawing (its window is left empty so the view above shows through) -->
-  <image href="spaceship0.svg" x="0" y="0" width="320" height="360"/>
+  <!-- 2. the cockpit: your drawing (ART.cockpit) or the built-in one -->
+  ${ART.cockpit?`<image href="${ART.cockpit}" x="0" y="0" width="320" height="360"/>`:`
+  <path d="M0 0 H320 V360 H0 Z M10 10 Q160 -6 310 10 L300 118 L20 118 Z" fill="#151820" fill-rule="evenodd"/>
+  <path d="M10 10 Q160 -6 310 10 L300 118 L20 118 Z" fill="none" stroke="#4b5263" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M108 4 L100 118 M212 4 L220 118" stroke="#4b5263" stroke-width="5"/>
+  <path d="M0 214 L18 116 L302 116 L320 214 Z" fill="url(#dash)"/><path d="M18 116 L302 116" stroke="#8a93a4" stroke-width="1.5"/>
+  <rect x="0" y="214" width="320" height="22" fill="#1d2129"/>
+  <g fill="#0d1016" stroke="#6b7482" stroke-width="1.2"><circle cx="34" cy="136" r="11"/><circle cx="66" cy="136" r="11"/></g>
+  <path d="M34 136 L40 130 M66 136 L60 129" stroke="#ff9a3c" stroke-width="1.5" stroke-linecap="round"/>
+  ${toggles}${keys}${faders}
+  <circle cx="36" cy="182" r="16" fill="#04120b" stroke="#6b7482" stroke-width="1.2"/>
+  <line class="sweep" x1="36" y1="182" x2="36" y2="167" stroke="#3ddc84" stroke-width="1.5"/>
+  <circle cx="74" cy="192" r="8" fill="#c8102e" stroke="#5a0a14" stroke-width="2"/>`}
 
   <!-- 3. the answer bank: a busy technical panel whose rim lights up yellow -->
   <rect class="bankglow" x="150" y="124" width="142" height="74" rx="7" fill="none" stroke="#ffd34d" stroke-width="7"/>
@@ -363,7 +461,8 @@ ${streaks}
   ${leds}
   <g fill="#0d1016" stroke="#6b7482" stroke-width=".8"><circle cx="284" cy="186" r="4"/></g>
 
-  <!-- 4. the pilot, close up from behind: suit, back of the head, antenna, pointing arm -->
+  <!-- 4. the pilot: your drawing (ART.alien) or the built-in one -->
+  ${ART.alien?`<g class="alien"><image href="${ART.alien}" x="0" y="0" width="320" height="360"/></g>`:`
   <g class="alien">
     <path d="M-10 360 Q-6 318 92 308 Q190 318 196 360 Z" fill="#5b6bff" stroke="#2a338a" stroke-width="2"/>
     <path d="M70 308 L114 308 L110 322 L74 322 Z" fill="#4452d8"/>
@@ -375,7 +474,7 @@ ${streaks}
     <path d="M168 330 Q182 260 196 206" fill="none" stroke="#7ee07a" stroke-width="15" stroke-linecap="round"/>
     <circle cx="197" cy="203" r="9" fill="#7ee07a" stroke="#2f6b2c" stroke-width="1.8"/>
     <line x1="199" y1="198" x2="204" y2="186" stroke="#7ee07a" stroke-width="5" stroke-linecap="round"/>
-  </g>
+  </g>`}
   <g class="bub"><circle cx="34" cy="232" r="17" fill="#fff" stroke="#0b0d12" stroke-width="1.5"/><path d="M44 244 L56 256 L36 248 Z" fill="#fff" stroke="#0b0d12" stroke-width="1.5"/><text x="34" y="239" text-anchor="middle" font-size="20" font-weight="800" fill="${mood==='miss'?'#5f6b7d':'#c8102e'}">${bubble}</text></g>
   </svg>`}
 function reveal(guess,timedOut){
@@ -392,7 +491,7 @@ function reveal(guess,timedOut){
   const list=ans.map((x,i)=>{const you=hit&&hit[0]===x[0];
     return `<li class="${you?'you':''}" data-i="${i}"><span class="num" style="--sc:${SLIT[x[1]]}">${i+1}</span>
       <div class="lab"><b>${esc(x[0])}</b><span class="pts r${x[1]}">${RN[x[1]]} · ${x[1]}</span>${you?'<span class="youtag">your answer</span>':''}<p>${esc(x[3])}</p></div></li>`}).join('');
-  G.innerHTML=`<div class="meta"><span>Prompt ${k+1} of ${round.length}</span></div><h2 class="q">${esc(p.q)}</h2>
+  G.innerHTML=`<div class="meta"><span>Prompt ${String(k+1).padStart(2,'0')} / ${String(round.length).padStart(2,'0')}</span><span>${tier}</span></div><h2 class="q">${esc(p.q)}</h2>
   <div class="verdict">${v}</div><div class="deck">${cockpitSVG(ans,hit,mood,si)}<ul class="holes">${list}</ul></div>
   <button class="primary" id="next">${k+1<round.length?'Next prompt':'See your lookback'}</button>`;
   if(rare)sparkle(G.querySelector('.verdict'));
@@ -438,13 +537,16 @@ function end(){
 document.querySelectorAll('.tiers button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tiers button').forEach(x=>x.setAttribute('aria-pressed',x===b));tier=b.dataset.tier;start()}));
 
-// ---------- star field ----------
-const sky=document.getElementById('sky');
-const drawSky=()=>{const W=sky.clientWidth,H=sky.clientHeight;let s='',seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  for(let i=0;i<Math.round(W*H/2200);i++){const z=r();s+=`<circle cx="${(r()*W).toFixed(1)}" cy="${(r()*H).toFixed(1)}" r="${(z<.93?.6+z*.6:1.6+z).toFixed(2)}" fill="var(--star)" opacity="${(.25+r()*.6).toFixed(2)}"/>`}
-  s+=`<ellipse cx="${W*.86}" cy="${H*.3}" rx="60" ry="7" fill="var(--ha)" opacity=".5" transform="rotate(-18 ${W*.86} ${H*.3})"/><ellipse cx="${W*.86}" cy="${H*.3}" rx="22" ry="3.5" fill="var(--star)" opacity=".8" transform="rotate(-18 ${W*.86} ${H*.3})"/>`;
-  sky.innerHTML=s};
-const skyObs=new ResizeObserver(drawSky); skyObs.observe(sky);
+// ---------- star field: drawn once on a canvas behind the page, redrawn if the window size changes ----------
+const cv=document.getElementById('stars'), cx2=cv.getContext('2d');
+function drawStars(){
+  const dpr=window.devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr; cx2.setTransform(dpr,0,0,dpr,0,0);
+  let seed=7; const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<Math.round(W*H/2600);i++){
+    const big=r()>.96; cx2.globalAlpha=.25+r()*.7; cx2.fillStyle=r()>.85?'#cfe8ff':'#fff';
+    cx2.beginPath(); cx2.arc(r()*W,r()*H,big?1.4+r():.4+r()*.7,0,6.283); cx2.fill()}}
+const starObs=new ResizeObserver(drawStars); starObs.observe(cv);
 
 // ---------- rocket journey ----------
 // [name, icon drawer(x,y)]; stops are spaced evenly from Earth to the CMB
@@ -471,7 +573,7 @@ const PAD=24;
 function drawTrip(){
   const W=tsvg.clientWidth,H=tsvg.clientHeight,y=H*.62,wide=W>=640;
   let s=`<defs><linearGradient id="cmb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset=".33" stop-color="#3fd0c4"/><stop offset=".66" stop-color="#ffb02e"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs>`;
-  s+=`<line x1="${PAD}" y1="${y}" x2="${W-PAD}" y2="${y}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+  s+=`<line x1="${PAD}" y1="${y}" x2="${W-PAD}" y2="${y}" stroke="rgba(56,232,255,.45)" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>`;
   STOPS.forEach(([n,f,draw],i)=>{const x=PAD+f*(W-2*PAD);s+=draw(x,y);
     if(!wide)return;
     const last=i===STOPS.length-1, ty=y+(i%2?44:30), lab=n.replace(/^the /,'');
