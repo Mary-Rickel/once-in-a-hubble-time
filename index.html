@@ -411,7 +411,7 @@ function ask(){
   t0=Date.now(); clearInterval(timer);
   timer=setInterval(()=>{const left=1-(Date.now()-t0)/(SECS*1000);const b=document.getElementById('bar');if(b)b.style.width=Math.max(0,left*100)+'%';if(left<=0)reveal(inp.value.trim(),true)},100)}
 // rotating starburst + flying sparkles for a "Once in a Hubble Time" answer (sparkles burst from the middle of el)
-const BURST=`<svg class="burst" viewBox="0 0 60 60" aria-hidden="true"><g class="spin">${[...Array(12)].map((_,i)=>`<path d="M30 30 L28.5 ${i%2?8:2} L31.5 ${i%2?8:2} Z" fill="${i%2?'#3fd0c4':'#ffd34d'}" transform="rotate(${i*30} 30 30)"/>`).join('')}</g>
+const BURST=`<svg class="burst" viewBox="0 0 60 60" aria-hidden="true"><g class="spin">${[...Array(12)].map((_,i)=>`<path d="M30 30 L28.5 ${i%2?8:2} L31.5 ${i%2?8:2} Z" fill="${i%2?'#ffffff':'#ff7ce0'}" transform="rotate(${i*30} 30 30)"/>`).join('')}</g>
 <path d="M30 16 L33 27 L44 30 L33 33 L30 44 L27 33 L16 30 L27 27 Z" fill="#fff"/>
 ${[[10,12,0],[50,10,.3],[52,48,.6],[8,50,.9]].map(([x,y,d])=>`<circle class="tw" cx="${x}" cy="${y}" r="2.2" fill="#ffd34d" style="animation-delay:${d}s"/>`).join('')}</svg>`;
 function sparkle(el){
