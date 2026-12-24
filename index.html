@@ -104,8 +104,6 @@ body:not(.prelaunch) .kicker,body:not(.prelaunch) .hero .sub,body:not(.prelaunch
 .ans input:focus{border-color:var(--o3);box-shadow:0 0 0 1px var(--o3),0 0 20px rgba(56,232,255,.2);outline:0}
 .primary{background:var(--o3);color:#041016;border-color:var(--o3);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .primary:hover{box-shadow:0 0 22px rgba(56,232,255,.55)}
-.verdict{margin:10px 0 4px;font-family:Sora,sans-serif;font-size:20px;font-weight:600}
-.verdict small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
 .burst{display:inline-block;vertical-align:middle;width:60px;height:60px;margin:-10px 8px -10px -6px}
 .burst .spin{transform-origin:30px 30px;animation:spin 4s linear infinite}
 .burst .tw{transform-box:fill-box;transform-origin:center;animation:tw 1.1s ease-in-out infinite}
@@ -137,47 +135,6 @@ body:not(.prelaunch) .kicker,body:not(.prelaunch) .hero .sub,body:not(.prelaunch
 .dest p{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-weight:800;font-size:19px;text-shadow:0 1px 8px #000;color:#fff}
 @keyframes tintin{from{filter:saturate(0) brightness(.3)}to{filter:none}}
 @keyframes zoom{from{transform:scale(.12) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
-/* cockpit reveal, seen from right behind the pilot (taller than wide, so the answer list gets more room):
-   the alien wiggles, answers with a symbol and pokes the answer bank, the bank's rim lights up yellow, then the list appears */
-.deck{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;margin:6px 0 18px}
-.cockpit{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#0b0f18;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 16px 40px rgba(0,0,0,.45)}
-.alien,.antenna,.bub,.arm{transform-box:fill-box}
-.alien{transform-origin:50% 100%;animation:wiggle .5s ease-in-out 2}
-.antenna{transform-origin:50% 100%;animation:boing .25s ease-in-out 4}
-.rare .alien{animation:hop .4s ease-in-out 3}
-.miss .alien{animation:puzzle 1s ease-in-out}
-.miss .antenna{animation:droop 1s ease-in-out both}
-.bub{transform-origin:50% 100%;animation:pop .35s .2s cubic-bezier(.3,1.6,.5,1) both}
-.arm{animation:poke .3s .55s ease-in-out 2}
-.warp{transform-origin:160px 95px;animation:warp 1.1s cubic-bezier(.15,.7,.2,1) both}
-@keyframes warp{from{transform:scale(.45);opacity:0}to{transform:none;opacity:1}}
-.streak{stroke-dasharray:.25 1;opacity:0;animation:streak .8s ease-out both}
-@keyframes streak{from{stroke-dashoffset:.25;opacity:.9}to{stroke-dashoffset:-1;opacity:0}}
-.bankrim{stroke:#ffd34d;animation:rim .5s 1.1s ease-out both}
-.bankglow{opacity:.35;animation:glow .5s 1.1s ease-out both}
-.sweep{transform-origin:36px 182px;animation:spin 2.4s linear infinite}
-.led1{animation:blink .9s steps(2) infinite}.led2{animation:blink 1.3s steps(2) .4s infinite}.led3{animation:blink .6s steps(2) .2s infinite}
-@keyframes wiggle{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
-@keyframes hop{50%{transform:translateY(-10px)}}
-@keyframes puzzle{30%,70%{transform:rotate(7deg)}}
-@keyframes boing{25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
-@keyframes droop{to{transform:rotate(-28deg)}}
-@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-@keyframes poke{50%{transform:translate(4px,-7px)}}
-@keyframes rim{from{stroke:#5b6475}to{stroke:#ffd34d}}
-@keyframes glow{from{opacity:0}to{opacity:.35}}
-@keyframes blink{50%{opacity:.25}}
-/* the answer list as a green-screen monitor */
-.holes{list-style:none;margin:0;padding:6px 8px;max-height:440px;overflow-y:auto;overflow-x:hidden;background:rgba(4,8,16,.7);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 0 30px rgba(0,0,0,.6);color:#fff;animation:show .6s 1.5s both}
-.holes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:9px 6px;border-bottom:1px solid rgba(140,200,255,.08);border-radius:8px}
-.holes li:last-child{border-bottom:0}
-.holes li.you,.holes li.hl{background:rgba(56,232,255,.1);box-shadow:inset 2px 0 0 var(--o3)}
-.num{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--sc);display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
-.lab b{font-weight:600;margin-right:8px}.lab .pts{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.lab p{margin:2px 0 0;color:#cdd5e1;font-size:13.5px}
-.youtag{display:inline-block;white-space:nowrap;margin:2px 0 0 8px;font-size:12px;font-weight:700;color:#07080a;background:var(--o3);border-radius:99px;padding:1px 8px}
-@keyframes show{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-@media(max-width:620px){.deck{grid-template-columns:minmax(0,1fr)}.cockpit{max-width:340px;margin:0 auto}.holes{max-height:none}}
 .gauge{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--o3),var(--violet),var(--magenta));position:relative;margin:20px 0 8px;box-shadow:0 0 16px rgba(155,123,255,.35)}
 .gauge i{position:absolute;top:-7px;width:4px;height:22px;background:#fff;border-radius:2px;box-shadow:0 0 10px #fff}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
@@ -302,7 +259,49 @@ body:not(.prelaunch) #launch{display:none}
     </svg></div>
   </div>
   <p class="where" id="where"></p>
-  <section class="game" id="game" aria-live="polite"></section>
+  <style>
+/* result screen after each answer: gauges in the corners, ship in the middle, tier name as the headline */
+.res{text-align:center}
+.hudrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;margin-bottom:6px}
+.hud{justify-self:start;text-align:left;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(4,6,12,.55)}
+.hud.r{justify-self:end;text-align:right}
+.hud small,.prog small{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.hud b{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:clamp(17px,3vw,24px)}
+.prog .sq{display:flex;gap:4px;justify-content:center;margin:4px 0 6px}
+.prog .sq i{width:14px;height:14px;border-radius:3px;background:#141c2e;border:1px solid var(--line)}
+.prog .sq i.now{outline:1.5px solid #fff;outline-offset:1px}
+.rq{color:var(--mute);font-size:15px;margin:14px 0 0}
+.shipwrap{position:relative;width:min(170px,38vw);margin:8px auto 0}
+.shipwrap .burst{position:absolute;inset:-30%;width:160%;height:160%;margin:0;opacity:.5;z-index:0}
+.ship{position:relative;z-index:1;display:block;width:100%;height:auto;animation:shipin .8s cubic-bezier(.2,.8,.3,1) both,hover 3s 1s ease-in-out infinite}
+.ship.miss{animation:shipin .8s cubic-bezier(.2,.8,.3,1) both,sag 3s 1s ease-in-out infinite;filter:saturate(.4)}
+.ship .sflame{transform-box:fill-box;transform-origin:50% 0;animation:lflick .12s steps(2) infinite}
+.ship.rare .pilot,.ship.hit .pilot{transform-box:fill-box;transform-origin:50% 100%;animation:hop .5s .6s 2 ease-out}
+@keyframes shipin{from{opacity:0;transform:translateY(40px) scale(.8)}}
+@keyframes hover{50%{transform:translateY(-6px)}}
+@keyframes sag{50%{transform:translateY(4px) rotate(-3deg)}}
+@keyframes hop{40%{transform:translateY(-5px)}}
+.tiername{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(24px,5vw,40px);line-height:1.15;margin:16px 0 8px;color:var(--c);text-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent);animation:tname .6s .4s both;text-wrap:balance}
+@keyframes tname{from{opacity:0;letter-spacing:.55em}}
+.said{font-size:clamp(17px,2.6vw,21px);margin:0 0 8px;animation:rise .5s .8s both}
+.said small{display:block;font-size:14px;color:var(--mute)}
+.gain{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(15px,2.4vw,19px);margin:0 0 8px;animation:rise .5s 1s both}
+.flav{color:var(--mute);margin:0 0 18px;animation:rise .5s 1.3s both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.board{margin:0 auto 18px;max-width:640px;text-align:left}
+.board summary{cursor:pointer;text-align:center;color:var(--mute);text-decoration:underline;text-underline-offset:3px;list-style:none;padding:6px}
+.board summary::-webkit-details-marker{display:none}
+.board[open] summary{color:var(--o3)}
+.achips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.achip{min-height:34px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border-radius:99px;border:1px solid var(--c);background:rgba(4,6,12,.5);color:var(--ink);font-weight:500;font-size:14px;animation:pop .35s cubic-bezier(.3,1.6,.5,1) both}
+.achip b{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:12px;color:var(--c)}
+.achip.you{background:var(--c);color:#041016}.achip.you b{color:#041016}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.info{min-height:44px;margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:#cdd5e1;font-size:14px;text-align:left}
+.warp{letter-spacing:.16em;animation:rise .5s 1.6s both}
+@media(max-width:560px){.hud{padding:6px 10px}.prog .sq i{width:10px;height:10px}}
+</style>
+<section class="game" id="game" aria-live="polite"></section>
 </main>
 
 <style>
@@ -326,9 +325,9 @@ const RN={10:'Naked eye',30:'Binoculars',60:'Telescope',85:'Deep field',100:'Onc
 const SLIT={10:'#5fa8ff',30:'#3fd0c4',60:'#ffd34d',85:'#ff9a3c',100:'#ff3b4e'};   // slit colors by points, blue to H-alpha red
 const ROUND=7, SECS=30;
 // Your own drawings (SVG files next to index.html). Leave a name empty ('') to use the built-in drawing instead.
-//  cockpit: the cockpit around the window (keep the window area empty so space shows through)
-//  alien:   the pilot (the whole drawing wiggles and bounces; leave empty to keep the built-in alien with its antenna and arm)
-const ART={cockpit:'spaceship0.svg', alien:''};
+//  ship:  the whole ship in the middle of the result screen (any size; it is shown about 170 px wide)
+//  alien: just the pilot, shown inside the ship's glass canopy (a tall drawing works best, about 3 wide by 4 tall)
+const ART={ship:'', alien:''};
 const FORM_Q='https://forms.gle/63VzxpRp39U6VWGo8';      // submit a new question
 const FORM_MISS='https://forms.gle/xCA4knT6vnajGNQe9';   // report a correct answer that was missed
 // Flat LambdaCDM, radiation neglected. Ryden benchmark intro cosmology
@@ -391,118 +390,88 @@ function ask(){
   document.getElementById('pass').addEventListener('click',()=>reveal(''));
   t0=Date.now(); clearInterval(timer);
   timer=setInterval(()=>{const left=1-(Date.now()-t0)/(SECS*1000);const b=document.getElementById('bar');if(b)b.style.width=Math.max(0,left*100)+'%';if(left<=0)reveal(inp.value.trim(),true)},100)}
-// rotating starburst + flying sparkles for a "Once in a Hubble Time" answer
+// rotating starburst + flying sparkles for a "Once in a Hubble Time" answer (sparkles burst from the middle of el)
 const BURST=`<svg class="burst" viewBox="0 0 60 60" aria-hidden="true"><g class="spin">${[...Array(12)].map((_,i)=>`<path d="M30 30 L28.5 ${i%2?8:2} L31.5 ${i%2?8:2} Z" fill="${i%2?'#3fd0c4':'#ffd34d'}" transform="rotate(${i*30} 30 30)"/>`).join('')}</g>
 <path d="M30 16 L33 27 L44 30 L33 33 L30 44 L27 33 L16 30 L27 27 Z" fill="#fff"/>
 ${[[10,12,0],[50,10,.3],[52,48,.6],[8,50,.9]].map(([x,y,d])=>`<circle class="tw" cx="${x}" cy="${y}" r="2.2" fill="#ffd34d" style="animation-delay:${d}s"/>`).join('')}</svg>`;
 function sparkle(el){
-  const cols=['#ffd34d','#ff4d5e','#3fd0c4','#ffffff'], x0=el.offsetLeft+30, y0=el.offsetTop+20;
+  const cols=['#ffd34d','#ff4d5e','#3fd0c4','#ffffff'], x0=el.offsetLeft+el.offsetWidth/2, y0=el.offsetTop+el.offsetHeight/2;
   for(let i=0;i<24;i++){
     const s=document.createElement('span'), ang=Math.random()*2*Math.PI, d=60+Math.random()*140;
     s.className='spark'; s.style.left=x0+'px'; s.style.top=y0+'px';
     s.style.setProperty('--c',cols[i%4]); s.style.setProperty('--dx',(Math.cos(ang)*d).toFixed(0)+'px'); s.style.setProperty('--dy',(Math.sin(ang)*d).toFixed(0)+'px');
     s.style.animationDelay=(Math.random()*.25).toFixed(2)+'s';
     G.appendChild(s); setTimeout(()=>s.remove(),2200)}}
-// Cockpit seen from right behind the alien pilot, like standing in an airplane cockpit doorway.
-// The picture is taller than wide (320 x 360) so the answer list beside it gets more room.
-// ans = answers (only their count is used, for the LED row), hit = the matched answer or null,
-// mood = 'hit' | 'rare' | 'miss', si = index into STOPS (where the rocket is headed, shown out the window)
-function cockpitSVG(ans,hit,mood,si){
-  let seed=42, stars=''; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;   // stars, the same every time
-  for(let i=0;i<80;i++)stars+=`<circle cx="${(rnd()*320).toFixed(1)}" cy="${(rnd()*200).toFixed(1)}" r="${(.4+rnd()*1.1).toFixed(2)}" fill="#fff" opacity="${(.3+rnd()*.7).toFixed(2)}"/>`;
-  const bubble={rare:'\u2605',hit:'!',miss:'?'}[mood];
-  const streaks=[...Array(24)].map((_,i)=>{const a=i*15*Math.PI/180;return `<line class="streak" pathLength="1" x1="${(160+Math.cos(a)*20).toFixed(1)}" y1="${(95+Math.sin(a)*20).toFixed(1)}" x2="${(160+Math.cos(a)*230).toFixed(1)}" y2="${(95+Math.sin(a)*230).toFixed(1)}" stroke="#cfe0ff" stroke-width="1.2"/>`}).join('');
-  // busy bits for the answer bank and dashboard
-  const leds=[...Array(12)].map((_,i)=>`<circle class="led${i%3+1}" cx="${164+i*10}" cy="186" r="2.4" fill="${['#3ddc84','#ffd34d','#ff4d5e','#5fa8ff'][i%4]}"/>`).join('');
-  const bars=[...Array(9)].map((_,i)=>{const hgt=4+((i*7+3)%9)*2;return `<rect x="${236+i*5}" y="${166-hgt}" width="3" height="${hgt}" fill="#3ddc84" opacity=".85"/>`}).join('');
-  const keys=[...Array(9)].map((_,i)=>`<rect x="${98+(i%3)*11}" y="${126+Math.floor(i/3)*11}" width="9" height="9" rx="2" fill="#2b313c" stroke="#6b7482" stroke-width=".8"/>`).join('');
-  const toggles=[...Array(5)].map((_,i)=>`<rect x="${20+i*14}" y="158" width="9" height="14" rx="2" fill="#0d1016" stroke="#6b7482" stroke-width=".8"/><line x1="${24.5+i*14}" y1="165" x2="${24.5+i*14+(i%2?3:-3)}" y2="154" stroke="#c9ccd3" stroke-width="2" stroke-linecap="round"/>`).join('');
-  const faders=[0,1,2].map(i=>`<rect x="${120+i*9}" y="160" width="3" height="34" rx="1.5" fill="#0d1016"/><rect x="${117+i*9}" y="${166+i*8}" width="9" height="5" rx="1" fill="#c9ccd3"/>`).join('');
+// One short line per tier, shown under the points. Edit these freely.
+const FLAVOR={10:'Everyone knows this one. Dig deeper next time!',30:'Solid. You need a little help to spot it.',
+  60:'Nice. This takes a real telescope.',85:'Rare. Only a seasoned observer spots this one.',100:'Almost nobody gets this one. Incredible!'};
+// The ship in the middle of the result screen: a wedge with a glass canopy and the alien inside.
+// mood = 'hit' | 'rare' | 'miss'; col = flame colour. ART.ship / ART.alien swap in your own drawings.
+function shipSVG(mood,col){
+  if(ART.ship) return `<img class="ship ${mood}" src="${ART.ship}" alt="">`;
+  const pilot=ART.alien?`<image href="${ART.alien}" x="52" y="40" width="36" height="52"/>`
+   :`<g class="pilot"><circle cx="70" cy="70" r="8" fill="#7ee08a"/>
+     <path d="M66 63 L61 53 M74 63 L79 53" stroke="#7ee08a" stroke-width="1.8" stroke-linecap="round"/>
+     <circle cx="61" cy="52" r="2.2" fill="#38e8ff"/><circle cx="79" cy="52" r="2.2" fill="#ff4fd8"/></g>`;
+  return `<svg class="ship ${mood}" viewBox="0 0 140 176" aria-hidden="true">
+   <path class="sflame" d="M50 146 L70 ${mood==='miss'?156:174} L90 146 Z" fill="${col}"/>
+   <path d="M70 4 L96 120 L110 146 H30 L44 120 Z" fill="#1c2436" stroke="#38e8ff" stroke-width="1.8" stroke-linejoin="round"/>
+   <path d="M70 4 V120 M44 120 H96" stroke="rgba(56,232,255,.3)"/>
+   <clipPath id="canopy"><ellipse cx="70" cy="66" rx="14" ry="23"/></clipPath>
+   <g clip-path="url(#canopy)"><rect x="50" y="40" width="40" height="52" fill="rgba(56,232,255,.12)"/>${pilot}</g>
+   <ellipse cx="70" cy="66" rx="14" ry="23" fill="none" stroke="#38e8ff" stroke-width="1.5"/>
+   <rect x="40" y="142" width="60" height="5" rx="2.5" fill="${col}"/></svg>`}
+// count a number up from a to b inside an element (prefix/suffix kept around it)
+function countUp(el,a,b,pre='',post='',ms=900){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||a===b){el.textContent=pre+b+post;return}
+  const t0=performance.now();(function step(t){const f=Math.min(1,(t-t0)/ms);el.textContent=pre+Math.round(a+(b-a)*f*(2-f))+post;if(f<1)requestAnimationFrame(step)})(t0)}
 
-  return `<svg class="cockpit ${mood}" viewBox="0 0 320 360" role="img" aria-label="Right behind an alien pilot in a spaceship cockpit, headed for ${STOPS[si][0]}">
-  <defs>
-    <linearGradient id="space" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03050d"/><stop offset="1" stop-color="#0d1a38"/></linearGradient>
-    <linearGradient id="dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5262"/><stop offset="1" stop-color="#2a2f3a"/></linearGradient>
-    <pattern id="scope" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#1f5a3a" stroke-width=".5"/></pattern>
-    <clipPath id="glass"><path d="M10 10 Q160 -6 310 10 L300 118 L20 118 Z"/></clipPath>
-  </defs>
-  <rect width="320" height="360" fill="#151820"/>
-
-    <!-- 1. the windshield: ahead is where the rocket is headed -->
-    <rect width="320" height="360" fill="url(#space)"/>
-  <g class="warp">${stars}
-    <g transform="translate(160 95) scale(2.4)">${STOPS[si][2](0,0)}</g></g>
-${streaks}
-  <!-- 2. the cockpit: your drawing (ART.cockpit) or the built-in one -->
-  ${ART.cockpit?`<image href="${ART.cockpit}" x="0" y="0" width="320" height="360"/>`:`
-  <path d="M0 0 H320 V360 H0 Z M10 10 Q160 -6 310 10 L300 118 L20 118 Z" fill="#151820" fill-rule="evenodd"/>
-  <path d="M10 10 Q160 -6 310 10 L300 118 L20 118 Z" fill="none" stroke="#4b5263" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M108 4 L100 118 M212 4 L220 118" stroke="#4b5263" stroke-width="5"/>
-  <path d="M0 214 L18 116 L302 116 L320 214 Z" fill="url(#dash)"/><path d="M18 116 L302 116" stroke="#8a93a4" stroke-width="1.5"/>
-  <rect x="0" y="214" width="320" height="22" fill="#1d2129"/>
-  <g fill="#0d1016" stroke="#6b7482" stroke-width="1.2"><circle cx="34" cy="136" r="11"/><circle cx="66" cy="136" r="11"/></g>
-  <path d="M34 136 L40 130 M66 136 L60 129" stroke="#ff9a3c" stroke-width="1.5" stroke-linecap="round"/>
-  ${toggles}${keys}${faders}
-  <circle cx="36" cy="182" r="16" fill="#04120b" stroke="#6b7482" stroke-width="1.2"/>
-  <line class="sweep" x1="36" y1="182" x2="36" y2="167" stroke="#3ddc84" stroke-width="1.5"/>
-  <circle cx="74" cy="192" r="8" fill="#c8102e" stroke="#5a0a14" stroke-width="2"/>`}
-
-  <!-- 3. the answer bank: a busy technical panel whose rim lights up yellow -->
-  <rect class="bankglow" x="150" y="124" width="142" height="74" rx="7" fill="none" stroke="#ffd34d" stroke-width="7"/>
-  <rect x="150" y="124" width="142" height="74" rx="7" fill="#1a1e26"/>
-  <rect class="bankrim" x="150" y="124" width="142" height="74" rx="7" fill="none" stroke-width="2.2"/>
-  <g fill="#8a919c"><circle cx="155" cy="129" r="1.5"/><circle cx="287" cy="129" r="1.5"/><circle cx="155" cy="193" r="1.5"/><circle cx="287" cy="193" r="1.5"/></g>
-  <text x="160" y="133" font-size="5.5" letter-spacing="1" fill="#c9ccd3" font-family="ui-monospace,monospace">ANSWER BANK \u00b7 07</text>
-  <text x="283" y="133" text-anchor="end" font-size="5" fill="#9aa1ad" font-family="ui-monospace,monospace">\u03a3 PTS</text>
-  <rect x="158" y="137" width="72" height="34" rx="2" fill="#04120b"/><rect x="158" y="137" width="72" height="34" rx="2" fill="url(#scope)"/>
-  <polyline points="160,158 166,150 172,162 178,146 184,160 190,152 196,164 202,148 208,158 214,153 220,161 228,151" fill="none" stroke="#3ddc84" stroke-width="1.2"/>
-  <rect x="234" y="137" width="50" height="34" rx="2" fill="#04120b"/>${bars}
-  <text x="236" y="144" font-size="4.5" fill="#7dffb0" font-family="ui-monospace,monospace">z \u2192 \u221e</text>
-  ${leds}
-  <g fill="#0d1016" stroke="#6b7482" stroke-width=".8"><circle cx="284" cy="186" r="4"/></g>
-
-  <!-- 4. the pilot: your drawing (ART.alien) or the built-in one -->
-  ${ART.alien?`<g class="alien"><image href="${ART.alien}" x="0" y="0" width="320" height="360"/></g>`:`
-  <g class="alien">
-    <path d="M-10 360 Q-6 318 92 308 Q190 318 196 360 Z" fill="#5b6bff" stroke="#2a338a" stroke-width="2"/>
-    <path d="M70 308 L114 308 L110 322 L74 322 Z" fill="#4452d8"/>
-    <g class="antenna"><path d="M98 240 Q96 214 110 198" fill="none" stroke="#3f9c3a" stroke-width="5" stroke-linecap="round"/><circle cx="111" cy="195" r="8" fill="#ffd34d" stroke="#b8860b" stroke-width="2"/></g>
-    <ellipse cx="94" cy="284" rx="62" ry="54" fill="#7ee07a" stroke="#2f6b2c" stroke-width="2.5"/>
-    <path d="M56 262 Q66 248 84 244" fill="none" stroke="#a8f0a4" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-  </g>
-  <g class="arm">
-    <path d="M168 330 Q182 260 196 206" fill="none" stroke="#7ee07a" stroke-width="15" stroke-linecap="round"/>
-    <circle cx="197" cy="203" r="9" fill="#7ee07a" stroke="#2f6b2c" stroke-width="1.8"/>
-    <line x1="199" y1="198" x2="204" y2="186" stroke="#7ee07a" stroke-width="5" stroke-linecap="round"/>
-  </g>`}
-  <g class="bub"><circle cx="34" cy="232" r="17" fill="#fff" stroke="#0b0d12" stroke-width="1.5"/><path d="M44 244 L56 256 L36 248 Z" fill="#fff" stroke="#0b0d12" stroke-width="1.5"/><text x="34" y="239" text-anchor="middle" font-size="20" font-weight="800" fill="${mood==='miss'?'#5f6b7d':'#c8102e'}">${bubble}</text></g>
-  </svg>`}
 function reveal(guess,timedOut){
   clearInterval(timer);
   const p=round[k], hit=guess?match(guess,p):null, pts=hit?hit[1]:0;
+  const before=results.reduce((s,r)=>s+r.pts,0);
   results.push({p,guess,hit,pts}); fly(frac());
-  const rare=pts===100;
-  const v=hit?`${rare?BURST:''}<span class="${rare?'shine':'r'+pts}">${RN[pts]}: +${pts}</span><small>“${esc(guess)}” counts as ${esc(hit[0])}.</small>`
-    :guess?`Not on the list: 0<small>“${esc(guess)}” didn’t match. Think it should count? <a href="${FORM_MISS}" target="_blank" rel="noopener">Tell us here</a>.</small>`
-    :`${timedOut?'Time’s up':'Passed'}: 0<small>See the full list below.</small>`;
-  const ans=p.a.slice().sort((a,b)=>b[1]-a[1]);   // highest points first
-  // out the window: the next stop the rocket is headed for (or the last stop once you've reached it)
-  const si=Math.min(STOPS.filter(s=>s[1]<=frac()+1e-9).length,STOPS.length-1), mood=rare?'rare':hit?'hit':'miss';
-  const list=ans.map((x,i)=>{const you=hit&&hit[0]===x[0];
-    return `<li class="${you?'you':''}" data-i="${i}"><span class="num" style="--sc:${SLIT[x[1]]}">${i+1}</span>
-      <div class="lab"><b>${esc(x[0])}</b><span class="pts r${x[1]}">${RN[x[1]]} · ${x[1]}</span>${you?'<span class="youtag">your answer</span>':''}<p>${esc(x[3])}</p></div></li>`}).join('');
-  G.innerHTML=`<div class="meta"><span>Prompt ${String(k+1).padStart(2,'0')} / ${String(round.length).padStart(2,'0')}</span><span>${tier}</span></div><h2 class="q">${esc(p.q)}</h2>
-  <div class="verdict">${v}</div><div class="deck">${cockpitSVG(ans,hit,mood,si)}<ul class="holes">${list}</ul></div>
-  <button class="primary" id="next">${k+1<round.length?'Next prompt':'See your lookback'}</button>`;
-  if(rare)sparkle(G.querySelector('.verdict'));
-  const yl=G.querySelector('.holes li.you'), hl=G.querySelector('.holes');
-  if(yl&&hl.scrollHeight>hl.clientHeight)hl.scrollTop=yl.offsetTop-hl.offsetTop-40;   // show your answer in the list without moving the page
-  G.querySelectorAll('.holes li,.hole').forEach(el=>{
-    const set=on=>G.querySelectorAll(`[data-i="${el.dataset.i}"]`).forEach(x=>x.classList.toggle('hl',on));
-    el.addEventListener('mouseenter',()=>set(true)); el.addEventListener('mouseleave',()=>set(false))});
-    document.getElementById('trip').scrollIntoView({behavior:'smooth',block:'start'});
-    const n=document.getElementById('next'); n.focus({preventScroll:true});
-  n.addEventListener('click',()=>{k++;k<round.length?ask():end()})}
+  const n=round.length, tot=before+pts, rare=pts===100, mood=rare?'rare':hit?'hit':'miss';
+  const col=hit?SLIT[pts]:'#5c6678';
+  const gyr=tot/(n*100)*T0, add=pts/(n*100)*T0;          // lookback so far, and how much this answer added
+  // headline, answer line and flavour line
+  const title=hit?RN[pts]:guess?'Off the chart':timedOut?'Time’s up':'Passed';
+  const said=hit?(norm(guess)===norm(hit[0])?`“${esc(hit[0])}”`:`“${esc(guess)}” <small>counts as ${esc(hit[0])}</small>`)
+            :guess?`“${esc(guess)}”`:'';
+  const flav=hit?FLAVOR[pts]:guess?`Not on our list. Think it should count? <a href="${FORM_MISS}" target="_blank" rel="noopener">Tell us</a>.`
+            :'Peek at the answers below for next time.';
+  // the little coloured squares: one per prompt, filled with the tier colour of each answer so far
+  const squares=round.map((_,i)=>{const r=results[i];
+    return `<i class="${i===k?'now':''}" style="${r?`background:${r.hit?SLIT[r.pts]:'#3a4050'};border-color:${r.hit?SLIT[r.pts]:'#3a4050'}`:''}"></i>`}).join('');
+  // every answer as a chip, highest points first (the Krillion-style board)
+  const ans=p.a.slice().sort((a,b)=>b[1]-a[1]);
+  const chips=ans.map((x,i)=>{const you=hit&&hit[0]===x[0];
+    return `<button class="achip${you?' you':''}" data-i="${i}" style="--c:${SLIT[x[1]]};animation-delay:${(i*.05).toFixed(2)}s">${esc(x[0])}<b>${x[1]}</b></button>`}).join('');
+  G.innerHTML=`<div class="res ${mood}">
+   <div class="hudrow">
+     <div class="hud"><small>Lookback</small><b id="lbk" style="color:var(--o3)">${(gyr-add).toFixed(1)} Gyr</b></div>
+     <div class="prog"><div class="sq">${squares}</div><small>Prompt ${k+1} of ${n}</small></div>
+     <div class="hud r"><small>Score</small><b id="scr" style="color:#ffd34d">${before}</b></div>
+   </div>
+   <p class="rq">${esc(p.q)}</p>
+   <div class="shipwrap">${rare?BURST:''}${shipSVG(mood,col)}</div>
+   <h3 class="tiername" style="--c:${col}">${title}</h3>
+   ${said?`<p class="said">${said}</p>`:''}
+   <p class="gain"><span style="color:${col}" id="gpts">+0 pts</span> · ${hit?add.toFixed(1)+' Gyr further back':'engines idle'}</p>
+   <p class="flav">${flav}</p>
+   <details class="board"><summary>See all ${ans.length} answers</summary>
+     <div class="achips">${chips}</div><p class="info" aria-live="polite">Tap an answer to see what it is.</p></details>
+   <button class="primary warp" id="next">${k+1<n?'Warp ▶':'See your lookback ▶'}</button></div>`;
+  countUp(document.getElementById('gpts'),0,pts,'+',' pts');
+  countUp(document.getElementById('scr'),before,tot);
+  setTimeout(()=>{const e=document.getElementById('lbk');if(e)e.textContent=gyr.toFixed(1)+' Gyr'},900);
+  if(rare)sparkle(G.querySelector('.tiername'));
+  const info=G.querySelector('.info');
+  G.querySelectorAll('.achip').forEach(c=>c.addEventListener('click',()=>{const x=ans[c.dataset.i];
+    info.innerHTML=`<b>${esc(x[0])}</b> · ${RN[x[1]]}, ${x[1]} pts<br>${esc(x[3]||'')}`}));
+  document.getElementById('trip').scrollIntoView({behavior:'smooth',block:'start'});
+  const nx=document.getElementById('next'); nx.focus({preventScroll:true});
+  nx.addEventListener('click',()=>{k++;k<round.length?ask():end()})}
 function end(){
   const tot=results.reduce((s,r)=>s+r.pts,0), max=round.length*100, gyr=tot/max*T0, z=Math.max(0,zOf(gyr)), a=1/(1+z), pct=a*100;
   fly(frac(),true);
