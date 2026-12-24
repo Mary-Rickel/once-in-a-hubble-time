@@ -15,7 +15,7 @@
    PICTURE: launch pad console, then the cockpit with the alien pilot.
    COLOUR and TYPE: near-black, one cyan accent, violet and magenta only in the nebula; Sora titles, Inter text, JetBrains Mono labels.
    LAYOUT: thin top bar, title, then the console. */
-:root{color-scheme:dark;--bg:#04050a;--ink:#e8edf5;--mute:#8a94a6;--card:rgba(12,18,30,.6);--line:rgba(140,200,255,.16);--ha:#ff4d6d;--o3:#38e8ff;--violet:#9b7bff;--magenta:#ff4fd8;--star:#fff}
+:root{color-scheme:dark;--bg:#04050a;--ink:#e8edf5;--mute:#8a94a6;--card:rgba(10,15,26,.86);--line:rgba(140,200,255,.16);--ha:#ff4d6d;--o3:#38e8ff;--violet:#9b7bff;--magenta:#ff4fd8;--star:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 button,input{font:inherit;color:inherit}
@@ -31,7 +31,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--o3);outline-off
 
 <style>
 /* background: nebula clouds + stars + faint grid, fixed behind everything */
-.nebula{position:fixed;inset:-25%;z-index:-3;filter:blur(40px);animation:drift 60s ease-in-out infinite alternate;
+.nebula{position:fixed;inset:-25%;z-index:-3;will-change:transform;animation:drift 60s ease-in-out infinite alternate;
   background:
    radial-gradient(38% 32% at 28% 32%,rgba(155,123,255,.6),transparent 70%),
    radial-gradient(30% 26% at 72% 24%,rgba(56,232,255,.38),transparent 70%),
@@ -53,16 +53,27 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--o3);outline-off
 .hero{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 16px}
 .kicker{color:var(--o3);margin:0 0 12px}
 h1{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(38px,6.4vw,52px);line-height:1.05;letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
-h1 span{background:linear-gradient(90deg,#fff,#b9f6ff 40%,#c9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .pre{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:clamp(16px,2.4vw,22px);letter-spacing:.32em;text-transform:uppercase;color:#e8edf5;margin-bottom:8px}
+h1 .pre::before{content:'— ';color:var(--o3)}
+h1 .big{display:block;font-size:clamp(46px,9vw,84px);letter-spacing:-.04em;line-height:1.1;
+  background:linear-gradient(100deg,#fff 0%,#b9f6ff 25%,#c9b8ff 45%,#fff 55%,#b9f6ff 75%,#c9b8ff 100%);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+h1 .big span{position:relative;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,100%{top:0}50%{top:-.14em}}
+h1 .rule{display:block;width:min(340px,60%);height:1px;margin-top:16px;background:linear-gradient(90deg,var(--o3),rgba(155,123,255,.6),transparent)}
 .sub{color:var(--mute);font-size:17px;max-width:58ch;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--mute);background:rgba(10,14,24,.5)}
 .chip b{color:var(--ink);font-weight:500}
 body:not(.prelaunch) .hero{padding-top:6px}
 body:not(.prelaunch) h1{font-size:clamp(26px,4vw,32px);margin-bottom:10px}
+body:not(.prelaunch) h1 .pre,body:not(.prelaunch) h1 .big{display:inline;font:inherit;letter-spacing:-.02em;text-transform:none;margin:0;color:inherit}
+body:not(.prelaunch) h1 .pre{color:#fff}body:not(.prelaunch) h1 .rule,body:not(.prelaunch) h1 .pre::before{display:none}
+body:not(.prelaunch) h1 .big span{animation:none}
 body:not(.prelaunch) .kicker,body:not(.prelaunch) .hero .sub,body:not(.prelaunch) .chips{display:none}
 /* level switcher shown during play */
-.tiers{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:rgba(8,12,20,.55);backdrop-filter:blur(10px)}
+.tiers{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:rgba(8,12,20,.85)}
 .tiers button{min-height:36px;border:0;background:none;border-radius:10px;color:var(--mute)}
 .tiers button[aria-pressed=true]{background:var(--o3);color:#041016;box-shadow:0 0 16px rgba(56,232,255,.4)}
 </style>
@@ -77,8 +88,7 @@ body:not(.prelaunch) .kicker,body:not(.prelaunch) .hero .sub,body:not(.prelaunch
   <nav class="nav mono"><a href="#launch">Play</a><a href="https://forms.gle/63VzxpRp39U6VWGo8" target="_blank" rel="noopener">Submit a question</a></nav>
 </header>
 <section class="hero">
-  <p class="kicker mono">Mission 001 · Astronomy recall</p>
-  <h1><span>Once in a Hubble Time</span></h1>
+  <h1><span class="pre">Once in a </span><span class="big">Hubble Time</span><span class="rule"></span></h1>
   <p class="sub">Name something real. The deeper your answer, the further back your rocket flies, all the way to the Big Bang if you're good enough.</p>
   <div class="chips mono"><span class="chip"><b>7</b> prompts</span><span class="chip"><b>30 s</b> each</span><span class="chip">t₀ <b>13.47 Gyr</b></span></div>
   <div class="tiers" role="group" aria-label="Difficulty">
@@ -89,7 +99,7 @@ body:not(.prelaunch) .kicker,body:not(.prelaunch) .hero .sub,body:not(.prelaunch
 </section>
 
 <style>
-.game{position:relative;overflow:hidden;background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px);margin:8px 0 28px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
+.game{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px);margin:8px 0 28px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
 /* HUD corner brackets, reused on every glass panel */
 .game::before,.game::after,.panel::before,.panel::after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--o3);pointer-events:none;z-index:1}
 .game::before,.panel::before{top:10px;left:10px;border-right:0;border-bottom:0;border-top-left-radius:8px}
@@ -163,7 +173,7 @@ body.prelaunch .tiers,body.prelaunch .trip,body.prelaunch #where,body.prelaunch 
 body:not(.prelaunch) #launch{display:none}
 #launch{margin:8px 0 32px}
 .panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,36px);align-items:center;
-  padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:18px;background:var(--card);backdrop-filter:blur(16px);
+  padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:18px;background:var(--card);
   box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
 @media(max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}}
 .pad svg{width:100%;max-height:380px;display:block;overflow:visible}
@@ -182,13 +192,13 @@ body:not(.prelaunch) #launch{display:none}
 .pick h2{font-family:Sora,sans-serif;font-size:22px;margin:6px 0 14px;letter-spacing:-.01em}
 .levels{display:grid;gap:10px}
 .level{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;
-  padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(8,12,20,.55);transition:border-color .2s,box-shadow .2s,transform .2s}
+  padding:14px 16px;border-radius:14px;border:1px solid rgba(140,200,255,.32);background:linear-gradient(180deg,rgba(28,38,60,.92),rgba(16,22,36,.92));transition:border-color .2s,box-shadow .2s,transform .2s}
 .level:hover,.level:focus-visible{border-color:var(--o3);box-shadow:0 0 0 1px var(--o3),0 0 28px rgba(56,232,255,.25);transform:translateY(-1px);outline:0}
 .level:disabled{cursor:default}
 .level svg{width:44px;height:44px}
-.level b{display:block;font-family:Sora,sans-serif;font-size:17px;font-weight:600}
-.level small{color:var(--mute);font-size:14px;font-weight:400}
-.level .go-tag{color:var(--o3)}
+.level b{display:block;font-family:Sora,sans-serif;font-size:17px;font-weight:600;color:#fff}
+.level small{color:#b8c2d3;font-size:14px;font-weight:400}
+.level .go-tag{color:#041016;background:var(--o3);padding:5px 10px;border-radius:8px}
 #launch.fade{transition:opacity .5s;opacity:0}
 </style>
 <section id="launch" aria-label="Launch">
@@ -271,8 +281,10 @@ body:not(.prelaunch) #launch{display:none}
 .prog .sq i{width:14px;height:14px;border-radius:3px;background:#141c2e;border:1px solid var(--line)}
 .prog .sq i.now{outline:1.5px solid #fff;outline-offset:1px}
 .rq{color:var(--mute);font-size:15px;margin:14px 0 0}
-.shipwrap{position:relative;width:min(170px,38vw);margin:8px auto 0}
-.shipwrap .burst{position:absolute;inset:-30%;width:160%;height:160%;margin:0;opacity:.5;z-index:0}
+.shipwrap{position:relative;width:min(118px,30vw);margin:30px auto 0}
+.shipwrap .burst{position:absolute;inset:-25%;width:150%;height:150%;margin:0;opacity:.8;z-index:0}
+.shipwrap::before{content:'';position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),rgba(155,123,255,.12) 50%,transparent)}
+.shipwrap.miss::before{display:none}
 .ship{position:relative;z-index:1;display:block;width:100%;height:auto;animation:shipin .8s cubic-bezier(.2,.8,.3,1) both,hover 3s 1s ease-in-out infinite}
 .ship.miss{animation:shipin .8s cubic-bezier(.2,.8,.3,1) both,sag 3s 1s ease-in-out infinite;filter:saturate(.4)}
 .ship .sflame{transform-box:fill-box;transform-origin:50% 0;animation:lflick .12s steps(2) infinite}
@@ -288,16 +300,15 @@ body:not(.prelaunch) #launch{display:none}
 .gain{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(15px,2.4vw,19px);margin:0 0 8px;animation:rise .5s 1s both}
 .flav{color:var(--mute);margin:0 0 18px;animation:rise .5s 1.3s both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
-.board{margin:0 auto 18px;max-width:640px;text-align:left}
-.board summary{cursor:pointer;text-align:center;color:var(--mute);text-decoration:underline;text-underline-offset:3px;list-style:none;padding:6px}
-.board summary::-webkit-details-marker{display:none}
-.board[open] summary{color:var(--o3)}
-.achips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
-.achip{min-height:34px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border-radius:99px;border:1px solid var(--c);background:rgba(4,6,12,.5);color:var(--ink);font-weight:500;font-size:14px;animation:pop .35s cubic-bezier(.3,1.6,.5,1) both}
-.achip b{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:12px;color:var(--c)}
-.achip.you{background:var(--c);color:#041016}.achip.you b{color:#041016}
-@keyframes pop{from{opacity:0;transform:scale(.6)}}
-.info{min-height:44px;margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:#cdd5e1;font-size:14px;text-align:left}
+.alh{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--o3);margin:30px 0 8px}
+.alist{list-style:none;margin:0 auto;padding:0;max-width:720px;text-align:left;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.alist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:0;background:rgba(4,6,12,.5);animation:rise .4s both}
+.alist li.you{background:color-mix(in srgb,var(--c) 16%,rgba(4,6,12,.6))}
+.alist .num{width:24px;height:24px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;font-size:12px;font-weight:600}
+.alist b{font-weight:600;margin-right:8px}
+.alist .tag{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);white-space:nowrap}
+.alist .youtag{display:inline-block;margin-left:8px;font-size:11px;font-weight:600;color:#041016;background:var(--c);border-radius:99px;padding:1px 8px}
+.alist p{margin:3px 0 0;color:#cdd5e1;font-size:14px;line-height:1.45}
 .warp{letter-spacing:.16em;animation:rise .5s 1.6s both}
 @media(max-width:560px){.hud{padding:6px 10px}.prog .sq i{width:10px;height:10px}}
 </style>
@@ -366,10 +377,19 @@ function match(guess,prompt){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---------- prompt selection: uniform random sample, no repeats within a round ----------
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}   // Fisher-Yates
+// The browser remembers which prompts it has already shown (per level), so new rounds use unseen prompts first.
+// Once every prompt has been seen, it starts over. try/catch: some private-browsing modes block storage.
+function seenGet(t){try{return JSON.parse(localStorage.getItem('hubble-seen-'+t)||'[]')}catch(e){return []}}
+function seenSet(t,list){try{localStorage.setItem('hubble-seen-'+t,JSON.stringify(list))}catch(e){}}
 function pick(tier){
-  const ps=D[tier].slice();
-  for(let i=ps.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ps[i],ps[j]]=[ps[j],ps[i]]}   // Fisher-Yates shuffle
-  return ps.slice(0,ROUND)}
+  let seen=seenGet(tier);
+  const fresh=shuffle(D[tier].filter(p=>!seen.includes(p.q)));   // never shown yet
+  const old=D[tier].filter(p=>seen.includes(p.q)).sort((x,y)=>seen.indexOf(x.q)-seen.indexOf(y.q));   // shown before, longest ago first
+  const r=fresh.concat(old).slice(0,ROUND);                         // unseen first, topped up with old ones if needed
+  if(fresh.length<=ROUND) seen=[];                                  // this round uses up the unseen ones: start the memory over
+  seenSet(tier,seen.concat(r.map(p=>p.q)));
+  return r}
 
 // ---------- game ----------
 const G=document.getElementById('game');
@@ -409,18 +429,23 @@ const FLAVOR={10:'Everyone knows this one. Dig deeper next time!',30:'Solid. You
 // mood = 'hit' | 'rare' | 'miss'; col = flame colour. ART.ship / ART.alien swap in your own drawings.
 function shipSVG(mood,col){
   if(ART.ship) return `<img class="ship ${mood}" src="${ART.ship}" alt="">`;
+  const lit=mood!=='miss', edge=lit?'url(#rbw)':'#5c6678', fire=lit?'url(#rbwv)':'#3a4050';
   const pilot=ART.alien?`<image href="${ART.alien}" x="52" y="40" width="36" height="52"/>`
    :`<g class="pilot"><circle cx="70" cy="70" r="8" fill="#7ee08a"/>
      <path d="M66 63 L61 53 M74 63 L79 53" stroke="#7ee08a" stroke-width="1.8" stroke-linecap="round"/>
      <circle cx="61" cy="52" r="2.2" fill="#38e8ff"/><circle cx="79" cy="52" r="2.2" fill="#ff4fd8"/></g>`;
   return `<svg class="ship ${mood}" viewBox="0 0 140 176" aria-hidden="true">
-   <path class="sflame" d="M50 146 L70 ${mood==='miss'?156:174} L90 146 Z" fill="${col}"/>
-   <path d="M70 4 L96 120 L110 146 H30 L44 120 Z" fill="#1c2436" stroke="#38e8ff" stroke-width="1.8" stroke-linejoin="round"/>
-   <path d="M70 4 V120 M44 120 H96" stroke="rgba(56,232,255,.3)"/>
-   <clipPath id="canopy"><ellipse cx="70" cy="66" rx="14" ry="23"/></clipPath>
-   <g clip-path="url(#canopy)"><rect x="50" y="40" width="40" height="52" fill="rgba(56,232,255,.12)"/>${pilot}</g>
-   <ellipse cx="70" cy="66" rx="14" ry="23" fill="none" stroke="#38e8ff" stroke-width="1.5"/>
-   <rect x="40" y="142" width="60" height="5" rx="2.5" fill="${col}"/></svg>`}
+   <defs>
+    <linearGradient id="rbw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset=".2" stop-color="#ff9a3c"/><stop offset=".4" stop-color="#ffe14d"/><stop offset=".6" stop-color="#3fe08a"/><stop offset=".8" stop-color="#38e8ff"/><stop offset="1" stop-color="#b48cff"/></linearGradient>
+    <linearGradient id="rbwv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ffe14d"/><stop offset=".5" stop-color="#ff9a3c"/><stop offset=".75" stop-color="#ff4fd8"/><stop offset="1" stop-color="#b48cff" stop-opacity=".2"/></linearGradient>
+    <clipPath id="canopy"><ellipse cx="70" cy="66" rx="14" ry="23"/></clipPath>
+   </defs>
+   <path class="sflame" d="M48 146 L70 ${lit?176:156} L92 146 Z" fill="${fire}"/>
+   <path d="M70 4 L96 120 L110 146 H30 L44 120 Z" fill="${lit?'#26304c':'#1c2436'}" stroke="${edge}" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M70 4 V120 M44 120 H96" stroke="${lit?'rgba(255,255,255,.25)':'rgba(140,200,255,.2)'}"/>
+   <g clip-path="url(#canopy)"><rect x="50" y="40" width="40" height="52" fill="rgba(160,240,255,${lit?.3:.12})"/>${pilot}</g>
+   <ellipse cx="70" cy="66" rx="14" ry="23" fill="none" stroke="${lit?'#fff':'#5c6678'}" stroke-width="1.5"/>
+   <rect x="38" y="141" width="64" height="6" rx="3" fill="${edge}"/></svg>`}
 // count a number up from a to b inside an element (prefix/suffix kept around it)
 function countUp(el,a,b,pre='',post='',ms=900){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||a===b){el.textContent=pre+b+post;return}
@@ -443,10 +468,11 @@ function reveal(guess,timedOut){
   // the little coloured squares: one per prompt, filled with the tier colour of each answer so far
   const squares=round.map((_,i)=>{const r=results[i];
     return `<i class="${i===k?'now':''}" style="${r?`background:${r.hit?SLIT[r.pts]:'#3a4050'};border-color:${r.hit?SLIT[r.pts]:'#3a4050'}`:''}"></i>`}).join('');
-  // every answer as a chip, highest points first (the Krillion-style board)
+  // every answer with its explanation, highest points first, so the screen teaches the whole topic
   const ans=p.a.slice().sort((a,b)=>b[1]-a[1]);
-  const chips=ans.map((x,i)=>{const you=hit&&hit[0]===x[0];
-    return `<button class="achip${you?' you':''}" data-i="${i}" style="--c:${SLIT[x[1]]};animation-delay:${(i*.05).toFixed(2)}s">${esc(x[0])}<b>${x[1]}</b></button>`}).join('');
+  const list=ans.map((x,i)=>{const you=hit&&hit[0]===x[0];
+    return `<li class="${you?'you':''}" style="--c:${SLIT[x[1]]};animation-delay:${(1.8+i*.04).toFixed(2)}s"><span class="num">${i+1}</span>
+      <div><b>${esc(x[0])}</b><span class="tag">${RN[x[1]]} · ${x[1]}</span>${you?'<span class="youtag">your answer</span>':''}<p>${esc(x[3]||'')}</p></div></li>`}).join('');
   G.innerHTML=`<div class="res ${mood}">
    <div class="hudrow">
      <div class="hud"><small>Lookback</small><b id="lbk" style="color:var(--o3)">${(gyr-add).toFixed(1)} Gyr</b></div>
@@ -454,21 +480,17 @@ function reveal(guess,timedOut){
      <div class="hud r"><small>Score</small><b id="scr" style="color:#ffd34d">${before}</b></div>
    </div>
    <p class="rq">${esc(p.q)}</p>
-   <div class="shipwrap">${rare?BURST:''}${shipSVG(mood,col)}</div>
+   <div class="shipwrap ${mood}">${rare?BURST:''}${shipSVG(mood,col)}</div>
    <h3 class="tiername" style="--c:${col}">${title}</h3>
    ${said?`<p class="said">${said}</p>`:''}
    <p class="gain"><span style="color:${col}" id="gpts">+0 pts</span> · ${hit?add.toFixed(1)+' Gyr further back':'engines idle'}</p>
    <p class="flav">${flav}</p>
-   <details class="board"><summary>See all ${ans.length} answers</summary>
-     <div class="achips">${chips}</div><p class="info" aria-live="polite">Tap an answer to see what it is.</p></details>
-   <button class="primary warp" id="next">${k+1<n?'Warp ▶':'See your lookback ▶'}</button></div>`;
+   <button class="primary warp" id="next">${k+1<n?'Warp ▶':'See your lookback ▶'}</button>
+   <h4 class="alh">All ${ans.length} answers</h4><ul class="alist">${list}</ul></div>`;
   countUp(document.getElementById('gpts'),0,pts,'+',' pts');
   countUp(document.getElementById('scr'),before,tot);
   setTimeout(()=>{const e=document.getElementById('lbk');if(e)e.textContent=gyr.toFixed(1)+' Gyr'},900);
   if(rare)sparkle(G.querySelector('.tiername'));
-  const info=G.querySelector('.info');
-  G.querySelectorAll('.achip').forEach(c=>c.addEventListener('click',()=>{const x=ans[c.dataset.i];
-    info.innerHTML=`<b>${esc(x[0])}</b> · ${RN[x[1]]}, ${x[1]} pts<br>${esc(x[3]||'')}`}));
   document.getElementById('trip').scrollIntoView({behavior:'smooth',block:'start'});
   const nx=document.getElementById('next'); nx.focus({preventScroll:true});
   nx.addEventListener('click',()=>{k++;k<round.length?ask():end()})}
@@ -505,6 +527,10 @@ function end(){
   document.getElementById('again').addEventListener('click',start);}
 document.querySelectorAll('.tiers button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tiers button').forEach(x=>x.setAttribute('aria-pressed',x===b));tier=b.dataset.tier;start()}));
+
+// ---------- wavy title: wrap each letter of "Hubble Time" in its own <span>, each starting its wave a little later ----------
+const big=document.querySelector('h1 .big');
+big.innerHTML=[...big.textContent].map((c,i)=>`<span style="animation-delay:${(i*.09).toFixed(2)}s">${c===' '?'&nbsp;':c}</span>`).join('');
 
 // ---------- star field: drawn once on a canvas behind the page, redrawn if the window size changes ----------
 const cv=document.getElementById('stars'), cx2=cv.getContext('2d');
